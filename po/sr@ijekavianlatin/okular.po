@@ -1,0 +1,6385 @@
+# Translation of okular.po into Serbian.
+# Toplica Tanaskovic <toptan@kde.org.yu>, 2003, 2004.
+# Slobodan Simic <slsimic@gmail.com>, 2003, 2005.
+# Chusslove Illich <caslav.ilic@gmx.net>, 2005, 2006, 2007, 2010, 2012, 2013, 2014, 2015, 2016, 2017.
+# Filip Brcic <brcha@gna.org>, 2008.
+# Zoran Olujic <olujicz@ns-linux.org>, 2010.
+# Dalibor Djuric <daliborddjuric@gmail.com>, 2010.
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: okular\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-09 01:02+0000\n"
+"PO-Revision-Date: 2026-11-15 17:30+0100\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
+"Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
+"Language: sr@ijekavianlatin\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Lokalize 1.0\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Accelerator-Marker: &\n"
+"X-Text-Markup: kde4\n"
+"X-Environment: kde\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Slobodan Simić,Časlav Ilić,Filip Brčić,Nemanja Hiršl"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "slsimic@gmail.com,caslav.ilic@gmx.net,brcha@gna.org,nemhirsl@gmail.com"
+
+#: aboutdata.h:19 part/annotationwidgets.cpp:431
+#, kde-format
+msgid "Okular"
+msgstr "Okular"
+
+#: aboutdata.h:21
+#, kde-format
+msgid "Okular, a universal document viewer"
+msgstr "Okular, univerzalni prikazivač dokumenata"
+
+#: aboutdata.h:23
+#, kde-format
+msgid ""
+"(C) 2002 Wilco Greven, Christophe Devriese\n"
+"(C) 2004-2005 Enrico Ros\n"
+"(C) 2005 Piotr Szymanski\n"
+"(C) 2004-2017 Albert Astals Cid\n"
+"(C) 2006-2009 Pino Toscano"
+msgstr ""
+"© 2002, Vilko Greven, Kristof Devris\n"
+"© 2004–2005, Enriko Ros\n"
+"© 2005, Pjotr Šimanjski\n"
+"© 2004–2017, Albert Astals Sid\n"
+"© 2006–2009, Pino Toskano"
+
+#: aboutdata.h:31
+#, kde-format
+msgid "Pino Toscano"
+msgstr "Pino Toskano"
+
+#: aboutdata.h:31
+#, kde-format
+msgid "Former maintainer"
+msgstr "Bivši održavalac"
+
+#: aboutdata.h:32
+#, kde-format
+msgid "Tobias Koenig"
+msgstr "Tobijas Kenig"
+
+#: aboutdata.h:32
+#, kde-format
+msgid "Lots of framework work, FictionBook backend and former ODT backend"
+msgstr ""
+"Mnogo posla na radnom okviru, pozadina za FictionBook i nekadašnja pozadina "
+"za ODT"
+
+#: aboutdata.h:33
+#, kde-format
+msgid "Albert Astals Cid"
+msgstr "Albert Astals Sid"
+
+#: aboutdata.h:33
+#, kde-format
+msgid "Developer"
+msgstr "Programer"
+
+#: aboutdata.h:34
+#, kde-format
+msgid "Piotr Szymanski"
+msgstr "Pjotr Šimanjski"
+
+#: aboutdata.h:34
+#, kde-format
+msgid "Created Okular from KPDF codebase"
+msgstr "Napravio Okular od KPDF‑ovog izvornog koda"
+
+#: aboutdata.h:35
+#, kde-format
+msgid "Enrico Ros"
+msgstr "Enriko Ros"
+
+#: aboutdata.h:35
+#, kde-format
+msgid "KPDF developer"
+msgstr "Programer KPDF‑a"
+
+#: aboutdata.h:36
+#, kde-format
+msgid "Eugene Trounev"
+msgstr "Jevgenij Trunjov"
+
+#: aboutdata.h:36
+#, kde-format
+msgid "Annotations artwork"
+msgstr "Grafika za tumačenja"
+
+#: aboutdata.h:37
+#, kde-format
+msgid "Jiri Baum - NICTA"
+msgstr "Jirži Baum - NIKTA"
+
+#: aboutdata.h:37
+#, kde-format
+msgid "Table selection tool"
+msgstr "Alatka izbora tabele"
+
+#: aboutdata.h:38
+#, kde-format
+msgid "Fabio D'Urso"
+msgstr "Fabio D'Urso"
+
+#: aboutdata.h:38
+#, kde-format
+msgid "Annotation improvements"
+msgstr "Poboljšanja tumačenja"
+
+#: core/action.cpp:124
+#, kde-format
+msgid "Go to page %1"
+msgstr "Idi na stranicu %1"
+
+#: core/action.cpp:124
+#, kde-format
+msgid "Open external file"
+msgstr "Otvori spoljni fajl"
+
+#: core/action.cpp:184
+#, kde-format
+msgid "Execute '%1'…"
+msgstr "Izvrši '%1'…"
+
+#: core/action.cpp:281
+#, kde-format
+msgid "First Page"
+msgstr "Prva stranica"
+
+#: core/action.cpp:283 part/presentationwidget.cpp:184
+#, kde-format
+msgid "Previous Page"
+msgstr "Prethodna stranica"
+
+#: core/action.cpp:285 part/presentationwidget.cpp:201
+#, kde-format
+msgid "Next Page"
+msgstr "Sljedeća stranica"
+
+#: core/action.cpp:287
+#, kde-format
+msgid "Last Page"
+msgstr "Posljednja stranica"
+
+#: core/action.cpp:289
+#, kde-format
+msgid "Back"
+msgstr "Nazad"
+
+#: core/action.cpp:291
+#, kde-format
+msgid "Forward"
+msgstr "Naprijed"
+
+#: core/action.cpp:293
+#, kde-format
+msgid "Quit"
+msgstr "Napusti"
+
+#: core/action.cpp:295
+#, kde-format
+msgid "Start Presentation"
+msgstr "Počni prezentaciju"
+
+#: core/action.cpp:297
+#, kde-format
+msgid "End Presentation"
+msgstr "Završi prezentaciju"
+
+#: core/action.cpp:299
+#, kde-format
+msgid "Find…"
+msgstr "Nađi…"
+
+#: core/action.cpp:301
+#, kde-format
+msgid "Go To Page…"
+msgstr "Idi na stranicu…"
+
+#: core/action.cpp:352
+#, kde-format
+msgid "Play sound…"
+msgstr "Odsviraj zvuk…"
+
+#: core/action.cpp:420 core/action.cpp:536
+#, kde-format
+msgid "JavaScript Script"
+msgstr "JavaScript skripta"
+
+#: core/action.cpp:470
+#, kde-format
+msgid "Play movie…"
+msgstr "Pusti film…"
+
+#: core/action.cpp:541
+#, kde-format
+msgid "Play movie"
+msgstr "Pusti film"
+
+#: core/action.cpp:543
+#, kde-format
+msgid "Stop movie"
+msgstr "Zaustavi film"
+
+#: core/action.cpp:545
+#, kde-format
+msgid "Pause movie"
+msgstr "Pauziraj film"
+
+#: core/action.cpp:547
+#, kde-format
+msgid "Resume movie"
+msgstr "Nastavi film"
+
+#: core/audioplayer.cpp:366
+#, kde-format
+msgid "This Okular is built without audio support"
+msgstr "Ovo izdanje Okulara izgrađeno je bez podrške za zvuk"
+
+#: core/chooseenginedialog.cpp:22
+#, kde-format
+msgid "Backend Selection"
+msgstr "Izbor pozadine"
+
+#: core/chooseenginedialog.cpp:40
+#, kde-format
+msgid ""
+"<qt>More than one backend found for the MIME type:<br /><b>%1</b> (%2).<br /"
+"><br />Please select which one to use:</qt>"
+msgstr ""
+"<qt>Nađeno je više od jedne pozadine za ovaj MIME tip:<br /><b>%1</b> (%2)."
+"<br /><br />Izaberite koja će se koristiti:</qt>"
+
+#: core/document.cpp:200
+#, kde-format
+msgctxt "@info %1 is a page size"
+msgid "Most pages are %1."
+msgstr "Većina stranica je %1."
+
+# >! Fix argument substitution.
+#: core/document.cpp:221
+#, kde-format
+msgctxt "paper type and orientation (eg: Portrait A4)"
+msgid "Portrait %1"
+msgstr "portret %1"
+
+# >! Fix argument substitution.
+#: core/document.cpp:223
+#, kde-format
+msgctxt "paper type and orientation (eg: Portrait A4)"
+msgid "Landscape %1"
+msgstr "pejzaž %1"
+
+#: core/document.cpp:246
+#, kde-format
+msgctxt "%1 is width, %2 is height, %3 is paper size name"
+msgid "%1 × %2 in (%3)"
+msgstr "%1 × %2 in (%3)"
+
+#: core/document.cpp:248
+#, kde-format
+msgctxt "%1 is width, %2 is height, %3 is paper size name"
+msgid "%1 × %2 mm (%3)"
+msgstr "%1 × %2 mm (%3)"
+
+#: core/document.cpp:1702
+#, kde-format
+msgid "Continuing search from beginning"
+msgstr "Nastavljam pretragu od početka"
+
+#: core/document.cpp:1705
+#, kde-format
+msgid "Continuing search from bottom"
+msgstr "Nastavljam pretragu sa dna"
+
+#: core/document.cpp:2424
+#, kde-format
+msgid ""
+"Can not find a plugin which is able to handle the document being passed."
+msgstr ""
+"Ne mogu da nađem priključak koji je u stanju da obradi proslijeđeni dokument."
+
+#: core/document.cpp:2845
+#, kde-format
+msgctxt "Unsupported action"
+msgid "Signing not implemented for this document type"
+msgstr "Potpisivanje nije izvedeno za ovaj tip dokumenta"
+
+#: core/document.cpp:3574
+#, kde-format
+msgctxt "remove a collection of annotations from the page"
+msgid "remove annotations"
+msgstr "Ukloni tumačenja"
+
+#: core/document.cpp:4160 core/document.cpp:4166
+#, kde-format
+msgid ""
+"The document is trying to execute an external application and, for your "
+"safety, Okular does not allow that."
+msgstr ""
+"Dokument pokušava da izvrši spoljašnji program, što zbog vaše bezbjednosti "
+"Okular ne dozvoljava."
+
+#: core/document.cpp:4176
+#, kde-format
+msgid "No application found for opening file of mimetype %1."
+msgstr "Nije nađen nijedan program za otvaranje fajla MIME tipa %1."
+
+#: core/document.cpp:4802
+#, kde-format
+msgid "Could not open a temporary file"
+msgstr "Ne mogu da otvorim privremeni fajl."
+
+#: core/document.cpp:4804
+#, kde-format
+msgid "Print conversion failed"
+msgstr "Pretvaranje za štampu nije uspjelo."
+
+#: core/document.cpp:4806
+#, kde-format
+msgid "Printing process crashed"
+msgstr "Štamparski proces se srušio."
+
+#: core/document.cpp:4808
+#, kde-format
+msgid "Printing process could not start"
+msgstr "Štamparski proces ne može da se pokrene."
+
+#: core/document.cpp:4810
+#, kde-format
+msgid "Printing to file failed"
+msgstr "Štampanje u fajl nije uspjelo."
+
+#: core/document.cpp:4812
+#, kde-format
+msgid "Printer was in invalid state"
+msgstr "Štampač je u pogrešnom stanju."
+
+#: core/document.cpp:4814
+#, kde-format
+msgid "Unable to find file to print"
+msgstr "Ne mogu da nađem fajl za štampanje."
+
+#: core/document.cpp:4816
+#, kde-format
+msgid "There was no file to print"
+msgstr "Nema fajla za štampanje."
+
+# rewrite-msgid: /binary/command/
+#: core/document.cpp:4818
+#, kde-format
+msgid ""
+"Could not find a suitable binary for printing. Make sure CUPS lpr binary is "
+"available"
+msgstr ""
+"Ne mogu da nađem pogodnu naredbu za štampanje. Obezbijedite da lpr iz CUPS‑a "
+"bude dostupna."
+
+# rewrite-msgid: /print//
+#: core/document.cpp:4820
+#, kde-format
+msgid "The page print size is invalid"
+msgstr "Veličina stranice nije dobra."
+
+#: core/document.cpp:5459 part/part.cpp:1140
+#, kde-format
+msgid "Could not open '%1'. File does not exist"
+msgstr "Ne mogu da otvorim „%1“. Fajl ne postoji."
+
+#: core/document.cpp:5968
+#, kde-format
+msgid "Title"
+msgstr "Naslov"
+
+#: core/document.cpp:5971
+#, kde-format
+msgid "Subject"
+msgstr "Tema"
+
+#: core/document.cpp:5974
+#, kde-format
+msgid "Description"
+msgstr "Opis"
+
+#: core/document.cpp:5977
+#, kde-format
+msgid "Author"
+msgstr "Autor"
+
+#: core/document.cpp:5980
+#, kde-format
+msgid "Creator"
+msgstr "Stvaralac"
+
+#: core/document.cpp:5983
+#, kde-format
+msgid "Producer"
+msgstr "Proizvođač"
+
+#: core/document.cpp:5986
+#, kde-format
+msgid "Copyright"
+msgstr "Autorska prava"
+
+#: core/document.cpp:5989 part/exportimagedialog.cpp:61
+#, kde-format
+msgid "Pages"
+msgstr "Stranica"
+
+#: core/document.cpp:5992
+#, kde-format
+msgid "Created"
+msgstr "Napravljen"
+
+#: core/document.cpp:5995
+#, kde-format
+msgid "Modified"
+msgstr "Izmijenjen"
+
+#: core/document.cpp:5998
+#, kde-format
+msgid "MIME Type"
+msgstr "MIME tip"
+
+#: core/document.cpp:6001
+#, kde-format
+msgid "Category"
+msgstr "Kategorija"
+
+#: core/document.cpp:6004
+#, kde-format
+msgid "Keywords"
+msgstr "Ključne riječi"
+
+#: core/document.cpp:6007
+#, kde-format
+msgid "File Path"
+msgstr "Putanja fajla"
+
+#: core/document.cpp:6010
+#, kde-format
+msgid "File Size"
+msgstr "Veličina fajla"
+
+#: core/document.cpp:6013
+#, kde-format
+msgid "Page Size"
+msgstr "Veličina stranice"
+
+#: core/documentcommands.cpp:62
+#, kde-format
+msgctxt "Add an annotation to the page"
+msgid "add annotation"
+msgstr "Dodaj tumačenje"
+
+#: core/documentcommands.cpp:108
+#, kde-format
+msgctxt "Remove an annotation from the page"
+msgid "remove annotation"
+msgstr "Ukloni tumačenje"
+
+#: core/documentcommands.cpp:155
+#, kde-format
+msgctxt "Modify an annotation's internal properties (Color, line-width, etc.)"
+msgid "modify annotation properties"
+msgstr "Izmijeni svojstva tumačenja"
+
+#: core/documentcommands.cpp:190
+#, kde-format
+msgctxt "Translate an annotation's position on the page"
+msgid "translate annotation"
+msgstr "Pomjeri tumačenje"
+
+#: core/documentcommands.cpp:263
+#, kde-format
+msgctxt "Change an annotation's size"
+msgid "adjust annotation"
+msgstr "Namjesti tumačenje"
+
+#: core/documentcommands.cpp:333
+#, kde-format
+msgctxt "Generic text edit command"
+msgid "edit text"
+msgstr "Uredi tekst"
+
+#: core/documentcommands.cpp:398
+#, kde-format
+msgctxt "Edit an annotation's text contents"
+msgid "edit annotation contents"
+msgstr "Uredi sadržaj tumačenja"
+
+#: core/documentcommands.cpp:447
+#, kde-format
+msgctxt "Edit an form's text contents"
+msgid "edit form contents"
+msgstr "Uredi sadržaj formulara"
+
+#: core/documentcommands.cpp:494
+#, kde-format
+msgctxt "Edit a list form's choices"
+msgid "edit list form choices"
+msgstr "Uredi izbore spiska u formularu"
+
+#: core/documentcommands.cpp:528
+#, kde-format
+msgctxt "Edit a combo form's selection"
+msgid "edit combo form selection"
+msgstr "Uredi izbore padajućeg spiska u formularu"
+
+#: core/documentcommands.cpp:598
+#, kde-format
+msgctxt "Edit the state of a group of form buttons"
+msgid "edit form button states"
+msgstr "Uredi stanja dugmeta u formularu"
+
+#: core/generator.cpp:785
+#, kde-format
+msgid "Plain &Text…"
+msgstr "Obični &tekst…"
+
+#: core/generator.cpp:788
+#, kde-format
+msgid "PDF"
+msgstr "PDF"
+
+#: core/generator.cpp:792
+#, kde-format
+msgctxt "This is the document format"
+msgid "OpenDocument Text"
+msgstr "ODT"
+
+#: core/generator.cpp:795
+#, kde-format
+msgctxt "This is the document format"
+msgid "HTML"
+msgstr "HTML"
+
+#: core/generator.cpp:798
+#, kde-format
+msgid "&Image"
+msgstr "&Slika"
+
+#: core/printoptionswidget.cpp:19
+#, kde-format
+msgid "Print Options"
+msgstr "Opcije štampanja"
+
+#: core/printoptionswidget.cpp:23
+#, kde-format
+msgid "Fit to printable area"
+msgstr "uklapanje u oblast za štampu"
+
+#: core/printoptionswidget.cpp:24
+#, kde-format
+msgid "Fit to full page"
+msgstr "uklapanje u cijelu stranicu"
+
+#: core/printoptionswidget.cpp:25
+#, kde-format
+msgid "Scale mode:"
+msgstr "Režim skaliranja:"
+
+#: core/script/js_app.cpp:203
+#, kde-format
+msgid "Do not show this message again"
+msgstr "Ne prikazuj više ovu poruku"
+
+#: core/signatureutils.cpp:21 part/signaturepropertiesdialog.cpp:34
+#, kde-format
+msgid "Not Available"
+msgstr "Nije dostupno"
+
+#: core/signatureutils.cpp:522
+#, kde-format
+msgctxt "signing error"
+msgid ""
+"Signing certificate not found. If you are using a smartcard, it might have "
+"been removed or the signature store changed"
+msgstr ""
+"Sertifikat za potpisivanje nije nađen. Ako koristite smart-karticu, možda je "
+"izvađena ili je promijenjeno skladište potpisa"
+
+#: core/signatureutils.cpp:525
+#, kde-format
+msgctxt "%1 is a error code"
+msgid ""
+"Internal signing error. Please report a bug with the steps to reproduce it. "
+"Error code %1"
+msgstr ""
+"Unutrašnja greška potpisivanja. Prijavite grešku sa koracima kojima se ona "
+"ponavlja. Kod greške %1"
+
+#: core/signatureutils.cpp:527
+#, kde-kuit-format
+msgctxt "%1 is a filename with path"
+msgid "Could not sign the document: <filename>%1</filename>"
+msgstr "Ne mogu da potpišem dokument: <filename>%1</filename>"
+
+#: core/signatureutils.cpp:529
+#, kde-format
+msgid "Signing cancelled by user"
+msgstr "Korisnik je otkazao potpisivanje"
+
+#: core/signatureutils.cpp:531
+#, kde-format
+msgid "Signing failed: Wrong passphrase"
+msgstr "Potpisivanje nije uspjelo: pogrešna lozinka"
+
+#: core/signatureutils.cpp:533
+#, kde-kuit-format
+msgctxt "%1 is a filename with path"
+msgid ""
+"Could not write the signed document to <filename>%1</filename>, please "
+"ensure you have selected a folder with write permission"
+msgstr ""
+"Ne mogu da upišem potpisani dokument u <filename>%1</filename>; provjerite "
+"da li ste izabrali fasciklu sa dozvolom za pisanje"
+
+#: core/signatureutils.cpp:535
+#, kde-format
+msgctxt ""
+"Unlikely error; user can choose a signature/key-combo and everything "
+"possible should be valid combinations"
+msgid "Unsupported signature type for current certificate"
+msgstr "Nepodržan tip potpisa za tekući sertifikat"
+
+#: core/signatureutils.cpp:537
+#, kde-format
+msgid "Unknown signing error"
+msgstr "Nepoznata greška potpisivanja"
+
+#: core/sourcereference.cpp:103
+#, kde-format
+msgctxt "'source' is a source file"
+msgid "Source: %1"
+msgstr "Izvor: %1"
+
+#: core/textdocumentsettings.cpp:34
+#, kde-format
+msgid "&Default Font:"
+msgstr "&Podrazumijevani font:"
+
+#: gui/certificatemodel.cpp:51
+#, kde-format
+msgid "Version"
+msgstr "Verzija"
+
+#: gui/certificatemodel.cpp:53
+#, kde-format
+msgid "Serial Number"
+msgstr "Serijski broj"
+
+#: gui/certificatemodel.cpp:55
+#, kde-format
+msgid "Issuer"
+msgstr "Izdavač"
+
+#: gui/certificatemodel.cpp:57 part/certificateviewer.cpp:89
+#, kde-format
+msgid "Issued On"
+msgstr "Datum izdavanja"
+
+# >> @item:inlistbox Stamp Symbol
+#: gui/certificatemodel.cpp:59 part/certificateviewer.cpp:90
+#, kde-format
+msgid "Expires On"
+msgstr "Datum isteka"
+
+#: gui/certificatemodel.cpp:61
+#, kde-format
+msgctxt "The person/company that made the signature"
+msgid "Subject"
+msgstr "Predmet"
+
+#: gui/certificatemodel.cpp:61
+#, kde-format
+msgctxt "Name/email on key"
+msgid "User Id"
+msgstr "Korisnički ID"
+
+#: gui/certificatemodel.cpp:63
+#, kde-format
+msgid "Public Key"
+msgstr "Javni ključ"
+
+#: gui/certificatemodel.cpp:65
+#, kde-format
+msgid "Key Usage"
+msgstr "Upotreba ključa"
+
+#: gui/certificatemodel.cpp:84
+#, kde-format
+msgid "V%1"
+msgstr "V%1"
+
+#: gui/certificatemodel.cpp:96
+#, kde-format
+msgid "%1 (%2 bits)"
+msgstr "%1 (%2 bita)"
+
+#: gui/certificatemodel.cpp:158
+#, kde-format
+msgid "Property"
+msgstr "svojstvo"
+
+#: gui/certificatemodel.cpp:160
+#, kde-format
+msgid "Value"
+msgstr "vrijednost"
+
+#: gui/guiutils.cpp:39 part/editannottooldialog.cpp:88
+#: part/pageviewannotator.cpp:277 part/pageviewannotator.cpp:1343
+#, kde-format
+msgid "Pop-up Note"
+msgstr "Iskačuća bilješka"
+
+#: gui/guiutils.cpp:43 part/editannottooldialog.cpp:96
+#: part/pageviewannotator.cpp:264 part/pageviewannotator.cpp:1359
+#, kde-format
+msgid "Typewriter"
+msgstr "Pisaća mašina"
+
+#: gui/guiutils.cpp:46 part/editannottooldialog.cpp:89
+#: part/pageviewannotator.cpp:259 part/pageviewannotator.cpp:1341
+#, kde-format
+msgid "Inline Note"
+msgstr "Utkana bilješka"
+
+# >> @item:inlistbox Stamp Symbol
+#: gui/guiutils.cpp:56
+#, kde-format
+msgid "Arrow with Comment"
+msgstr "Strelica sa komentarom"
+
+#. i18n: tag tool attribute name
+#: gui/guiutils.cpp:56 part/data/tools.xml:103
+#, kde-format
+msgid "Arrow"
+msgstr "Strelica"
+
+#: gui/guiutils.cpp:59
+#, kde-format
+msgid "Straight Line with Comment"
+msgstr "Prava linija sa komentarom"
+
+#: gui/guiutils.cpp:59 part/editannottooldialog.cpp:91
+#: part/pageviewannotator.cpp:1353
+#, kde-format
+msgid "Straight Line"
+msgstr "Prava linija"
+
+#: gui/guiutils.cpp:63
+#, kde-format
+msgid "Polygon with Comment"
+msgstr "Poligon sa komentarom"
+
+#: gui/guiutils.cpp:63 part/editannottooldialog.cpp:92
+#: part/pageviewannotator.cpp:1345
+#, kde-format
+msgid "Polygon"
+msgstr "Poligon"
+
+#: gui/guiutils.cpp:71
+#, kde-format
+msgid "Rectangle with Comment"
+msgstr "Pravougaonik sa komentarom"
+
+# >> @item:inlistbox Type of geometric annotation
+#: gui/guiutils.cpp:71 part/annotationwidgets.cpp:700
+#: part/pageviewannotator.cpp:1347
+#, kde-format
+msgid "Rectangle"
+msgstr "pravougaonik"
+
+#: gui/guiutils.cpp:74
+#, kde-format
+msgid "Ellipse with Comment"
+msgstr "Elipsa sa komentarom"
+
+# >> @item:inlistbox Type of geometric annotation
+#: gui/guiutils.cpp:74 part/annotationwidgets.cpp:701
+#: part/pageviewannotator.cpp:1335
+#, kde-format
+msgid "Ellipse"
+msgstr "elipsa"
+
+#: gui/guiutils.cpp:83
+#, kde-format
+msgid "Highlight with Comment"
+msgstr "Istaknuto sa komentarom"
+
+# >> @item:inlistbox Highlight type
+#: gui/guiutils.cpp:83 part/annotationwidgets.cpp:653
+#, kde-format
+msgid "Highlight"
+msgstr "istaknuto"
+
+#: gui/guiutils.cpp:87
+#, kde-format
+msgid "Squiggle with Comment"
+msgstr "Talasasto sa komentarom"
+
+# >> @item:inlistbox Highlight type
+#: gui/guiutils.cpp:87 part/annotationwidgets.cpp:654
+#: part/pageviewannotator.cpp:1349
+#, kde-format
+msgid "Squiggle"
+msgstr "talasasto"
+
+#: gui/guiutils.cpp:91
+#, kde-format
+msgid "Underline with Comment"
+msgstr "Podvučeno sa komentarom"
+
+# >> @item:inlistbox Highlight type
+#: gui/guiutils.cpp:91 part/annotationwidgets.cpp:655
+#: part/pageviewannotator.cpp:1357
+#, kde-format
+msgid "Underline"
+msgstr "podvučeno"
+
+#: gui/guiutils.cpp:95
+#, kde-format
+msgid "Strike Out with Comment"
+msgstr "Precrtano sa komentarom"
+
+# >> @item:inlistbox Highlight type
+#: gui/guiutils.cpp:95
+#, kde-format
+msgid "Strike Out"
+msgstr "precrtano"
+
+#: gui/guiutils.cpp:102
+#, kde-format
+msgid "Stamp with Comment"
+msgstr "Pečat sa komentarom"
+
+#: gui/guiutils.cpp:102 part/editannottooldialog.cpp:95
+#: part/pageviewannotator.cpp:1351
+#, kde-format
+msgid "Stamp"
+msgstr "Pečat"
+
+#: gui/guiutils.cpp:106
+#, kde-format
+msgid "Freehand Line with Comment"
+msgstr "Linija slobodnom rukom sa komentarom"
+
+#: gui/guiutils.cpp:106 part/editannottooldialog.cpp:90
+#: part/pageviewannotator.cpp:1339
+#, kde-format
+msgid "Freehand Line"
+msgstr "Linija slobodnom rukom"
+
+# >> @title
+#: gui/guiutils.cpp:110
+#, kde-format
+msgid "Caret"
+msgstr "Kapica"
+
+# >> @title
+#: gui/guiutils.cpp:114
+#, kde-format
+msgid "File Attachment"
+msgstr "Priloženi fajl"
+
+# >> @title
+#: gui/guiutils.cpp:118
+#, kde-format
+msgid "Sound"
+msgstr "Zvuk"
+
+# >> @title
+#: gui/guiutils.cpp:122
+#, kde-format
+msgid "Movie"
+msgstr "Film"
+
+#: gui/guiutils.cpp:126
+#, kde-format
+msgctxt "Caption for a screen annotation"
+msgid "Screen"
+msgstr "Ekran"
+
+#: gui/guiutils.cpp:130
+#, kde-format
+msgctxt "Caption for a widget annotation"
+msgid "Widget"
+msgstr "Vidžet"
+
+#: gui/guiutils.cpp:134
+#, kde-format
+msgctxt "Caption for a rich media annotation"
+msgid "Rich Media"
+msgstr "Bogati medijum"
+
+#: gui/guiutils.cpp:144
+#, kde-format
+msgid "Annotation"
+msgstr "Tumačenje"
+
+# >> @item:intext
+#: gui/guiutils.cpp:172
+#, kde-format
+msgctxt "Unknown author"
+msgid "Unknown"
+msgstr "nepoznat"
+
+#: gui/guiutils.cpp:189 part/presentationwidget.cpp:410
+#, kde-format
+msgid "Author: %1"
+msgstr "Autor: %1"
+
+#: gui/guiutils.cpp:201 part/propertiesdialog.cpp:229
+#, kde-format
+msgid "Where do you want to save %1?"
+msgstr "Gdje želite da sačuvate ‘%1’?"
+
+#: gui/guiutils.cpp:213 part/propertiesdialog.cpp:240
+#, kde-format
+msgid "Could not open \"%1\" for writing. File was not saved."
+msgstr "Ne mogu da otvorim ‘%1’ za pisanje. Fajl nije sačuvan."
+
+#: gui/signatureguiutils.cpp:42
+#, kde-format
+msgid "The signature is cryptographically valid."
+msgstr "Potpis je kriptografski valjan."
+
+#: gui/signatureguiutils.cpp:44
+#, kde-format
+msgid "The signature is cryptographically invalid."
+msgstr "Potpis nije kriptografski valjan."
+
+#: gui/signatureguiutils.cpp:46
+#, kde-format
+msgid "Digest Mismatch occurred."
+msgstr "Sažetak se ne poklapa."
+
+#: gui/signatureguiutils.cpp:48
+#, kde-format
+msgid "The signature CMS/PKCS7 structure is malformed."
+msgstr "Struktura CMS/PKCS7 potpisa je loše oblikovana."
+
+#: gui/signatureguiutils.cpp:50
+#, kde-format
+msgid "The requested signature is not present in the document."
+msgstr "Traženi potpis ne postoji u dokumentu."
+
+#: gui/signatureguiutils.cpp:52
+#, kde-format
+msgid "The signature could not be verified."
+msgstr "Potpis ne može da se ovjeri."
+
+#: gui/signatureguiutils.cpp:60
+#, kde-format
+msgid "Certificate is Trusted."
+msgstr "Sertifikat je pouzdan."
+
+#: gui/signatureguiutils.cpp:62
+#, kde-format
+msgid "Certificate issuer isn't Trusted."
+msgstr "Izdavač sertifikata nije pouzdan."
+
+#: gui/signatureguiutils.cpp:64
+#, kde-format
+msgid "Certificate issuer is unknown."
+msgstr "Izdavač sertifikata je nepoznat."
+
+#: gui/signatureguiutils.cpp:66
+#, kde-format
+msgid "Certificate has been Revoked."
+msgstr "Sertifikat je povučen."
+
+#: gui/signatureguiutils.cpp:68
+#, kde-format
+msgid "Certificate has Expired."
+msgstr "Sertifikat je istekao."
+
+#: gui/signatureguiutils.cpp:70
+#, kde-format
+msgid "Certificate has not yet been verified."
+msgstr "Sertifikat još nije ovjeren."
+
+#: gui/signatureguiutils.cpp:72
+#, kde-format
+msgid "Certificate validation in progress"
+msgstr "Ovjeravanje sertifikata u toku"
+
+#: gui/signatureguiutils.cpp:74
+#, kde-format
+msgid "Unknown issue with Certificate or corrupted data."
+msgstr "Nepoznat problem sa sertifikatom ili oštećeni podaci."
+
+#: gui/signatureguiutils.cpp:82
+#, kde-format
+msgid "MD2"
+msgstr "MD2"
+
+#: gui/signatureguiutils.cpp:84
+#, kde-format
+msgid "MD5"
+msgstr "MD5"
+
+#: gui/signatureguiutils.cpp:86
+#, kde-format
+msgid "SHA1"
+msgstr "SHA‑1"
+
+#: gui/signatureguiutils.cpp:88
+#, kde-format
+msgid "SHA256"
+msgstr "SHA‑256"
+
+#: gui/signatureguiutils.cpp:90
+#, kde-format
+msgid "SHA384"
+msgstr "SHA‑384"
+
+#: gui/signatureguiutils.cpp:92
+#, kde-format
+msgid "SHA512"
+msgstr "SHA‑512"
+
+#: gui/signatureguiutils.cpp:94
+#, kde-format
+msgid "SHA224"
+msgstr "SHA‑224"
+
+# >> @title Font name as tooltip header
+#: gui/signatureguiutils.cpp:96
+#, kde-format
+msgid "Unknown Algorithm"
+msgstr "Nepoznat algoritam"
+
+#: gui/signatureguiutils.cpp:104
+#, kde-format
+msgid "RSA"
+msgstr "RSA"
+
+#: gui/signatureguiutils.cpp:106
+#, kde-format
+msgid "DSA"
+msgstr "DSA"
+
+#: gui/signatureguiutils.cpp:108
+#, kde-format
+msgid "EC"
+msgstr "EC"
+
+#: gui/signatureguiutils.cpp:110 gui/signatureguiutils.cpp:113
+#, kde-format
+msgid "Unknown Type"
+msgstr "Nepoznat tip"
+
+#: gui/signatureguiutils.cpp:120
+#, kde-format
+msgid "Digital Signature"
+msgstr "Digitalni potpis"
+
+#: gui/signatureguiutils.cpp:123
+#, kde-format
+msgid "Non-Repudiation"
+msgstr "Neporecivost"
+
+#: gui/signatureguiutils.cpp:126
+#, kde-format
+msgid "Encrypt Keys"
+msgstr "Šifrovanje ključeva"
+
+#: gui/signatureguiutils.cpp:129
+#, kde-format
+msgid "Decrypt Keys"
+msgstr "Dešifrovanje ključeva"
+
+#: gui/signatureguiutils.cpp:132
+#, kde-format
+msgid "Key Agreement"
+msgstr "Dogovaranje ključa"
+
+#: gui/signatureguiutils.cpp:135
+#, kde-format
+msgid "Sign Certificate"
+msgstr "Potpisivanje sertifikata"
+
+#: gui/signatureguiutils.cpp:138
+#, kde-format
+msgid "Sign CRL"
+msgstr "Potpisivanje CRL‑a"
+
+#: gui/signatureguiutils.cpp:141
+#, kde-format
+msgid "Encrypt Only"
+msgstr "Samo šifrovanje"
+
+#: gui/signatureguiutils.cpp:144
+#, kde-format
+msgid "No Usage Specified"
+msgstr "Upotreba nije zadata"
+
+#: gui/signatureguiutils.cpp:151
+#, kde-format
+msgctxt "Joins the various ways a signature key can be used in a longer string"
+msgid ", "
+msgstr ", "
+
+#: gui/signatureguiutils.cpp:165
+#, kde-format
+msgid "The document has not been modified since it was signed."
+msgstr "Dokument nije mijenjan otkad je potpisan."
+
+#: gui/signatureguiutils.cpp:168
+#, kde-format
+msgid ""
+"The revision of the document that was covered by this signature has not been "
+"modified;\n"
+"however there have been subsequent changes to the document."
+msgstr ""
+"Revizija dokumenta koju pokriva ovaj potpis nije mijenjana;\n"
+"međutim, dokument je poslije toga mijenjan."
+
+#: gui/signatureguiutils.cpp:172
+#, kde-format
+msgid ""
+"The document has been modified in a way not permitted by a previous signer."
+msgstr ""
+"Dokument je izmijenjen na način koji prethodni potpisnik nije dozvolio."
+
+#: gui/signatureguiutils.cpp:174
+#, kde-format
+msgid "The document integrity verification could not be completed."
+msgstr "Provjera cjelovitosti dokumenta nije mogla da se dovrši."
+
+#: gui/signatureguiutils.cpp:212
+#, kde-format
+msgctxt "Digital signature"
+msgid "This document has signature placeholder fields."
+msgstr "Ovaj dokument ima nepopunjena polja za potpis."
+
+#: gui/signatureguiutils.cpp:215
+#, kde-format
+msgid "This document is digitally signed."
+msgstr "Ovaj dokument je digitalno potpisan."
+
+#: gui/signatureguiutils.cpp:217
+#, kde-format
+msgid ""
+"This document is digitally signed. There have been changes since last signed."
+msgstr ""
+"Ovaj dokument je digitalno potpisan. Mijenjan je od posljednjeg potpisivanja."
+
+#: gui/signatureguiutils.cpp:220
+#, kde-format
+msgid ""
+"This document is digitally signed. Some of the signatures could not be "
+"validated properly."
+msgstr ""
+"Ovaj dokument je digitalno potpisan. Neki potpisi nisu mogli ispravno da se "
+"ovjere."
+
+#: gui/signaturemodel.cpp:141
+#, kde-format
+msgctxt "Digital signature"
+msgid "Signature placeholder %1"
+msgstr "Polje za potpis %1"
+
+#: gui/signaturemodel.cpp:144 gui/signaturemodel.cpp:181
+#, kde-format
+msgid "Field: %1 on page %2"
+msgstr "Polje: %1 na stranici %2"
+
+#: gui/signaturemodel.cpp:152
+#, kde-format
+msgid "Rev. %1: Signed By %2"
+msgstr "Rev. %1: potpisnik %2"
+
+#: gui/signaturemodel.cpp:167
+#, kde-format
+msgid "Signing Time: %1"
+msgstr "Vrijeme potpisivanja: %1"
+
+#: gui/signaturemodel.cpp:172
+#, kde-format
+msgid "Reason: %1"
+msgstr "Razlog: %1"
+
+#: gui/signaturemodel.cpp:177
+#, kde-format
+msgid "Location: %1"
+msgstr "Lokacija: %1"
+
+#: gui/signaturemodel.cpp:185
+#, kde-format
+msgctxt "Digital signature type"
+msgid "PGP Signature"
+msgstr "PGP potpis"
+
+#: gui/signaturemodel.cpp:187
+#, kde-format
+msgctxt "Digital signature type"
+msgid "Adobe PKCS7"
+msgstr "Adobe PKCS7"
+
+#: gui/signaturemodel.cpp:189
+#, kde-format
+msgctxt "Digital signature type"
+msgid "Adobe PKCS7 Sha1"
+msgstr "Adobe PKCS7 SHA‑1"
+
+#: gui/signaturemodel.cpp:191
+#, kde-format
+msgctxt "Digital signature type"
+msgid "ETSI CAdES"
+msgstr "ETSI CAdES"
+
+# >> @item:intext
+#: gui/signaturemodel.cpp:193
+#, kde-format
+msgctxt "Digital signature type"
+msgid "Unknown"
+msgstr "nepoznat"
+
+#: gui/signaturemodel.cpp:195
+#, kde-format
+msgctxt "Digital signature type"
+msgid "Signature placeholder"
+msgstr "polje za potpis"
+
+#: gui/signaturemodel.cpp:201
+#, kde-format
+msgid "Signature Type: %1"
+msgstr "Tip potpisa: %1"
+
+#: part/annotationactionhandler.cpp:147
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Red"
+msgstr "crvena"
+
+#: part/annotationactionhandler.cpp:148
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Orange"
+msgstr "narandžasta"
+
+#: part/annotationactionhandler.cpp:149
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Yellow"
+msgstr "žuta"
+
+#: part/annotationactionhandler.cpp:150
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Green"
+msgstr "zelena"
+
+#: part/annotationactionhandler.cpp:151
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Cyan"
+msgstr "tirkizna"
+
+#: part/annotationactionhandler.cpp:152
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Blue"
+msgstr "plava"
+
+#: part/annotationactionhandler.cpp:153
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Magenta"
+msgstr "purpurna"
+
+#: part/annotationactionhandler.cpp:154
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "White"
+msgstr "bijela"
+
+#: part/annotationactionhandler.cpp:155
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Gray"
+msgstr "siva"
+
+#: part/annotationactionhandler.cpp:156
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Black"
+msgstr "crna"
+
+#: part/annotationactionhandler.cpp:245 part/annotationactionhandler.cpp:686
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Width %1"
+msgstr "širina %1"
+
+#: part/annotationactionhandler.cpp:251
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "%1%"
+msgstr "%1%"
+
+#: part/annotationactionhandler.cpp:295
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation line width (No annotation selected)"
+msgstr "Širina linije tumačenja (nije izabrano tumačenje)"
+
+#: part/annotationactionhandler.cpp:296
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation color (No annotation selected)"
+msgstr "Boja tumačenja (nije izabrano tumačenje)"
+
+#: part/annotationactionhandler.cpp:297
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation fill color (No annotation selected)"
+msgstr "Boja popune tumačenja (nije izabrano tumačenje)"
+
+#: part/annotationactionhandler.cpp:298
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation opacity (No annotation selected)"
+msgstr "Neprozirnost tumačenja (nije izabrano tumačenje)"
+
+#: part/annotationactionhandler.cpp:299
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation font (No annotation selected)"
+msgstr "Font tumačenja (nije izabrano tumačenje)"
+
+#: part/annotationactionhandler.cpp:300
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Add the current annotation to the quick annotations menu (No annotation "
+"selected)"
+msgstr ""
+"Dodaj tekuće tumačenje u meni brzih tumačenja (nije izabrano tumačenje)"
+
+#: part/annotationactionhandler.cpp:301
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Constrain shape ratio to 1:1 or line angle to 15° steps (No annotation "
+"selected)"
+msgstr ""
+"Ograniči odnos oblika na 1:1 ili ugao linije na korake od 15° (nije izabrano "
+"tumačenje)"
+
+#: part/annotationactionhandler.cpp:302
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Advanced settings for the current annotation tool (No annotation selected)"
+msgstr "Napredne postavke za tekuću alatku tumačenja (nije izabrano tumačenje)"
+
+#: part/annotationactionhandler.cpp:307
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation line width"
+msgstr "Širina linije tumačenja"
+
+#: part/annotationactionhandler.cpp:309
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation line width (Current annotation has no line width)"
+msgstr "Širina linije tumačenja (tekuće tumačenje nema širinu linije)"
+
+#: part/annotationactionhandler.cpp:313
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation text color"
+msgstr "Boja teksta tumačenja"
+
+#: part/annotationactionhandler.cpp:315
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation border color"
+msgstr "Boja ivice tumačenja"
+
+#: part/annotationactionhandler.cpp:317
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation color"
+msgstr "Boja tumačenja"
+
+#: part/annotationactionhandler.cpp:321
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation fill color"
+msgstr "Boja popune tumačenja"
+
+#: part/annotationactionhandler.cpp:323
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation fill color (Current annotation has no fill color)"
+msgstr "Boja popune tumačenja (tekuće tumačenje nema boju popune)"
+
+#: part/annotationactionhandler.cpp:327
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation font"
+msgstr "Font tumačenja"
+
+#: part/annotationactionhandler.cpp:329
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation font (Current annotation has no font)"
+msgstr "Font tumačenja (tekuće tumačenje nema font)"
+
+#: part/annotationactionhandler.cpp:333
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Constrain line angle to 15° steps"
+msgstr "Ograniči ugao linije na korake od 15°"
+
+#: part/annotationactionhandler.cpp:335
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Constrain shape ratio to 1:1"
+msgstr "Ograniči odnos oblika na 1:1"
+
+#: part/annotationactionhandler.cpp:337
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Constrain shape ratio to 1:1 or line angle to 15° steps (Not supported by "
+"current annotation)"
+msgstr ""
+"Ograniči odnos oblika na 1:1 ili ugao linije na korake od 15° (tekuće "
+"tumačenje ovo ne podržava)"
+
+#: part/annotationactionhandler.cpp:340
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Annotation opacity"
+msgstr "Neprozirnost tumačenja"
+
+#: part/annotationactionhandler.cpp:341
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Add the current annotation to the quick annotations menu"
+msgstr "Dodaj tekuće tumačenje u meni brzih tumačenja"
+
+#: part/annotationactionhandler.cpp:342
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Advanced settings for the current annotation tool"
+msgstr "Napredne postavke za tekuću alatku tumačenja"
+
+#: part/annotationactionhandler.cpp:431
+#, kde-format
+msgctxt "@action:intoolbar Current annotation config option"
+msgid "Color"
+msgstr "Boja"
+
+#: part/annotationactionhandler.cpp:433
+#, kde-format
+msgctxt "@action:intoolbar Current annotation config option"
+msgid "Fill Color"
+msgstr "Boja popune"
+
+#: part/annotationactionhandler.cpp:434
+#, kde-format
+msgctxt "@item:inlistbox Color name"
+msgid "Transparent"
+msgstr "prozirna"
+
+#: part/annotationactionhandler.cpp:444
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Custom Color…"
+msgstr "posebna boja…"
+
+#: part/annotationactionhandler.cpp:498
+#, kde-format
+msgctxt "@title:window"
+msgid "Select color"
+msgstr "Izbor boje"
+
+#: part/annotationactionhandler.cpp:551
+#, kde-format
+msgid "&Annotations"
+msgstr "Tu&mačenja"
+
+#: part/annotationactionhandler.cpp:552
+#, kde-format
+msgctxt "@action:intoolbar Hide the toolbar"
+msgid "Hide"
+msgstr "Sakrij"
+
+# >> @title:window
+#: part/annotationactionhandler.cpp:553
+#, kde-format
+msgctxt "@action:intoolbar Show the builtin annotation toolbar"
+msgid "Show more annotation tools"
+msgstr "Prikaži više alatki tumačenja"
+
+# >> @item:inlistbox Type of geometric annotation
+#: part/annotationactionhandler.cpp:556
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Highlighter"
+msgstr "Isticač"
+
+# >> @item:inlistbox Highlight type
+#: part/annotationactionhandler.cpp:557
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Underline"
+msgstr "Podvučeno"
+
+# >> @item:inlistbox Highlight type
+#: part/annotationactionhandler.cpp:558
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Squiggle"
+msgstr "Talasasto"
+
+# >> @item:inlistbox Highlight type
+#: part/annotationactionhandler.cpp:559
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Strike Out"
+msgstr "Precrtano"
+
+#: part/annotationactionhandler.cpp:561
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Typewriter"
+msgstr "Pisaća mašina"
+
+#: part/annotationactionhandler.cpp:562
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Inline Note"
+msgstr "Utkana bilješka"
+
+#: part/annotationactionhandler.cpp:563
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Popup Note"
+msgstr "Iskačuća bilješka"
+
+#: part/annotationactionhandler.cpp:564
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Freehand Line"
+msgstr "Linija slobodnom rukom"
+
+#: part/annotationactionhandler.cpp:566
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Straight line"
+msgstr "Prava linija"
+
+#: part/annotationactionhandler.cpp:567
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Arrow"
+msgstr "Strelica"
+
+# >> @item:inlistbox Type of geometric annotation
+#: part/annotationactionhandler.cpp:568
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Rectangle"
+msgstr "Pravougaonik"
+
+# >> @item:inlistbox Type of geometric annotation
+#: part/annotationactionhandler.cpp:569
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Ellipse"
+msgstr "Elipsa"
+
+#: part/annotationactionhandler.cpp:570
+#, kde-format
+msgctxt "@action:intoolbar Annotation tool"
+msgid "Polygon"
+msgstr "Poligon"
+
+#: part/annotationactionhandler.cpp:571
+#, kde-format
+msgctxt "@action"
+msgid "Geometrical shapes"
+msgstr "Geometrijski oblici"
+
+#: part/annotationactionhandler.cpp:617
+#, kde-format
+msgctxt "@action"
+msgid "Stamp"
+msgstr "Pečat"
+
+#: part/annotationactionhandler.cpp:637
+#, kde-format
+msgctxt "@action:intoolbar Show list of quick annotation tools"
+msgid "Quick Annotations"
+msgstr "Brza tumačenja"
+
+#: part/annotationactionhandler.cpp:640
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Choose an annotation tool from the quick annotations"
+msgstr "Izaberi alatku tumačenja iz brzih tumačenja"
+
+#: part/annotationactionhandler.cpp:650
+#, kde-format
+msgid "Quick Annotation Bar"
+msgstr "Traka brzih tumačenja"
+
+#: part/annotationactionhandler.cpp:664
+#, kde-format
+msgctxt ""
+"@action:intoolbar Add current annotation tool to the quick annotations list"
+msgid "Add to Quick Annotations"
+msgstr "Dodaj u brza tumačenja"
+
+#: part/annotationactionhandler.cpp:667
+#, kde-format
+msgctxt ""
+"@action:intoolbar When checked keep the current annotation tool active after "
+"use"
+msgid "Keep Active"
+msgstr "Zadrži aktivno"
+
+# >> @title:window
+#: part/annotationactionhandler.cpp:668
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Keep the annotation tool active after use"
+msgstr "Zadrži alatku tumačenja aktivnom poslije upotrebe"
+
+#: part/annotationactionhandler.cpp:673
+#, kde-format
+msgctxt ""
+"@action When checked, line annotations are constrained to 15° steps, shape "
+"annotations to 1:1 ratio"
+msgid "Constrain Ratio and Angle of Annotation Tools"
+msgstr "Ograniči odnos i ugao alatki tumačenja"
+
+#: part/annotationactionhandler.cpp:679
+#, kde-format
+msgctxt "@action:intoolbar Current annotation config option"
+msgid "Font"
+msgstr "Font"
+
+#: part/annotationactionhandler.cpp:680
+#, kde-format
+msgctxt "@action:intoolbar Current annotation advanced settings"
+msgid "Annotation Settings"
+msgstr "Postavke tumačenja"
+
+#: part/annotationactionhandler.cpp:683
+#, kde-format
+msgctxt "@action:intoolbar Current annotation config option"
+msgid "Line width"
+msgstr "Širina linije"
+
+#: part/annotationactionhandler.cpp:692
+#, kde-format
+msgctxt "@action:intoolbar Current annotation config option"
+msgid "Opacity"
+msgstr "Neprozirnost"
+
+#: part/annotationactionhandler.cpp:695
+#, kde-format
+msgctxt ""
+"@item:inlistbox Annotation opacity percentage level, make sure to include %1 "
+"in your translation"
+msgid "%1%"
+msgstr "%1%"
+
+#: part/annotationmodel.cpp:322
+#, kde-format
+msgctxt "Page label (number)"
+msgid "Page %1 (%2)"
+msgstr "Stranica %1 (%2)"
+
+#: part/annotationmodel.cpp:324 part/part.cpp:3219
+#, kde-format
+msgid "Page %1"
+msgstr "Stranica %1"
+
+#: part/annotationpopup.cpp:128
+#, kde-format
+msgctxt "Menu title"
+msgid "Annotation"
+msgid_plural "%1 Annotations"
+msgstr[0] "%1 tumačenje"
+msgstr[1] "%1 tumačenja"
+msgstr[2] "%1 tumačenja"
+msgstr[3] "Tumačenje"
+
+#: part/annotationpopup.cpp:130 part/annotationpopup.cpp:200
+#, kde-format
+msgid "&Open Pop-up Note"
+msgstr "&Otvori iskačuću bilješku"
+
+#: part/annotationpopup.cpp:138 part/annotationpopup.cpp:207
+#: part/bookmarklist.cpp:263 part/part.cpp:2300 part/part.cpp:3225
+#, kde-format
+msgid "Remove Bookmark"
+msgstr "Ukloni obilježivač"
+
+#: part/annotationpopup.cpp:142 part/annotationpopup.cpp:210 part/part.cpp:3227
+#, kde-format
+msgid "Add Bookmark"
+msgstr "Dodaj obilježivač"
+
+#: part/annotationpopup.cpp:147 part/annotationpopup.cpp:214
+#, kde-format
+msgctxt "@action"
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: part/annotationpopup.cpp:151 part/annotationpopup.cpp:218
+#, kde-format
+msgid "Paste"
+msgstr "Nalijepi"
+
+#: part/annotationpopup.cpp:156 part/annotationpopup.cpp:223
+#, kde-format
+msgid "Copy Text to Clipboard"
+msgstr "Kopiraj tekst u klipbord"
+
+#: part/annotationpopup.cpp:160 part/annotationpopup.cpp:227
+#: part/pageview.cpp:2798 part/pageview.cpp:3150 part/pageview.cpp:3152
+#: part/pageview.cpp:3312 part/pageview.cpp:3373 part/pageview.cpp:3375
+#, kde-format
+msgid "Copy forbidden by DRM"
+msgstr "DRM brani kopiranje"
+
+#: part/annotationpopup.cpp:165 part/annotationpopup.cpp:232
+#, kde-format
+msgid "&Delete"
+msgstr "&Obriši"
+
+#: part/annotationpopup.cpp:179 part/annotationpopup.cpp:236 part/part.cpp:746
+#: part/propertiesdialog.cpp:54
+#, kde-format
+msgid "&Properties"
+msgstr "&Svojstva"
+
+#: part/annotationpopup.cpp:186 part/annotationpopup.cpp:242
+#, kde-format
+msgctxt "%1 is the name of the file to open"
+msgid "&Open '%1'…"
+msgstr "O&tvori ‘%1’…"
+
+#: part/annotationpopup.cpp:190 part/annotationpopup.cpp:246
+#, kde-format
+msgctxt "%1 is the name of the file to save"
+msgid "&Save '%1'…"
+msgstr "&Sačuvaj ‘%1’…"
+
+#: part/annotationpopup.cpp:256 part/pageview.cpp:4852
+#, kde-format
+msgid "Play this Sound"
+msgstr "Odsviraj ovaj zvuk"
+
+#: part/annotationpopup.cpp:259 part/pageview.cpp:4854
+#, kde-format
+msgid "Stop Sound"
+msgstr "Ugasi zvuk"
+
+#: part/annotationpropertiesdialog.cpp:54
+#, kde-format
+msgid "&Appearance"
+msgstr "&Izgled"
+
+#: part/annotationpropertiesdialog.cpp:59
+#, kde-format
+msgid "&General"
+msgstr "&Opšte"
+
+#: part/annotationpropertiesdialog.cpp:64
+#, kde-format
+msgid "&Author:"
+msgstr "&Autor:"
+
+#: part/annotationpropertiesdialog.cpp:69
+#, kde-format
+msgid "Created:"
+msgstr "Napravljeno:"
+
+#: part/annotationpropertiesdialog.cpp:74
+#, kde-format
+msgid "Modified:"
+msgstr "Izmijenjeno:"
+
+#: part/annotationpropertiesdialog.cpp:108
+#, kde-format
+msgid "Pop-up Note Properties"
+msgstr "Svojstva iskačuće bilješke"
+
+#: part/annotationpropertiesdialog.cpp:111
+#, kde-format
+msgid "Typewriter Properties"
+msgstr "Svojstva pisaće mašine"
+
+#: part/annotationpropertiesdialog.cpp:113
+#, kde-format
+msgid "Inline Note Properties"
+msgstr "Svojstva utkane bilješke"
+
+#: part/annotationpropertiesdialog.cpp:119
+#, kde-format
+msgid "Straight Line Properties"
+msgstr "Svojstva prave linije"
+
+#: part/annotationpropertiesdialog.cpp:121
+#, kde-format
+msgid "Polygon Properties"
+msgstr "Svojstva poligona"
+
+#: part/annotationpropertiesdialog.cpp:125
+#, kde-format
+msgid "Geometry Properties"
+msgstr "Svojstva geometrije"
+
+#: part/annotationpropertiesdialog.cpp:128
+#, kde-format
+msgid "Text Markup Properties"
+msgstr "Svojstva obilježavanja teksta"
+
+#: part/annotationpropertiesdialog.cpp:131
+#, kde-format
+msgid "Stamp Properties"
+msgstr "Svojstva pečata"
+
+#: part/annotationpropertiesdialog.cpp:134
+#, kde-format
+msgid "Freehand Line Properties"
+msgstr "Svojstva linije slobodnom rukom"
+
+#: part/annotationpropertiesdialog.cpp:137
+#, kde-format
+msgid "Caret Properties"
+msgstr "Svojstva kapice"
+
+#: part/annotationpropertiesdialog.cpp:140
+#, kde-format
+msgid "File Attachment Properties"
+msgstr "Svojstva priloženog fajla"
+
+#: part/annotationpropertiesdialog.cpp:143
+#, kde-format
+msgid "Sound Properties"
+msgstr "Svojstva zvuka"
+
+#: part/annotationpropertiesdialog.cpp:146
+#, kde-format
+msgid "Movie Properties"
+msgstr "Svojstva filma"
+
+#: part/annotationpropertiesdialog.cpp:149
+#, kde-format
+msgid "Annotation Properties"
+msgstr "Svojstva tumačenja"
+
+#: part/annotationwidgets.cpp:57
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Select a custom stamp symbol from file"
+msgstr "Izaberi poseban simbol pečata iz fajla"
+
+#: part/annotationwidgets.cpp:154
+#, kde-format
+msgctxt "@title:window file chooser"
+msgid "Select custom stamp symbol"
+msgstr "Izbor posebnog simbola pečata"
+
+#: part/annotationwidgets.cpp:154
+#, kde-format
+msgid ""
+"*.ico *.png *.xpm *.svg *.svgz | Icon Files (*.ico *.png *.xpm *.svg *.svgz)"
+msgstr ""
+"*.ico *.png *.xpm *.svg *.svgz | fajlovi ikonica (*.ico *.png *.xpm *.svg *."
+"svgz)"
+
+#: part/annotationwidgets.cpp:158
+#, kde-kuit-format
+msgctxt "@info"
+msgid "Could not load the file <filename>%1</filename>"
+msgstr "Ne mogu da učitam fajl <filename>%1</filename>"
+
+#: part/annotationwidgets.cpp:158
+#, kde-format
+msgctxt "@title:window"
+msgid "Invalid file"
+msgstr "Loš fajl"
+
+#: part/annotationwidgets.cpp:265
+#, kde-format
+msgid "&Color:"
+msgstr "&Boja:"
+
+#: part/annotationwidgets.cpp:274 part/editdrawingtooldialog.cpp:74
+#, kde-format
+msgctxt "@label:spinbox Suffix for the opacity level, e.g. '80%'"
+msgid "%v%"
+msgstr "%v%"
+
+#: part/annotationwidgets.cpp:275 part/editdrawingtooldialog.cpp:68
+#, kde-format
+msgid "&Opacity:"
+msgstr "&Neprozirnost:"
+
+#: part/annotationwidgets.cpp:363
+#, kde-format
+msgid "Icon:"
+msgstr "Ikonica:"
+
+# >> @item:inlistbox Icon
+#: part/annotationwidgets.cpp:364
+#, kde-format
+msgid "Comment"
+msgstr "komentar"
+
+# >> @item:inlistbox Icon
+#: part/annotationwidgets.cpp:365
+#, kde-format
+msgid "Help"
+msgstr "pomoć"
+
+# >> @item:inlistbox Icon
+#: part/annotationwidgets.cpp:366
+#, kde-format
+msgid "Insert"
+msgstr "umetanje"
+
+# >> @item:inlistbox Icon
+#: part/annotationwidgets.cpp:367
+#, kde-format
+msgid "Key"
+msgstr "taster"
+
+# >> @item:inlistbox Icon
+#: part/annotationwidgets.cpp:368
+#, kde-format
+msgid "New paragraph"
+msgstr "novi pasus"
+
+# >! Needs context for listbox appearance
+# >> @item:inlistbox Icon
+# Држи велико слово док не добије контекст.
+#: part/annotationwidgets.cpp:369
+#, kde-format
+msgid "Note"
+msgstr "Bilješka"
+
+# >> @item:inlistbox Icon
+#: part/annotationwidgets.cpp:370
+#, kde-format
+msgid "Paragraph"
+msgstr "pasus"
+
+#: part/annotationwidgets.cpp:378
+#, kde-format
+msgid "Font:"
+msgstr "Font:"
+
+#: part/annotationwidgets.cpp:387
+#, kde-format
+msgid "Text &color:"
+msgstr "Boja &teksta:"
+
+#: part/annotationwidgets.cpp:394
+#, kde-format
+msgid "&Align:"
+msgstr "&Poravnanje:"
+
+#: part/annotationwidgets.cpp:395
+#, kde-format
+msgid "Left"
+msgstr "lijevo"
+
+#: part/annotationwidgets.cpp:396
+#, kde-format
+msgid "Center"
+msgstr "sredina"
+
+#: part/annotationwidgets.cpp:397
+#, kde-format
+msgid "Right"
+msgstr "desno"
+
+#: part/annotationwidgets.cpp:405
+#, kde-format
+msgid "Border &width:"
+msgstr "&Širina ivice:"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:414
+#, kde-format
+msgid "Approved"
+msgstr "odobreno"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:415
+#, kde-format
+msgid "As Is"
+msgstr "kao što jeste"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:416
+#, kde-format
+msgid "Confidential"
+msgstr "povjerljivo"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:417
+#, kde-format
+msgid "Departmental"
+msgstr "za odjeljenje"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:418
+#, kde-format
+msgid "Draft"
+msgstr "nacrt"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:419
+#, kde-format
+msgid "Experimental"
+msgstr "eksperimentalno"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:420
+#, kde-format
+msgid "Expired"
+msgstr "isteklo"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:421
+#, kde-format
+msgid "Final"
+msgstr "konačno"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:422
+#, kde-format
+msgid "For Comment"
+msgstr "za komentarisanje"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:423
+#, kde-format
+msgid "For Public Release"
+msgstr "za javnost"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:424
+#, kde-format
+msgid "Not Approved"
+msgstr "nije odobreno"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:425
+#, kde-format
+msgid "Not For Public Release"
+msgstr "nije za javnost"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:426
+#, kde-format
+msgid "Sold"
+msgstr "prodato"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:427
+#, kde-format
+msgid "Top Secret"
+msgstr "strogo povjerljivo"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:428
+#, kde-format
+msgid "Bookmark"
+msgstr "obilježivač"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:429
+#, kde-format
+msgid "Information"
+msgstr "informacija"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/annotationwidgets.cpp:430
+#, kde-format
+msgid "KDE"
+msgstr "KDE"
+
+#: part/annotationwidgets.cpp:451
+#, kde-format
+msgid "Stamp symbol:"
+msgstr "Simbol pečata:"
+
+#: part/annotationwidgets.cpp:499 part/annotationwidgets.cpp:561
+#: part/annotationwidgets.cpp:624 part/annotationwidgets.cpp:698
+#: part/annotationwidgets.cpp:777
+#, kde-format
+msgid "&Width:"
+msgstr "&Širina:"
+
+#: part/annotationwidgets.cpp:504
+#, kde-format
+msgid "Line start:"
+msgstr "Početak linije:"
+
+#: part/annotationwidgets.cpp:506
+#, kde-format
+msgid "Line end:"
+msgstr "Kraj linije:"
+
+#: part/annotationwidgets.cpp:509
+#, kde-format
+msgid "Square"
+msgstr "kvadrat"
+
+#: part/annotationwidgets.cpp:510
+#, kde-format
+msgid "Circle"
+msgstr "krug"
+
+#: part/annotationwidgets.cpp:511
+#, kde-format
+msgid "Diamond"
+msgstr "romb"
+
+#: part/annotationwidgets.cpp:512
+#, kde-format
+msgid "Open Arrow"
+msgstr "otvorena strelica"
+
+#: part/annotationwidgets.cpp:513
+#, kde-format
+msgid "Closed Arrow"
+msgstr "zatvorena strelica"
+
+#: part/annotationwidgets.cpp:514
+#, kde-format
+msgid "None"
+msgstr "ništa"
+
+#: part/annotationwidgets.cpp:515
+#, kde-format
+msgid "Butt"
+msgstr "tupi kraj"
+
+#: part/annotationwidgets.cpp:516
+#, kde-format
+msgid "Right Open Arrow"
+msgstr "desna otvorena strelica"
+
+#: part/annotationwidgets.cpp:517
+#, kde-format
+msgid "Right Closed Arrow"
+msgstr "desna zatvorena strelica"
+
+#: part/annotationwidgets.cpp:518
+#, kde-format
+msgid "Slash"
+msgstr "kosa crta"
+
+# skip-rule: t-line
+#: part/annotationwidgets.cpp:531
+#, kde-format
+msgid "Leader line length:"
+msgstr "Dužina izvodnice:"
+
+# skip-rule: t-line
+#: part/annotationwidgets.cpp:533
+#, kde-format
+msgid "Leader line extensions length:"
+msgstr "Dužina produžetka izvodnice:"
+
+#: part/annotationwidgets.cpp:547 part/annotationwidgets.cpp:691
+#, kde-format
+msgid "Enabled"
+msgstr "Uključena"
+
+# >> @title:window
+#: part/annotationwidgets.cpp:551 part/annotationwidgets.cpp:695
+#, kde-format
+msgid "Shape fill:"
+msgstr "Popuna oblika:"
+
+#: part/annotationwidgets.cpp:651 part/annotationwidgets.cpp:685
+#: part/exportimagedialog.cpp:40
+#, kde-format
+msgid "Type:"
+msgstr "Tip:"
+
+# >> @item:inlistbox Highlight type
+#: part/annotationwidgets.cpp:656 part/pageviewannotator.cpp:1355
+#, kde-format
+msgid "Strike out"
+msgstr "precrtano"
+
+#: part/annotationwidgets.cpp:745
+#, kde-format
+msgid "File attachment symbol:"
+msgstr "Simbol za priloženi fajl:"
+
+#: part/annotationwidgets.cpp:748
+#, kde-format
+msgctxt "Symbol for file attachment annotations"
+msgid "Graph"
+msgstr "graf"
+
+#: part/annotationwidgets.cpp:749
+#, kde-format
+msgctxt "Symbol for file attachment annotations"
+msgid "Push Pin"
+msgstr "pribadača"
+
+#: part/annotationwidgets.cpp:750
+#, kde-format
+msgctxt "Symbol for file attachment annotations"
+msgid "Paperclip"
+msgstr "spajalica"
+
+#: part/annotationwidgets.cpp:751
+#, kde-format
+msgctxt "Symbol for file attachment annotations"
+msgid "Tag"
+msgstr "oznaka"
+
+#: part/annotationwidgets.cpp:760
+#, kde-format
+msgctxt "'File' as normal file, that can be opened, saved, etc.."
+msgid "File"
+msgstr "Fajl"
+
+#: part/annotationwidgets.cpp:764 part/embeddedfilesdialog.cpp:94
+#, kde-format
+msgctxt "Not available size"
+msgid "N/A"
+msgstr "Nije dostupno"
+
+#: part/annotationwidgets.cpp:765
+#, kde-format
+msgid "No description available."
+msgstr "Opis nije dostupan."
+
+#: part/annotationwidgets.cpp:773
+#, kde-format
+msgid "Name:"
+msgstr "Ime:"
+
+#: part/annotationwidgets.cpp:784
+#, kde-format
+msgid "Description:"
+msgstr "Opis:"
+
+#: part/annotationwidgets.cpp:843
+#, kde-format
+msgid "Caret symbol:"
+msgstr "Simbol kapice:"
+
+#: part/annotationwidgets.cpp:845
+#, kde-format
+msgctxt "Symbol for caret annotations"
+msgid "None"
+msgstr "ništa"
+
+#: part/annotationwidgets.cpp:846
+#, kde-format
+msgctxt "Symbol for caret annotations"
+msgid "P"
+msgstr "P"
+
+#: part/annotwindow.cpp:58
+#, kde-format
+msgid "Close this note"
+msgstr "Zatvori ovu bilješku"
+
+#: part/annotwindow.cpp:138 part/findbar.cpp:63
+#, kde-format
+msgid "Options"
+msgstr "Opcije"
+
+#: part/annotwindow.cpp:149
+#, kde-format
+msgid ""
+"This annotation may contain LaTeX code.\n"
+"Click here to render."
+msgstr ""
+"Ovo tumačenje možda sadrži LaTeX kod.\n"
+"Kliknite ovdje da se izrenderuje."
+
+# >> @title Font name as tooltip header
+#: part/annotwindow.cpp:250 part/annotwindow.cpp:272
+#, kde-format
+msgid "Unknown author"
+msgstr "Nepoznat autor"
+
+#: part/annotwindow.cpp:253 part/annotwindow.cpp:275
+#, kde-format
+msgid "No date recognized"
+msgstr "Datum nije prepoznat"
+
+#: part/annotwindow.cpp:562
+#, kde-format
+msgid "Cannot find latex executable."
+msgstr "Ne mogu da nađem naredbu „latex“."
+
+#: part/annotwindow.cpp:562 part/annotwindow.cpp:567 part/annotwindow.cpp:572
+#: part/annotwindow.cpp:577
+#, kde-format
+msgid "LaTeX rendering failed"
+msgstr "Renderovanje LaTeXa nije uspjelo"
+
+#: part/annotwindow.cpp:567
+#, kde-format
+msgid "Cannot find dvipng executable."
+msgstr "Ne mogu da nađem naredbu „dvipng“."
+
+#: part/annotwindow.cpp:572
+#, kde-format
+msgid "A problem occurred during the execution of the 'latex' command."
+msgstr "Bilo je problema pri izvršavanju naredbe „latex“."
+
+#: part/annotwindow.cpp:577
+#, kde-format
+msgid "A problem occurred during the execution of the 'dvipng' command."
+msgstr "Bilo je problema pri izvršavanju naredbe „dvipng“."
+
+#: part/bookmarklist.cpp:114
+#, kde-format
+msgctxt "%1 is the file name"
+msgid ""
+"%1\n"
+"\n"
+"One bookmark"
+msgid_plural ""
+"%1\n"
+"\n"
+"%2 bookmarks"
+msgstr[0] ""
+"%1\n"
+"\n"
+"%2 obilježivač"
+msgstr[1] ""
+"%1\n"
+"\n"
+"%2 obilježivača"
+msgstr[2] ""
+"%1\n"
+"\n"
+"%2 obilježivača"
+msgstr[3] ""
+"%1\n"
+"\n"
+"Jedan obilježivač"
+
+#: part/bookmarklist.cpp:130 part/part.cpp:416
+#, kde-format
+msgid "Bookmarks"
+msgstr "Obilježivači"
+
+#: part/bookmarklist.cpp:134
+#, kde-format
+msgid "Show for all documents"
+msgstr "Prikaži za sve dokumente"
+
+#: part/bookmarklist.cpp:141 part/searchwidget.cpp:38 part/side_reviews.cpp:127
+#: part/toc.cpp:41
+#, kde-format
+msgid "Search…"
+msgstr "Traži…"
+
+#: part/bookmarklist.cpp:259 part/bookmarklist.cpp:293 part/part.cpp:3207
+#, kde-format
+msgid "Expand All"
+msgstr "Raširi sve"
+
+#: part/bookmarklist.cpp:260 part/bookmarklist.cpp:294 part/part.cpp:3208
+#, kde-format
+msgid "Collapse All"
+msgstr "Sažmi sve"
+
+#: part/bookmarklist.cpp:261
+#, kde-format
+msgid "Go to This Bookmark"
+msgstr "Idi na ovaj obilježivač"
+
+#: part/bookmarklist.cpp:262 part/bookmarklist.cpp:299 part/part.cpp:688
+#: part/part.cpp:2495
+#, kde-format
+msgid "Rename Bookmark"
+msgstr "Preimenuj obilježivač"
+
+#: part/bookmarklist.cpp:297
+#, kde-format
+msgctxt "Opens the selected document"
+msgid "Open Document"
+msgstr "Otvori dokument"
+
+#: part/bookmarklist.cpp:300
+#, kde-format
+msgid "Remove all Bookmarks for this Document"
+msgstr "Ukloni sve obilježivače za ovaj dokument"
+
+# >> @title:window
+#: part/certificateviewer.cpp:47
+#, kde-format
+msgid "Certificate Viewer"
+msgstr "Prikazivač sertifikata"
+
+#: part/certificateviewer.cpp:50
+#, kde-format
+msgid "Export…"
+msgstr "Izvezi…"
+
+#: part/certificateviewer.cpp:56 part/preferencesdialog.cpp:41
+#, kde-format
+msgid "General"
+msgstr "Opšte"
+
+#: part/certificateviewer.cpp:63
+#, kde-format
+msgid "Issued By"
+msgstr "Izdavač"
+
+#: part/certificateviewer.cpp:66 part/certificateviewer.cpp:76
+#, kde-format
+msgid "Common Name(CN)"
+msgstr "Uobičajeno ime (CN)"
+
+#: part/certificateviewer.cpp:67 part/certificateviewer.cpp:78
+#, kde-format
+msgid "EMail"
+msgstr "E‑pošta"
+
+#: part/certificateviewer.cpp:68 part/certificateviewer.cpp:81
+#, kde-format
+msgid "Organization(O)"
+msgstr "Organizacija (O)"
+
+#: part/certificateviewer.cpp:73
+#, kde-format
+msgid "Issued To"
+msgstr "Izdat za"
+
+# >> @title:column
+#: part/certificateviewer.cpp:76 part/propertiesdialog.cpp:424
+#, kde-format
+msgid "Name"
+msgstr "ime"
+
+#: part/certificateviewer.cpp:86
+#, kde-format
+msgid "Validity"
+msgstr "Važenje"
+
+#: part/certificateviewer.cpp:90
+#, kde-format
+msgctxt "certificate that never expires"
+msgid "Never"
+msgstr "nikad"
+
+#: part/certificateviewer.cpp:94
+#, kde-format
+msgid "Fingerprints"
+msgstr "Otisci"
+
+#: part/certificateviewer.cpp:104
+#, kde-format
+msgid "SHA-1 Fingerprint"
+msgstr "SHA‑1 otisak"
+
+#: part/certificateviewer.cpp:105
+#, kde-format
+msgid "SHA-256 Fingerprint"
+msgstr "SHA‑256 otisak"
+
+#: part/certificateviewer.cpp:107
+#, kde-format
+msgctxt "certificate key"
+msgid "Fingerprint"
+msgstr "Otisak"
+
+#: part/certificateviewer.cpp:116
+#, kde-format
+msgid "Details"
+msgstr "Detalji"
+
+#: part/certificateviewer.cpp:117
+#, kde-format
+msgid "Certificate Data:"
+msgstr "Podaci sertifikata:"
+
+#: part/certificateviewer.cpp:178
+#, kde-format
+msgid "Where do you want to save this certificate?"
+msgstr "Gdje želite da sačuvate ovaj sertifikat?"
+
+# >> @title:window
+#: part/certificateviewer.cpp:182
+#, kde-format
+msgid "Certificate File (*.asc)"
+msgstr "fajl sertifikata (*.asc)"
+
+#: part/certificateviewer.cpp:185
+#, kde-format
+msgid "Certificate File (*.cer)"
+msgstr "fajl sertifikata (*.cer)"
+
+#: part/certificateviewer.cpp:191
+#, kde-format
+msgid "Could not export the certificate"
+msgstr "Ne mogu da izvezem sertifikat"
+
+#: part/colormodemenu.cpp:18
+#, kde-format
+msgctxt "@title:menu"
+msgid "&Color Mode"
+msgstr "&Režim boje"
+
+#: part/colormodemenu.cpp:20
+#, kde-format
+msgctxt "@action Change Colors feature toggle action"
+msgid "Change Colors"
+msgstr "Promijeni boje"
+
+#: part/colormodemenu.cpp:28
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "&Normal Colors"
+msgstr "&Normalne boje"
+
+#: part/colormodemenu.cpp:41
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "&Invert Colors"
+msgstr "&Izvrni boje"
+
+#: part/colormodemenu.cpp:42
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Change &Paper Color"
+msgstr "Promijeni boju &papira"
+
+#: part/colormodemenu.cpp:44
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Change &Dark && Light Colors"
+msgstr "Izmijeni &tamne i svijetle boje"
+
+#: part/colormodemenu.cpp:46
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Convert to &Black && White"
+msgstr "Pretvori u &crno‑bijelo"
+
+#: part/colormodemenu.cpp:49
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Invert &Lightness"
+msgstr "Izvrni &svetlinu"
+
+#: part/colormodemenu.cpp:52
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Invert L&uma (sRGB Linear)"
+msgstr "Izvrni &lumu (linearni sRGB)"
+
+#: part/colormodemenu.cpp:55
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Invert Luma (&Symmetric)"
+msgstr "Izvrni lumu (si&metrično)"
+
+#: part/colormodemenu.cpp:58
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Shift Hue P&ositive"
+msgstr "Pomjeri nijansu p&ozitivno"
+
+#: part/colormodemenu.cpp:61
+#, kde-format
+msgctxt "@item:inmenu color mode"
+msgid "Shift Hue N&egative"
+msgstr "Pomjeri nijansu n&egativno"
+
+#. i18n: tag tool attribute name
+#: part/data/drawingtools.xml:11
+#, kde-format
+msgid "Red"
+msgstr "crvena"
+
+#. i18n: tag tool attribute name
+#: part/data/drawingtools.xml:16
+#, kde-format
+msgid "Green"
+msgstr "zelena"
+
+#. i18n: tag tool attribute name
+#: part/data/drawingtools.xml:21
+#, kde-format
+msgid "Blue"
+msgstr "plava"
+
+#. i18n: tag tool attribute name
+#: part/data/drawingtools.xml:26
+#, kde-format
+msgid "Yellow"
+msgstr "žuta"
+
+#. i18n: tag tool attribute name
+#: part/data/drawingtools.xml:31
+#, kde-format
+msgid "Black"
+msgstr "crna"
+
+#. i18n: tag tool attribute name
+#: part/data/drawingtools.xml:36
+#, kde-format
+msgid "White"
+msgstr "bijela"
+
+# >> @item:inlistbox Type of geometric annotation
+#. i18n: tag tool attribute name
+#: part/data/toolsQuick.xml:9
+#, kde-format
+msgid "Yellow Highlighter"
+msgstr "Žuti isticač"
+
+# >> @item:inlistbox Type of geometric annotation
+#. i18n: tag tool attribute name
+#: part/data/toolsQuick.xml:14
+#, kde-format
+msgid "Green Highlighter"
+msgstr "Zeleni isticač"
+
+# >> @item:inlistbox Icon
+#. i18n: tag tool attribute name
+#: part/data/toolsQuick.xml:24
+#, kde-format
+msgid "Insert Text"
+msgstr "Umetanje teksta"
+
+#: part/dlgaccessibility.cpp:38
+#, kde-format
+msgctxt "@option:check Config dialog, accessibility page"
+msgid "Draw border around links"
+msgstr "Crtaj ivicu oko veza"
+
+#: part/dlgaccessibility.cpp:48
+#, kde-format
+msgctxt "@option:check Config dialog, accessibility page"
+msgid "Change colors"
+msgstr "Promijeni boje"
+
+#: part/dlgaccessibility.cpp:54
+#, kde-format
+msgctxt "@info Config dialog, accessibility page"
+msgid "<b>Warning:</b> these options can badly affect drawing speed."
+msgstr "<b>Upozorenje:</b> ove opcije mogu loše uticati na brzinu iscrtavanja."
+
+#: part/dlgaccessibility.cpp:60
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Invert colors"
+msgstr "izvrni boje"
+
+#: part/dlgaccessibility.cpp:61
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Change paper color"
+msgstr "promijeni boju papira"
+
+#: part/dlgaccessibility.cpp:62
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Change dark & light colors"
+msgstr "izmijeni tamne i svijetle boje"
+
+#: part/dlgaccessibility.cpp:63
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Convert to black & white"
+msgstr "pretvori u crno‑bijelo"
+
+#: part/dlgaccessibility.cpp:64
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Invert lightness"
+msgstr "izvrni svetlinu"
+
+#: part/dlgaccessibility.cpp:65
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Invert luma (sRGB linear)"
+msgstr "izvrni lumu (linearni sRGB)"
+
+#: part/dlgaccessibility.cpp:66
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Invert luma (symmetric)"
+msgstr "izvrni lumu (simetrično)"
+
+#: part/dlgaccessibility.cpp:67
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Shift hue positive"
+msgstr "pomjeri nijansu pozitivno"
+
+#: part/dlgaccessibility.cpp:68
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, accessibility page"
+msgid "Shift hue negative"
+msgstr "pomjeri nijansu negativno"
+
+#: part/dlgaccessibility.cpp:70
+#, kde-format
+msgctxt "@label:listbox Config dialog, accessibility page"
+msgid "Color mode:"
+msgstr "Režim boje:"
+
+#: part/dlgaccessibility.cpp:87
+#, kde-format
+msgctxt "@label:chooser Config dialog, accessibility page"
+msgid "Paper color:"
+msgstr "Boja papira:"
+
+#: part/dlgaccessibility.cpp:99
+#, kde-format
+msgctxt "@label:chooser Config dialog, accessibility page"
+msgid "Dark color:"
+msgstr "Tamna boja:"
+
+#: part/dlgaccessibility.cpp:104
+#, kde-format
+msgctxt "@label:chooser Config dialog, accessibility page"
+msgid "Light color:"
+msgstr "Svijetla boja:"
+
+#: part/dlgaccessibility.cpp:119
+#, kde-format
+msgctxt "@label:slider Config dialog, accessibility page"
+msgid "Threshold:"
+msgstr "Prag:"
+
+#: part/dlgaccessibility.cpp:127
+#, kde-format
+msgctxt "@label:slider Config dialog, accessibility page"
+msgid "Contrast:"
+msgstr "Kontrast:"
+
+#: part/dlgaccessibility.cpp:158
+#, kde-format
+msgctxt "@label:listbox Config dialog, accessibility page"
+msgid "Text-to-speech engine:"
+msgstr "Motor za tekst‑u‑govor:"
+
+#: part/dlgaccessibility.cpp:165
+#, kde-format
+msgctxt "&label:listbox Config dialog, accessibility page"
+msgid "Text-to-speech voice:"
+msgstr "Glas za tekst‑u‑govor:"
+
+#: part/dlgannotations.cpp:26
+#, kde-format
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Full Annotation Toolbar"
+msgstr "puna traka tumačenja"
+
+#: part/dlgannotations.cpp:27
+#, kde-format
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Quick Annotation Toolbar"
+msgstr "traka brzih tumačenja"
+
+#: part/dlgannotations.cpp:29
+#, kde-format
+msgctxt "label:listbox Config dialog, general page"
+msgid "Annotation toolbar:"
+msgstr "Traka tumačenja:"
+
+#: part/dlgannotations.cpp:35
+#, kde-format
+msgctxt "@label:textbox Config dialog, annotations page"
+msgid "Author:"
+msgstr "Autor:"
+
+#: part/dlgannotations.cpp:39
+#, kde-format
+msgctxt "@info Config dialog, annotations page"
+msgid ""
+"<b>Note:</b> the information here is used only for annotations. The "
+"information is saved in annotated documents, and so will be transmitted "
+"together with the document."
+msgstr ""
+"<b>Napomena:</b> ovi podaci se koriste samo za tumačenja. Upisuju se u "
+"dokumente sa tumačenjima, pa će biti preneseni zajedno sa dokumentom."
+
+#: part/dlgannotations.cpp:46
+#, kde-format
+msgctxt "@option:check Config dialog, annotations page"
+msgid "Prefill new annotations with the selected text."
+msgstr "Unaprijed popuni nova tumačenja izabranim tekstom."
+
+# >> @title:window
+#: part/dlgannotations.cpp:56
+#, kde-format
+msgctxt ""
+"@label Config dialog, annotations page, heading line for Quick Annotations "
+"tool manager"
+msgid "<h3>Quick Annotation Tools</h3>"
+msgstr "<h3>Alatke brzih tumačenja</h3>"
+
+#: part/dlgeditor.cpp:28
+#, kde-format
+msgctxt "@info:whatsthis Config dialog, editor page"
+msgid ""
+"Choose the editor you want to launch when Okular wants to open a source file."
+msgstr ""
+"Izaberite uređivač koji biste željeli da koristite kad Okular hoće da otvori "
+"izvorni fajl."
+
+#: part/dlgeditor.cpp:29
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Custom Text Editor"
+msgstr "Poseban uređivač teksta"
+
+#: part/dlgeditor.cpp:30
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Kate"
+msgstr "Kate"
+
+#: part/dlgeditor.cpp:31
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Kile"
+msgstr "Kile"
+
+#: part/dlgeditor.cpp:32
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "SciTE"
+msgstr "SciTE"
+
+#: part/dlgeditor.cpp:33
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Emacs client"
+msgstr "Emacs (klijent)"
+
+#: part/dlgeditor.cpp:34
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "Lyx client"
+msgstr "LyX (klijent)"
+
+#: part/dlgeditor.cpp:35
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "TeXstudio"
+msgstr "TeXstudio"
+
+#: part/dlgeditor.cpp:36
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, editor page"
+msgid "TeXiFy IDEA"
+msgstr "TeXiFy IDEA"
+
+#: part/dlgeditor.cpp:37
+#, kde-format
+msgctxt "@label:listbox Config dialog, editor page"
+msgid "Editor:"
+msgstr "Uređivač:"
+
+#: part/dlgeditor.cpp:52
+#, kde-format
+msgctxt "@info:whatsthis"
+msgid ""
+"<qt>Set the command of a custom text editor to be launched.<br />\n"
+"You can also put few placeholders:\n"
+"<ul>\n"
+"  <li>%f - the file name</li>\n"
+"  <li>%l - the line of the file to be reached</li>\n"
+"  <li>%c - the column of the file to be reached</li>\n"
+"</ul>\n"
+"If %f is not specified, then the file name is appended to the specified "
+"command."
+msgstr ""
+"<qt>Podesi komandu posebnog uređivača teksta.<br />\n"
+"Takođe možete da stavite i nekoliko argumenata:\n"
+"<ul>\n"
+"  <li>%f - ime fajla</li>\n"
+"  <li>%l - red fajla do kog treba doći</li>\n"
+"  <li>%c - kolona fajla do koje treba doći</li>\n"
+"</ul>\n"
+"Ako %f nije navedeno, ime fajla će biti nadovezano na navedenu naredbu.</qt>"
+
+#: part/dlgeditor.cpp:63
+#, kde-format
+msgctxt "@label:textbox Config dialog, editor page"
+msgid "Command:"
+msgstr "Naredba:"
+
+#: part/dlggeneral.cpp:91
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Use smooth scrolling"
+msgstr "Koristi glatko klizanje"
+
+#: part/dlggeneral.cpp:93
+#, kde-format
+msgctxt "@title:group Config dialog, general page"
+msgid "Appearance:"
+msgstr "Izgled:"
+
+#: part/dlggeneral.cpp:97
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Show scrollbars"
+msgstr "Klizačke trake"
+
+#: part/dlggeneral.cpp:104
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Link the thumbnails with the page"
+msgstr "Poveži sličice sa stranicom"
+
+#: part/dlggeneral.cpp:111
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Show hints and info messages"
+msgstr "Savjeti i info poruke"
+
+#: part/dlggeneral.cpp:117
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Notify about embedded files, forms, or signatures"
+msgstr "Obavještavaj o ugniježđenim fajlovima, formularima ili potpisima"
+
+#: part/dlggeneral.cpp:124
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Display document title in titlebar if available"
+msgstr "Naslov dokumenta u naslovnoj traci (ako ga ima)"
+
+#: part/dlggeneral.cpp:130
+#, kde-format
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Display file name only"
+msgstr "prikaži samo ime fajla"
+
+#: part/dlggeneral.cpp:131
+#, kde-format
+msgctxt "item:inlistbox Config dialog, general page"
+msgid "Display full file path"
+msgstr "prikaži cijelu putanju fajla"
+
+#: part/dlggeneral.cpp:133
+#, kde-format
+msgctxt "label:listbox Config dialog, general page"
+msgid "When not displaying document title:"
+msgstr "Ako nema naslova dokumenta:"
+
+#: part/dlggeneral.cpp:148
+#, kde-format
+msgctxt "@label:listbox Config dialog, general page"
+msgid "Use custom background color:"
+msgstr "Koristi posebnu pozadinsku boju:"
+
+#: part/dlggeneral.cpp:170
+#, kde-format
+msgctxt "@title:group Config dialog, general page"
+msgid "Program features:"
+msgstr "Mogućnosti programa:"
+
+#: part/dlggeneral.cpp:177
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Open new files in tabs"
+msgstr "Otvaraj nove fajlove pod jezičcima"
+
+#: part/dlggeneral.cpp:182
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Switch to existing tab if file is already open"
+msgstr "Prijeđi na postojeći jezičak ako je fajl već otvoren"
+
+#: part/dlggeneral.cpp:195
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Obey DRM limitations"
+msgstr "Poštuj DRM ograničenja"
+
+#: part/dlggeneral.cpp:204
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Reload document on file change"
+msgstr "Ponovo otvori dokument prilikom promjene fajla"
+
+#: part/dlggeneral.cpp:211
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Show backend selection dialog"
+msgstr "Prikaži dijalog za izbor pozadine"
+
+#: part/dlggeneral.cpp:218
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Right to left reading direction"
+msgstr "Smjer čitanja zdesna ulijevo"
+
+#: part/dlggeneral.cpp:224
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid ""
+"Use file information to determine whether to open in continuous mode by "
+"default"
+msgstr ""
+"Prema podacima iz fajla odredi da li se podrazumijevano otvara u režimu bez "
+"prekida"
+
+#: part/dlggeneral.cpp:236
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "For files without file information, open in continuous mode by default"
+msgstr ""
+"Za fajlove bez tih podataka podrazumijevano otvaraj u režimu bez prekida"
+
+#: part/dlggeneral.cpp:238
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Open in continuous mode by default"
+msgstr "Podrazumijevano otvaraj u režimu bez prekida"
+
+#: part/dlggeneral.cpp:246
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "Continue from last viewed page"
+msgstr "Nastavi od posljednje gledane stranice"
+
+#: part/dlggeneral.cpp:253
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid "When using Browse Tool, wrap cursor at screen edges"
+msgstr ""
+"Pri korišćenju alatke pregledanja, prebacuj pokazivač na suprotnu ivicu "
+"ekrana"
+
+#: part/dlggeneral.cpp:261
+#, kde-format
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Items in recent history:"
+msgstr "Stavki u nedavnom istorijatu:"
+
+#: part/dlggeneral.cpp:276
+#, kde-format
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Overview columns:"
+msgstr "Kolone pregleda:"
+
+#: part/dlggeneral.cpp:283
+#, kde-format
+msgctxt "@item:spinbox Config dialog, general page, page overlap factor"
+msgid "%v%"
+msgstr "%v%"
+
+#: part/dlggeneral.cpp:284
+#, kde-format
+msgctxt "@info:tooltip Config dialog, general page"
+msgid ""
+"Defines how much of the current viewing area will still be visible when "
+"pressing the Page Up/Down keys."
+msgstr ""
+"Određuje koliko će od trenutno prikazanog područja ostati vidljivo po "
+"pritisku na taster PageUp ili PageDown."
+
+#: part/dlggeneral.cpp:286
+#, kde-format
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Page Up/Down overlap:"
+msgstr "Preklapanje na PageUp/PageDown:"
+
+#: part/dlggeneral.cpp:293
+#, kde-format
+msgctxt "@info:tooltip Config dialog, general page"
+msgid "Defines the vertical spacing between pages in continuous mode."
+msgstr "Određuje uspravni razmak između stranica u režimu bez prekida."
+
+#: part/dlggeneral.cpp:295
+#, kde-format
+msgctxt "@label:spinbox Config dialog, general page"
+msgid "Vertical page spacing:"
+msgstr "Uspravni razmak stranica:"
+
+#: part/dlggeneral.cpp:300
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, general page, custom zoom factor"
+msgid "%v%"
+msgstr "%v%"
+
+#: part/dlggeneral.cpp:304
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "100%"
+msgstr "100%"
+
+#: part/dlggeneral.cpp:305
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Fit Width"
+msgstr "uklopljena širina"
+
+#: part/dlggeneral.cpp:306
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Fit Page"
+msgstr "uklopljena stranica"
+
+#: part/dlggeneral.cpp:307
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Auto Fit"
+msgstr "uklopljeno automatski"
+
+#: part/dlggeneral.cpp:308
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Custom"
+msgstr "posebno"
+
+#: part/dlggeneral.cpp:309
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid ""
+"Defines the default zoom mode for files which were never opened before. For "
+"files which were opened before the previous zoom is applied."
+msgstr ""
+"Određuje podrazumijevani režim uveličanja za prvi put otvorene fajlove. Na "
+"fajlove koji su ranije otvarani primjenjuje se prethodno uveličanje."
+
+#: part/dlggeneral.cpp:313
+#, kde-format
+msgctxt "label:listbox Config dialog, general page, default zoom"
+msgid "Default zoom:"
+msgstr "Podrazumijevano uveličanje:"
+
+#: part/dlgperformance.cpp:26
+#, kde-format
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable transparency effects"
+msgstr "Uključi efekte providnosti"
+
+#: part/dlgperformance.cpp:28
+#, kde-format
+msgctxt "@label Config dialog, performance page"
+msgid "CPU usage:"
+msgstr "Iskorišćenje CPU‑a:"
+
+#: part/dlgperformance.cpp:35
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Low"
+msgstr "nisko"
+
+#: part/dlgperformance.cpp:36
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Normal (default)"
+msgstr "normalno (podrazumijevano)"
+
+#: part/dlgperformance.cpp:37
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Aggressive"
+msgstr "agresivno"
+
+#: part/dlgperformance.cpp:38
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
+msgid "Greedy"
+msgstr "pohlepno"
+
+#: part/dlgperformance.cpp:40
+#, kde-format
+msgctxt "@label:listbox Config dialog, performance page, memory usage"
+msgid "Memory usage:"
+msgstr "Iskorišćenje memorije:"
+
+#: part/dlgperformance.cpp:54
+#, kde-format
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable text antialias"
+msgstr "Uključi omekšavanje teksta"
+
+#: part/dlgperformance.cpp:56
+#, kde-format
+msgctxt "@title:group Config dialog, performance page"
+msgid "Rendering options:"
+msgstr "Opcije renderovanja:"
+
+#: part/dlgperformance.cpp:59
+#, kde-format
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable graphics antialias"
+msgstr "Uključi omekšavanje grafike"
+
+#: part/dlgperformance.cpp:64
+#, kde-format
+msgctxt "@option:check Config dialog, performance page"
+msgid "Enable text hinting"
+msgstr "Uključi navođenje teksta"
+
+#: part/dlgperformance.cpp:77
+#, kde-format
+msgid ""
+"Keeps used memory as low as possible. Do not reuse anything. (For systems "
+"with low memory.)"
+msgstr ""
+"Koristi što je manje memorije moguće. Ne koristi ništa ponovo. (Za sisteme "
+"sa malo memorije.)"
+
+#: part/dlgperformance.cpp:80
+#, kde-format
+msgid ""
+"A good compromise between memory usage and speed gain. Preload next page and "
+"boost searches. (For systems with 2GB of memory, typically.)"
+msgstr ""
+"Dobar kompromis između iskorišćenja memorije i dobitka u brzini. Predučitava "
+"sljedeću stranicu i ubrzava pretrage. (Tipično za sisteme sa 2 GB memorije.)"
+
+#: part/dlgperformance.cpp:83
+#, kde-format
+msgid ""
+"Keeps everything in memory. Preload next pages. Boost searches. (For systems "
+"with more than 4GB of memory.)"
+msgstr ""
+"Drži sve u memoriji. Predučitava sljedeće stranice i ubrzava pretrage. (Za "
+"sisteme sa više od 4 GB memorije.)"
+
+#: part/dlgperformance.cpp:87
+#, no-c-format, kde-format
+msgid ""
+"Loads and keeps everything in memory. Preload all pages. (Will use at "
+"maximum 50% of your total memory or your free memory, whatever is bigger.)"
+msgstr ""
+"Učitava i zadržava sve u memoriji. Predučitava sve stranice. (Upotrijebiće "
+"najviše 50% od ukupne memorije ili od slobodne memorije, šta je veće.)"
+
+#: part/dlgpresentation.cpp:38
+#, kde-format
+msgctxt "@label:spinbox Advance automatically: Every n second"
+msgid "every %v second"
+msgid_plural "every %v seconds"
+msgstr[0] "svake %v sekunde"
+msgstr[1] "svake %v sekunde"
+msgstr[2] "svakih %v sekundi"
+msgstr[3] "svake %v sekunde"
+
+#: part/dlgpresentation.cpp:45
+#, kde-format
+msgctxt "@label:spinbox Config dialog, presentation page"
+msgid "Advance automatically:"
+msgstr "Automatski prelazak:"
+
+#: part/dlgpresentation.cpp:53
+#, kde-format
+msgctxt "@option:check Config dialog, presentation page"
+msgid "Loop after last page"
+msgstr "U krug poslije zadnje stranice"
+
+#: part/dlgpresentation.cpp:59
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
+msgid "Tap left/right side to go back/forward"
+msgstr "dodir lijeve/desne strane za nazad/naprijed"
+
+#: part/dlgpresentation.cpp:60
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
+msgid "Tap anywhere to go forward"
+msgstr "dodir bilo gdje za naprijed"
+
+#: part/dlgpresentation.cpp:61
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
+msgid "Disabled"
+msgstr "isključena"
+
+#: part/dlgpresentation.cpp:63
+#, kde-format
+msgctxt "@label:listbox Config dialog, presentation page, tap navigation"
+msgid "Touch navigation:"
+msgstr "Navigacija dodirom:"
+
+#: part/dlgpresentation.cpp:72
+#, kde-format
+msgctxt "@label:chooser Config dialog, presentation page"
+msgid "Background color:"
+msgstr "Pozadinska boja:"
+
+#: part/dlgpresentation.cpp:76
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, cursor visibility"
+msgid "Hidden after delay"
+msgstr "skriven poslije zastoja"
+
+#: part/dlgpresentation.cpp:77
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, cursor visibility"
+msgid "Always visible"
+msgstr "uvijek vidljiv"
+
+#: part/dlgpresentation.cpp:78
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, cursor visibility"
+msgid "Always hidden"
+msgstr "uvijek skriven"
+
+#: part/dlgpresentation.cpp:80
+#, kde-format
+msgctxt "@label:listbox Config dialog, presentation page, cursor visibility"
+msgid "Mouse cursor:"
+msgstr "Pokazivač miša:"
+
+#: part/dlgpresentation.cpp:84
+#, kde-format
+msgctxt "@option:check Config dialog, presentation page"
+msgid "Show progress indicator"
+msgstr "Prikaži pokazatelj napretka"
+
+#: part/dlgpresentation.cpp:90
+#, kde-format
+msgctxt "@option:check Config dialog, presentation page"
+msgid "Show summary page"
+msgstr "Prikaži stranicu sažetka"
+
+#: part/dlgpresentation.cpp:100
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Instant (Never use animations)"
+msgstr "trenutno (bez animacija)"
+
+#: part/dlgpresentation.cpp:101
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Replace"
+msgstr "zamjena"
+
+#: part/dlgpresentation.cpp:102
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Random transition"
+msgstr "slučajan prelaz"
+
+#: part/dlgpresentation.cpp:103
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Blinds vertical"
+msgstr "zakloni uspravni"
+
+#: part/dlgpresentation.cpp:104
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Blinds horizontal"
+msgstr "zakloni vodoravni"
+
+#: part/dlgpresentation.cpp:105
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Box in"
+msgstr "kutija u"
+
+#: part/dlgpresentation.cpp:106
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Box out"
+msgstr "kutija iz"
+
+#: part/dlgpresentation.cpp:107
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Dissolve"
+msgstr "razlaganje"
+
+#: part/dlgpresentation.cpp:108
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Fade"
+msgstr "pretapanje"
+
+#: part/dlgpresentation.cpp:109
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Glitter down"
+msgstr "svjetlucanje nadolje"
+
+#: part/dlgpresentation.cpp:110
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Glitter right"
+msgstr "svjetlucanje udesno"
+
+#: part/dlgpresentation.cpp:111
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Glitter right-down"
+msgstr "svjetlucanje udesno‑nadolje"
+
+#: part/dlgpresentation.cpp:112
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split horizontal in"
+msgstr "podjela vodoravna u"
+
+#: part/dlgpresentation.cpp:113
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split horizontal out"
+msgstr "podjela vodoravna iz"
+
+#: part/dlgpresentation.cpp:114
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split vertical in"
+msgstr "podjela uspravna u"
+
+#: part/dlgpresentation.cpp:115
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Split vertical out"
+msgstr "podjela uspravna iz"
+
+#: part/dlgpresentation.cpp:116
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe down"
+msgstr "brisanje nadolje"
+
+#: part/dlgpresentation.cpp:117
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe right"
+msgstr "brisanje udesno"
+
+#: part/dlgpresentation.cpp:118
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe left"
+msgstr "brisanje ulijevo"
+
+#: part/dlgpresentation.cpp:119
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
+msgid "Wipe up"
+msgstr "brisanje nagore"
+
+#: part/dlgpresentation.cpp:121
+#, kde-format
+msgctxt "@label:listbox Config dialog, presentation page, transitions"
+msgid "Default transition:"
+msgstr "Podrazumijevani prelaz:"
+
+#: part/dlgpresentation.cpp:130
+#, kde-format
+msgctxt "@label:listbox Config dialog, presentation page, preferred screen"
+msgid "Preferred screen:"
+msgstr "Poželjni ekran:"
+
+#: part/dlgpresentation.cpp:137
+#, kde-format
+msgctxt ""
+"@label Config dialog, presentation page, heading line for drawing tool "
+"manager"
+msgid "<h3>Drawing Tools</h3>"
+msgstr "<h3>Alatke crtanja</h3>"
+
+#: part/dlgpresentation.cpp:171
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, preferred screen"
+msgid "Current Screen"
+msgstr "Trenutni ekran"
+
+#: part/dlgpresentation.cpp:172
+#, kde-format
+msgctxt "@item:inlistbox Config dialog, presentation page, preferred screen"
+msgid "Default Screen"
+msgstr "Podrazumijevani ekran"
+
+#: part/dlgpresentation.cpp:178
+#, kde-format
+msgctxt ""
+"@item:inlistbox Config dialog, presentation page, preferred screen. %1 is "
+"the screen number (0, 1, ...). %2 is the screen manufacturer name. %3 is the "
+"screen model name. %4 is the screen name like DVI-0"
+msgid "Screen %1 (%2 %3 %4)"
+msgstr "ekran %1 (%2 %3 %4)"
+
+#: part/dlgpresentation.cpp:190
+#, kde-format
+msgctxt ""
+"@item:inlistbox Config dialog, presentation page, preferred screen. %1 is "
+"the screen number (0, 1, ...), hopefully not 0."
+msgid "Screen %1 (disconnected)"
+msgstr "ekran %1 (nepovezan)"
+
+#: part/drawingtoolactions.cpp:192
+#, kde-format
+msgid "Drawing Tool: %1"
+msgstr "Alatka crtanja: %1"
+
+#: part/drawingtoolactions.cpp:214 part/drawingtoolactions.cpp:215
+#, kde-format
+msgid "Eraser"
+msgstr "Brisač"
+
+#: part/editannottooldialog.cpp:59 part/editdrawingtooldialog.cpp:44
+#, kde-format
+msgid "&Name:"
+msgstr "&Ime:"
+
+#: part/editannottooldialog.cpp:69
+#, kde-format
+msgid "&Type:"
+msgstr "&Tip:"
+
+#: part/editannottooldialog.cpp:82
+#, kde-format
+msgid "Appearance"
+msgstr "Izgled"
+
+#: part/editannottooldialog.cpp:93
+#, kde-format
+msgid "Text markup"
+msgstr "Obilježavanje teksta"
+
+#: part/editannottooldialog.cpp:94
+#, kde-format
+msgid "Geometrical shape"
+msgstr "Geometrijski oblik"
+
+# >> @title:window
+#: part/editannottooldialog.cpp:101
+#, kde-format
+msgid "Create annotation tool"
+msgstr "Stvaranje alatke tumačenja"
+
+# >> @title:window
+#: part/editannottooldialog.cpp:103
+#, kde-format
+msgid "Edit annotation tool"
+msgstr "Uređivanje alatke tumačenja"
+
+#: part/editdrawingtooldialog.cpp:51
+#, kde-format
+msgid "Color:"
+msgstr "Boja:"
+
+#: part/editdrawingtooldialog.cpp:58
+#, kde-format
+msgid "&Pen Width:"
+msgstr "Debljina &olovke:"
+
+#: part/editdrawingtooldialog.cpp:64
+#, kde-format
+msgctxt "@label:spinbox Suffix for the pen width, e.g. '10 px'"
+msgid "%v px"
+msgstr "%v piks."
+
+# >> @title:window
+#: part/editdrawingtooldialog.cpp:79
+#, kde-format
+msgid "Create drawing tool"
+msgstr "Stvaranje alatke crtanja"
+
+# >> @title:window
+#: part/editdrawingtooldialog.cpp:84
+#, kde-format
+msgid "Edit drawing tool"
+msgstr "Uređivanje alatke crtanja"
+
+# >> @item:intext
+#: part/embeddedfilesdialog.cpp:41
+#, kde-format
+msgctxt "Unknown date"
+msgid "Unknown"
+msgstr "nepoznat"
+
+#: part/embeddedfilesdialog.cpp:47
+#, kde-format
+msgctxt "@title:window"
+msgid "Embedded Files"
+msgstr "Ugniježđeni fajlovi"
+
+#: part/embeddedfilesdialog.cpp:61
+#, kde-format
+msgctxt "@action:button"
+msgid "View"
+msgstr "Prikaži"
+
+#: part/embeddedfilesdialog.cpp:66
+#, kde-format
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Otvori"
+
+#: part/embeddedfilesdialog.cpp:74
+#, kde-format
+msgctxt "@title:column"
+msgid "Name"
+msgstr "ime"
+
+#: part/embeddedfilesdialog.cpp:75
+#, kde-format
+msgctxt "@title:column"
+msgid "Description"
+msgstr "opis"
+
+#: part/embeddedfilesdialog.cpp:76
+#, kde-format
+msgctxt "@title:column"
+msgid "Size"
+msgstr "veličina"
+
+#: part/embeddedfilesdialog.cpp:77
+#, kde-format
+msgctxt "@title:column"
+msgid "Created"
+msgstr "napravljeno"
+
+#: part/embeddedfilesdialog.cpp:78
+#, kde-format
+msgctxt "@title:column"
+msgid "Modified"
+msgstr "izmijenjeno"
+
+# >> @title:window
+#: part/embeddedfilesdialog.cpp:169
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Save As…"
+msgstr "&Sačuvaj kao…"
+
+#: part/embeddedfilesdialog.cpp:170
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&View…"
+msgstr "&Prikaži…"
+
+#: part/embeddedfilesdialog.cpp:171
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Open…"
+msgstr "&Otvori…"
+
+#: part/exportimagedialog.cpp:41
+#, kde-format
+msgid "PNG"
+msgstr "PNG"
+
+#: part/exportimagedialog.cpp:44
+#, kde-format
+msgid "Output path:"
+msgstr "Izlazna putanja:"
+
+#: part/exportimagedialog.cpp:48
+#, kde-format
+msgid "..."
+msgstr "..."
+
+#: part/exportimagedialog.cpp:50
+#, kde-format
+msgid ""
+"The images would be exported in a subfolder in this path of the same name as "
+"the file"
+msgstr ""
+"Slike će biti izvezene u potfasciklu ove putanje sa istim imenom kao fajl"
+
+#: part/exportimagedialog.cpp:54
+#, kde-format
+msgid "Export range"
+msgstr "Opseg izvoza"
+
+#: part/exportimagedialog.cpp:57
+#, kde-format
+msgid "Export all"
+msgstr "Sve stranice"
+
+#: part/exportimagedialog.cpp:59
+#, kde-format
+msgid "Pages from"
+msgstr "Stranice od"
+
+#: part/exportimagedialog.cpp:60
+#, kde-format
+msgid "to"
+msgstr "do"
+
+#: part/exportimagedialog.cpp:111
+#, kde-format
+msgid "Export"
+msgstr "Izvezi"
+
+#: part/exportimagedialog.cpp:130
+#, kde-format
+msgid "Export Image"
+msgstr "Izvoz slika"
+
+#: part/exportimagedialog.cpp:225
+#, kde-format
+msgid "Failed to save a file %1"
+msgstr "Ne mogu da sačuvam fajl %1"
+
+#: part/exportimagedialog.cpp:225 part/exportimagedialog.cpp:252
+#, kde-format
+msgid "Failed"
+msgstr "Neuspjeh"
+
+#: part/exportimagedialog.cpp:252
+#, kde-format
+msgid "Failed creating folder to save images to: %1"
+msgstr "Ne mogu da napravim fasciklu za upisivanje slika: %1"
+
+#: part/exportimagedialog.cpp:255
+#, kde-format
+msgid "Exporting images"
+msgstr "Izvozim slike"
+
+#: part/exportimagedialog.cpp:255
+#, kde-format
+msgid "Cancel"
+msgstr "Odustani"
+
+#: part/fileprinterpreview.cpp:113
+#, kde-format
+msgid "Could not load print preview part"
+msgstr "Ne mogu da učitam dio za pregled pred štampanje"
+
+#: part/fileprinterpreview.cpp:125
+#, kde-format
+msgid "Print Preview"
+msgstr "Pregled pred štampanje"
+
+#: part/findbar.cpp:34 part/presentationsearchbar.cpp:63
+#, kde-format
+msgid "Close"
+msgstr "Zatvori"
+
+#: part/findbar.cpp:38
+#, kde-format
+msgctxt "Find text"
+msgid "F&ind:"
+msgstr "&Nađi"
+
+#: part/findbar.cpp:49
+#, kde-format
+msgid "Text to search for"
+msgstr "Tekst koji se traži"
+
+#: part/findbar.cpp:54
+#, kde-format
+msgctxt "Find and go to the next search match"
+msgid "Next"
+msgstr "Sljedeće"
+
+#: part/findbar.cpp:55
+#, kde-format
+msgid "Jump to next match"
+msgstr "Skoči na sljedeće poklapanje"
+
+#: part/findbar.cpp:58
+#, kde-format
+msgctxt "Find and go to the previous search match"
+msgid "Previous"
+msgstr "Prethodno"
+
+#: part/findbar.cpp:59
+#, kde-format
+msgid "Jump to previous match"
+msgstr "Skoči na prethodno poklapanje"
+
+#: part/findbar.cpp:64
+#, kde-format
+msgid "Modify search behavior"
+msgstr "Izmijeni ponašanje pretrage"
+
+#: part/findbar.cpp:66
+#, kde-format
+msgid "Case sensitive"
+msgstr "Razlikuj veličinu slova"
+
+#: part/findbar.cpp:68
+#, kde-format
+msgid "From current page"
+msgstr "Od tekuće stranice"
+
+#: part/findbar.cpp:70
+#, kde-format
+msgid "Find as you type"
+msgstr "Traži dok kucam"
+
+# >> @item
+#: part/formwidgets.cpp:872
+#, kde-format
+msgid "All Files (*)"
+msgstr "svi fajlovi (*)"
+
+#: part/formwidgets.cpp:1282
+#, kde-format
+msgctxt "Digital signature"
+msgid "Signature placeholder (Click to Sign)"
+msgstr "Polje za potpis (kliknite da potpišete)"
+
+#: part/formwidgets.cpp:1348 part/signaturepanel.cpp:97
+#, kde-format
+msgid "&Sign…"
+msgstr "&Potpiši…"
+
+#: part/formwidgets.cpp:1352 part/signaturepropertiesdialog.cpp:43
+#, kde-format
+msgid "Signature Properties"
+msgstr "Svojstva potpisa"
+
+#: part/ktreeviewsearchline.cpp:283
+#, kde-format
+msgid "Search Options"
+msgstr "Opcije pretrage"
+
+#: part/ktreeviewsearchline.cpp:284
+#, kde-format
+msgctxt "Enable case sensitive search in the side navigation panels"
+msgid "Case Sensitive"
+msgstr "Razlikuj veličinu slova"
+
+#: part/ktreeviewsearchline.cpp:287
+#, kde-format
+msgctxt "Enable regular expression search in the side navigation panels"
+msgid "Regular Expression"
+msgstr "Regularni izraz"
+
+#: part/layers.cpp:33 part/part.cpp:2343
+#, kde-format
+msgid "Layers"
+msgstr "Slojevi"
+
+#: part/minibar.cpp:192
+#, kde-format
+msgctxt "Layouted like: '5 [pages] of 10'"
+msgid "of"
+msgstr "od"
+
+#: part/pageview.cpp:729
+#, kde-format
+msgid "Zoom"
+msgstr "Uveličaj"
+
+#: part/pageview.cpp:741
+#, kde-format
+msgid "Zoom to 100%"
+msgstr "Uveličaj na 100%"
+
+#: part/pageview.cpp:752
+#, kde-format
+msgid "Rotate &Right"
+msgstr "Rotiraj u&desno"
+
+#: part/pageview.cpp:753
+#, kde-format
+msgctxt "Rotate right"
+msgid "Right"
+msgstr "Udesno"
+
+#: part/pageview.cpp:757
+#, kde-format
+msgid "Rotate &Left"
+msgstr "Rotiraj u&lijevo"
+
+#: part/pageview.cpp:758
+#, kde-format
+msgctxt "Rotate left"
+msgid "Left"
+msgstr "Ulijevo"
+
+#: part/pageview.cpp:762
+#, kde-format
+msgid "Original Orientation"
+msgstr "Prvobitna orijentacija"
+
+#: part/pageview.cpp:768
+#, kde-format
+msgid "&Trim View"
+msgstr "&Sasijeci prikaz"
+
+#: part/pageview.cpp:772
+#, kde-format
+msgid "&Trim Margins"
+msgstr "&Sasijeci margine"
+
+#: part/pageview.cpp:779
+#, kde-format
+msgid "Trim To &Selection"
+msgstr "Sasijeci na &izbor"
+
+#: part/pageview.cpp:785
+#, kde-format
+msgid "Fit &Width"
+msgstr "Uklopi &širinu"
+
+#: part/pageview.cpp:789
+#, kde-format
+msgid "Fit &Page"
+msgstr "Uklopi &stranicu"
+
+#: part/pageview.cpp:793
+#, kde-format
+msgid "&Auto Fit"
+msgstr "Uklopi &automatski"
+
+#: part/pageview.cpp:797
+#, kde-format
+msgid "Fit Wi&ndow to Page"
+msgstr "Uklopi prozor na &stranicu"
+
+#: part/pageview.cpp:804
+#, kde-format
+msgid "&View Mode"
+msgstr "Režim &prikaza"
+
+#: part/pageview.cpp:816
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "&Single Page"
+msgstr "&Jedna stranica"
+
+#: part/pageview.cpp:817
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "&Facing Pages"
+msgstr "&Naspramne stranice"
+
+#: part/pageview.cpp:818
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "Facing Pages (&Center First Page)"
+msgstr "Naspramne stranice (prva &centrirana)"
+
+#: part/pageview.cpp:821
+#, kde-format
+msgctxt "@item:inmenu"
+msgid "&Overview"
+msgstr "&Pregled"
+
+#: part/pageview.cpp:833
+#, kde-format
+msgid "&Continuous"
+msgstr "&Bez prekida"
+
+#: part/pageview.cpp:840
+#, kde-format
+msgctxt "@action page layout"
+msgid "Use Right to Left Reading Direction"
+msgstr "Koristi smjer čitanja zdesna ulijevo"
+
+#: part/pageview.cpp:849
+#, kde-format
+msgid "&Browse"
+msgstr "&Pregledaj"
+
+#: part/pageview.cpp:857
+#, kde-format
+msgid "&Zoom"
+msgstr "U&veličaj"
+
+#: part/pageview.cpp:877
+#, kde-format
+msgid "Area &Selection"
+msgstr "Izbor &oblasti"
+
+#: part/pageview.cpp:884
+#, kde-format
+msgid "&Text Selection"
+msgstr "Izbor &teksta"
+
+#: part/pageview.cpp:891
+#, kde-format
+msgid "T&able Selection"
+msgstr "Izbor t&abele"
+
+#: part/pageview.cpp:898
+#, kde-format
+msgid "&Magnifier"
+msgstr "&Uveličavač"
+
+#: part/pageview.cpp:907
+#, kde-format
+msgctxt "@action"
+msgid "Selection Tools"
+msgstr "Alatke izbora"
+
+#: part/pageview.cpp:933
+#, kde-format
+msgid "Digitally &Sign…"
+msgstr "&Digitalno potpiši…"
+
+#: part/pageview.cpp:939
+#, kde-format
+msgid "Speak Whole Document"
+msgstr "Izgovori cio dokument"
+
+#: part/pageview.cpp:944
+#, kde-format
+msgid "Speak From Current Page"
+msgstr "Izgovori od tekuće stranice"
+
+#: part/pageview.cpp:949
+#, kde-format
+msgid "Speak Current Page"
+msgstr "Izgovori tekuću stranicu"
+
+#: part/pageview.cpp:954
+#, kde-format
+msgid "Stop Speaking"
+msgstr "Prestani da govoriš"
+
+#: part/pageview.cpp:959
+#, kde-format
+msgid "Pause/Resume Speaking"
+msgstr "Pauziraj/nastavi govor"
+
+#: part/pageview.cpp:971
+#, kde-format
+msgid "Scroll Up"
+msgstr "Klizaj nagore"
+
+#: part/pageview.cpp:977
+#, kde-format
+msgid "Scroll Down"
+msgstr "Klizaj nadolje"
+
+#: part/pageview.cpp:983
+#, kde-format
+msgid "Scroll Page Up"
+msgstr "Klizaj stranicu nagore"
+
+#: part/pageview.cpp:989
+#, kde-format
+msgid "Scroll Page Down"
+msgstr "Klizaj stranicu nadolje"
+
+#: part/pageview.cpp:995
+#, kde-format
+msgid "Show Forms"
+msgstr "Prikaži formulare"
+
+#: part/pageview.cpp:1512
+#, kde-format
+msgid " Loaded a one-page document."
+msgid_plural " Loaded a %1-page document."
+msgstr[0] " Učitan je dokument sa %1 stranicom."
+msgstr[1] " Učitan je dokument sa %1 stranice."
+msgstr[2] " Učitan je dokument sa %1 stranica."
+msgstr[3] " Učitan je dokument sa jednom stranicom."
+
+#: part/pageview.cpp:2792
+#, kde-format
+msgid "Copy Table Contents to Clipboard"
+msgstr "Kopiraj sadržaj tabele u klipbord"
+
+#: part/pageview.cpp:3142
+#, kde-format
+msgid "Text (1 character)"
+msgid_plural "Text (%1 characters)"
+msgstr[0] "Tekst (%1 znak)"
+msgstr[1] "Tekst (%1 znaka)"
+msgstr[2] "Tekst (%1 znakova)"
+msgstr[3] "Tekst (1 znak)"
+
+#: part/pageview.cpp:3143 part/pageview.cpp:3165
+#, kde-format
+msgid "Copy to Clipboard"
+msgstr "Kopiraj u klipbord"
+
+#: part/pageview.cpp:3145 part/pageview.cpp:3364 part/part.cpp:841
+#, kde-format
+msgid "Copy Text (Without line breaks)"
+msgstr "Kopiraj tekst (bez preloma redova)"
+
+#: part/pageview.cpp:3156 part/pageview.cpp:3368
+#, kde-format
+msgid "Speak Text"
+msgstr "Izgovori tekst"
+
+#: part/pageview.cpp:3164
+#, kde-format
+msgid "Image (%1 × %2 pixels)"
+msgstr "Slika (%1 × %2 piksela)"
+
+#: part/pageview.cpp:3166
+#, kde-format
+msgid "Save to File…"
+msgstr "Sačuvaj u fajl…"
+
+#: part/pageview.cpp:3186
+#, kde-format
+msgid "Image [%1 × %2] copied to clipboard."
+msgstr "Slika [%1 × %2] kopirana je u klipbord."
+
+# >> @title:window
+#: part/pageview.cpp:3189
+#, kde-format
+msgid "Save file"
+msgstr "Upisivanje fajla"
+
+# >> @item
+#: part/pageview.cpp:3189
+#, kde-format
+msgid "Images (*.png *.jpeg)"
+msgstr "slike (*.png *.jpeg)"
+
+#: part/pageview.cpp:3191
+#, kde-format
+msgid "File not saved."
+msgstr "Fajl nije sačuvan."
+
+#: part/pageview.cpp:3202
+#, kde-format
+msgid "Image [%1 × %2] saved to %3 file."
+msgstr "Slika [%1 × %2] sačuvana je u fajl ‘%3’."
+
+#: part/pageview.cpp:3363
+#, kde-format
+msgid "Copy Text"
+msgstr "Kopiraj tekst"
+
+#: part/pageview.cpp:3386
+#, kde-format
+msgid "Go to '%1'"
+msgstr "Idi na „%1“"
+
+#: part/pageview.cpp:4433 part/part.cpp:3230
+#, kde-format
+msgid "Fit Width"
+msgstr "uklopljena širina"
+
+#: part/pageview.cpp:4433
+#, kde-format
+msgid "Fit Page"
+msgstr "uklopljena stranica"
+
+#: part/pageview.cpp:4433
+#, kde-format
+msgid "Auto Fit"
+msgstr "uklopljeno automatski"
+
+#: part/pageview.cpp:4456
+#, kde-format
+msgctxt ""
+"Zoom percentage value %1 will be replaced by the actual zoom factor value, "
+"so make sure you include it in your translation in order to not to break "
+"anything"
+msgid "%1%"
+msgstr "%1%"
+
+#: part/pageview.cpp:4809
+#, kde-format
+msgid "Search for '%1' with"
+msgstr "Potraži „%1“ pomoću"
+
+#: part/pageview.cpp:4823
+#, kde-format
+msgid "Configure Web Shortcuts…"
+msgstr "Podesi veb prečice…"
+
+#: part/pageview.cpp:4849
+#, kde-format
+msgid "Follow This Link"
+msgstr "Prati ovu vezu"
+
+#: part/pageview.cpp:4860
+#, kde-format
+msgid "Copy Link Address"
+msgstr "Kopiraj adresu veze"
+
+#: part/pageview.cpp:4917
+#, kde-format
+msgid "Search for '%1' in this document"
+msgstr "Potraži „%1“ u ovom dokumentu"
+
+#: part/pageview.cpp:5450
+#, kde-format
+msgid "Welcome"
+msgstr "Dobro došli"
+
+#: part/pageview.cpp:5571
+#, kde-format
+msgid "Select zooming area. Right-click to zoom out."
+msgstr "Izaberite oblast uveličanja. Kliknite desnim za umanjenje."
+
+#: part/pageview.cpp:5586
+#, kde-format
+msgid "Click to see the magnified view."
+msgstr "Kliknite za uveličan prikaz."
+
+#: part/pageview.cpp:5603
+#, kde-format
+msgid "Draw a rectangle around the text/graphics to copy."
+msgstr "Iscrtajte pravougaonik oko teksta/grafike za kopiranje."
+
+#: part/pageview.cpp:5619
+#, kde-format
+msgid "Select text"
+msgstr "Izaberi tekst"
+
+#: part/pageview.cpp:5635
+#, kde-format
+msgid ""
+"Draw a rectangle around the table, then click near edges to divide up; press "
+"Esc to clear."
+msgstr ""
+"Iscrtajte pravougaonik oko tabele, pa klikćite blizu ivica da je izdelite; "
+"pritisnite Esc da očistite."
+
+#: part/pageview.cpp:5650 part/pageview.cpp:5658
+#, kde-format
+msgid ""
+"All your signing certificates are invalid. In case signing worked before, "
+"please check their validity dates."
+msgstr ""
+"Nijedan od vaših sertifikata za potpisivanje nije valjan. Ako je "
+"potpisivanje ranije radilo, provjerite datume njihovog važenja."
+
+#: part/pageview.cpp:5651
+#, kde-format
+msgid "No valid certificates"
+msgstr "Nema valjanih sertifikata"
+
+# >> @title:window
+#: part/pageview.cpp:5652 part/pageview.cpp:5667
+#, kde-format
+msgid "Open Certificate Manager"
+msgstr "Otvori menadžer sertifikata"
+
+#: part/pageview.cpp:5663
+#, kde-format
+msgid ""
+"There are no available signing certificates.<br/>Launch Certificate Manager "
+"to import or manage certificates<br/>For more information, please see the "
+"section about <a href=\"%1\">Adding Digital Signatures</a> in the manual."
+msgstr ""
+"Nema dostupnih sertifikata za potpisivanje.<br/>Pokrenite menadžer "
+"sertifikata da biste uvezli sertifikate ili upravljali njima<br/>Za više "
+"detalja pogledajte odjeljak o <a href=\"%1\">dodavanju digitalnih potpisa</"
+"a> u priručniku."
+
+#: part/pageview.cpp:5666 part/pageview.cpp:5678
+#, kde-format
+msgid "No certificates found"
+msgstr "Nije nađen nijedan sertifikat"
+
+#: part/pageview.cpp:5676
+#, kde-format
+msgid ""
+"There are no available signing certificates.<br/>For more information, "
+"please see the section about <a href=\"%1\">Adding Digital Signatures</a> in "
+"the manual."
+msgstr ""
+"Nema dostupnih sertifikata za potpisivanje.<br/>Za više detalja pogledajte "
+"odjeljak o <a href=\"%1\">dodavanju digitalnih potpisa</a> u priručniku."
+
+#: part/pageview.cpp:5699
+#, kde-format
+msgid "You have unsaved changes. Please save the document before signing it."
+msgstr "Imate nesačuvanih izmijena. Sačuvajte dokument prije potpisivanja."
+
+#: part/pageview.cpp:5722
+#, kde-format
+msgid "Draw a rectangle to insert the signature field"
+msgstr "Iscrtajte pravougaonik da umetnete polje za potpis"
+
+# >> @info
+#: part/pageview.cpp:5872
+#, kde-format
+msgid "Draw a rectangle around the page area you wish to keep visible"
+msgstr ""
+"Iscrtajte pravougaonik oko dijela stranice koji želite da bude vidljiv."
+
+#: part/pageviewannotator.cpp:262
+#, kde-format
+msgid "New Text Note"
+msgstr "Tekst nove bilješke"
+
+#: part/pageviewannotator.cpp:262
+#, kde-format
+msgid "Text of the new note:"
+msgstr "Tekst nove bilješke:"
+
+#: part/pageviewannotator.cpp:408
+#, kde-format
+msgid ""
+"Signed by: %1\n"
+"\n"
+"Date: %2"
+msgstr ""
+"Potpisnik: %1\n"
+"\n"
+"Datum: %2"
+
+#: part/pageviewannotator.cpp:1193
+#, kde-format
+msgid "Author name"
+msgstr "Ime autora"
+
+#: part/pageviewannotator.cpp:1193
+#, kde-format
+msgid "Author name for the annotation:"
+msgstr "Ime autora za tumačenje:"
+
+#: part/pageviewannotator.cpp:1254
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Draw an ellipse (drag to select a zone)"
+msgstr "Elipsa (vucite da izaberete zonu)"
+
+#: part/pageviewannotator.cpp:1256
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Highlight text"
+msgstr "Isticanje teksta"
+
+#: part/pageviewannotator.cpp:1258
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Draw a freehand line"
+msgstr "Linija slobodnom rukom"
+
+#: part/pageviewannotator.cpp:1260
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Inline Text Annotation (drag to select a zone)"
+msgstr "Utkano tekstualno tumačenje (vucite da izaberete zonu)"
+
+#: part/pageviewannotator.cpp:1262
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Put a pop-up note"
+msgstr "Iskačuća bilješka"
+
+#: part/pageviewannotator.cpp:1264
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Draw a polygon (click on the first point to close it)"
+msgstr "Poligon (kliknite na prvu tačku da ga zatvorite)"
+
+#: part/pageviewannotator.cpp:1266
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Draw a rectangle"
+msgstr "Pravougaonik"
+
+#: part/pageviewannotator.cpp:1268
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Squiggle text"
+msgstr "Talasasto po tekstu"
+
+#: part/pageviewannotator.cpp:1270
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Put a stamp symbol"
+msgstr "Simbol pečata"
+
+#: part/pageviewannotator.cpp:1272
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Draw a straight line"
+msgstr "Prava linija"
+
+#: part/pageviewannotator.cpp:1274
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Strike out text"
+msgstr "Precrtan tekst"
+
+#: part/pageviewannotator.cpp:1276
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Underline text"
+msgstr "Podvučen tekst"
+
+#: part/pageviewannotator.cpp:1278
+#, kde-format
+msgctxt "Annotation tool"
+msgid "Typewriter Annotation (drag to select a zone)"
+msgstr "Tumačenje pisaćom mašinom (vucite da izaberete zonu)"
+
+# >> @item:inlistbox Type of geometric annotation
+#: part/pageviewannotator.cpp:1337
+#, kde-format
+msgid "Highlighter"
+msgstr "isticač"
+
+#: part/pageviewannotator.cpp:1634
+#, kde-format
+msgid "Add favorite annotation"
+msgstr "Dodavanje omiljenog tumačenja"
+
+#: part/pageviewannotator.cpp:1634
+#, kde-format
+msgid "Custom annotation name:"
+msgstr "Posebno ime tumačenja:"
+
+#. i18n: ectx: Menu (file)
+#: part/part-viewermode.rc:6 part/part.rc:5
+#, kde-format
+msgid "&File"
+msgstr "&Fajl"
+
+#. i18n: ectx: Menu (settings)
+#: part/part-viewermode.rc:10 part/part.rc:93
+#, kde-format
+msgid "&Settings"
+msgstr "&Podešavanje"
+
+#. i18n: ectx: Menu (help)
+#: part/part-viewermode.rc:15 part/part.rc:100
+#, kde-format
+msgid "&Help"
+msgstr "&Pomoć"
+
+#. i18n: ectx: Menu (view_orientation)
+#: part/part-viewermode.rc:32 part/part.rc:46
+#, kde-format
+msgid "&Orientation"
+msgstr "&Orijentacija"
+
+#. i18n: ectx: Menu (bookmarks)
+#. i18n: ectx: Menu (okular_bookmarks)
+#: part/part-viewermode.rc:50 part/part.rc:67
+#, kde-format
+msgid "&Bookmarks"
+msgstr "&Obilježivači"
+
+#. i18n: ectx: ToolBar (OkularViewerToolBar)
+#: part/part-viewermode.rc:63
+#, kde-format
+msgid "Viewer Toolbar"
+msgstr "Traka prikazivača"
+
+#: part/part.cpp:406 part/thumbnaillist.cpp:46
+#, kde-format
+msgid "Thumbnails"
+msgstr "Sličice"
+
+#: part/part.cpp:412 part/preferencesdialog.cpp:50 part/side_reviews.cpp:97
+#, kde-format
+msgid "Annotations"
+msgstr "Tumačenja"
+
+#: part/part.cpp:436
+#, kde-format
+msgid ""
+"This document contains annotations or form data that were saved internally "
+"by a previous Okular version. Internal storage is <b>no longer supported</b>."
+"<br/>Please save to a file in order to move them if you want to continue to "
+"edit the document."
+msgstr ""
+"Ovaj dokument sadrži tumačenja ili podatke formulara sačuvane interno nekim "
+"prethodnim izdanjem Okulara. Interno skladištenje <b>više nije podržano</b>."
+"<br/>Sačuvajte u fajl da biste ih premjestili ako želite da nastavite sa "
+"uređivanjem dokumenta."
+
+#: part/part.cpp:444
+#, kde-format
+msgid ""
+"This document has embedded files. <a href=\"okular:/embeddedfiles\">Click "
+"here to see them</a> or go to File -> Embedded Files."
+msgstr ""
+"Ovaj dokument sadrži ugniježđene fajlove. <a href=\"okular:/embeddedfiles"
+"\">Kliknite ovdje da ih vidite</a> ili idite do <i>Fajl→Ugniježđeni fajlovi</"
+"i>."
+
+#: part/part.cpp:468
+#, kde-format
+msgctxt "This is a normal pdf feature, but can be abused by hostile parties"
+msgid ""
+"This document has elements that might be hidden or shown differently when "
+"printed. For important documents, please verify both."
+msgstr ""
+"Ovaj dokument ima elemente koji pri štampanju mogu biti skriveni ili "
+"drugačije prikazani. Za važne dokumente provjerite i jedno i drugo."
+
+#: part/part.cpp:479
+#, kde-format
+msgid ""
+"Signing in progress. You can adjust the position and size of the signature"
+msgstr "Potpisivanje u toku. Možete da podesite položaj i veličinu potpisa"
+
+#: part/part.cpp:481
+#, kde-format
+msgctxt "@action:button finish the signing process"
+msgid "Finish Signing"
+msgstr "Završi potpisivanje"
+
+#: part/part.cpp:651
+#, kde-format
+msgctxt "Previous page"
+msgid "Previous"
+msgstr "Prethodna"
+
+#: part/part.cpp:652
+#, kde-format
+msgid "Go back to the Previous Page"
+msgstr "Vrati se na prethodnu stranicu"
+
+#: part/part.cpp:653
+#, kde-format
+msgid "Moves to the previous page of the document"
+msgstr "Pomijera na prethodnu stranicu dokumenta"
+
+#: part/part.cpp:660
+#, kde-format
+msgctxt "Next page"
+msgid "Next"
+msgstr "Sljedeća"
+
+#: part/part.cpp:661
+#, kde-format
+msgid "Advance to the Next Page"
+msgstr "Produži na sljedeću stranicu"
+
+#: part/part.cpp:662
+#, kde-format
+msgid "Moves to the next page of the document"
+msgstr "Pomijera na sljedeću stranicu dokumenta"
+
+#: part/part.cpp:670
+#, kde-format
+msgid "Beginning of the document"
+msgstr "Početak dokumenta"
+
+#: part/part.cpp:671
+#, kde-format
+msgid "Moves to the beginning of the document"
+msgstr "Pomijera na početak dokumenta"
+
+#: part/part.cpp:675
+#, kde-format
+msgid "End of the document"
+msgstr "Kraj dokumenta"
+
+#: part/part.cpp:676
+#, kde-format
+msgid "Moves to the end of the document"
+msgstr "Pomijera na kraj dokumenta"
+
+#: part/part.cpp:690
+#, kde-format
+msgid "Rename the current bookmark"
+msgstr "Preimenuj tekući obilježivač"
+
+#: part/part.cpp:694
+#, kde-format
+msgid "Previous Bookmark"
+msgstr "Prethodni obilježivač"
+
+#: part/part.cpp:696
+#, kde-format
+msgid "Go to the previous bookmark"
+msgstr "Idi na prethodni obilježivač"
+
+#: part/part.cpp:700
+#, kde-format
+msgid "Next Bookmark"
+msgstr "Sljedeći obilježivač"
+
+#: part/part.cpp:702
+#, kde-format
+msgid "Go to the next bookmark"
+msgstr "Idi na sljedeći obilježivač"
+
+#: part/part.cpp:732
+#, kde-format
+msgid "Configure Okular…"
+msgstr "Podesi Okular…"
+
+# >> @title:window
+#: part/part.cpp:735
+#, kde-format
+msgid "Configure Viewer…"
+msgstr "Podesi prikazivač…"
+
+#: part/part.cpp:771
+#, kde-format
+msgid "About Backend"
+msgstr "O pozadini"
+
+#: part/part.cpp:776
+#, kde-format
+msgid "Reloa&d"
+msgstr "&Ponovo učitaj"
+
+#: part/part.cpp:778
+#, kde-format
+msgid "Reload the current document from disk."
+msgstr "Učitaj dokument ponovo sa diska."
+
+#: part/part.cpp:784
+#, kde-format
+msgid "Close &Find Bar"
+msgstr "Zatvori traku za &pretragu"
+
+#: part/part.cpp:789
+#, kde-format
+msgid "Page Number"
+msgstr "Broj stranice"
+
+#: part/part.cpp:793
+#, kde-format
+msgctxt "@action"
+msgid "Configure Color Modes…"
+msgstr "Podesi režime boje…"
+
+#: part/part.cpp:833 part/part.cpp:3235
+#, kde-format
+msgid "Paste Annotation"
+msgstr "Nalijepi tumačenje"
+
+#: part/part.cpp:851
+#, kde-format
+msgid "Select All Text on Current Page"
+msgstr "Izaberi sav tekst na tekućoj stranici"
+
+#: part/part.cpp:864
+#, kde-format
+msgid "Show S&idebar"
+msgstr "Prikaži &bočnu traku"
+
+#: part/part.cpp:873
+#, kde-format
+msgid "Show &Page Bar"
+msgstr "Prikaži &traku stranica"
+
+#: part/part.cpp:879
+#, kde-format
+msgid "Show &Signatures Panel"
+msgstr "Prikaži panel &potpisa"
+
+#: part/part.cpp:890
+#, kde-format
+msgid "&Embedded Files"
+msgstr "&Ugniježđeni fajlovi"
+
+#: part/part.cpp:896
+#, kde-format
+msgid "E&xport As"
+msgstr "I&zvezi kao"
+
+#: part/part.cpp:913
+#, kde-format
+msgid "S&hare"
+msgstr "Po&dijeli"
+
+#: part/part.cpp:922
+#, kde-format
+msgid "P&resentation"
+msgstr "&Prezentacija"
+
+#: part/part.cpp:929
+#, kde-format
+msgid "Open Con&taining Folder"
+msgstr "Otvori obuhvatajuću &fasciklu"
+
+#: part/part.cpp:943
+#, kde-format
+msgid "&Import PostScript as PDF…"
+msgstr "&Uvezi PostScript kao PDF…"
+
+#: part/part.cpp:947
+#, kde-format
+msgid "Switch Blackscreen Mode"
+msgstr "Režim crnog ekrana"
+
+#: part/part.cpp:955
+#, kde-format
+msgid "Erase Drawing"
+msgstr "Izbriši crtež"
+
+#: part/part.cpp:960
+#, kde-format
+msgid "Configure Annotations…"
+msgstr "Podesi tumačenja…"
+
+#: part/part.cpp:965
+#, kde-format
+msgid "Play/Pause Presentation"
+msgstr "Pusti/pauziraj prezentaciju"
+
+#: part/part.cpp:1117
+#, kde-format
+msgid ""
+"You have just modified the open document, but this kind of document can not "
+"be saved.\n"
+"Any modification will be lost once Okular is closed."
+msgstr ""
+"Upravo ste izmijenili otvoreni dokument, ali ova vrsta dokumenta ne može da "
+"se sačuva.\n"
+"Sve izmjene biće izgubljene kada se Okular zatvori."
+
+#: part/part.cpp:1118
+#, kde-format
+msgid "Document can't be saved"
+msgstr "Dokument ne može da se sačuva"
+
+#: part/part.cpp:1147
+#, kde-format
+msgid "Could not open '%1' (%2) "
+msgstr "Ne mogu da otvorim „%1“ (%2)"
+
+#: part/part.cpp:1200
+#, kde-format
+msgid "The loading of %1 has been canceled."
+msgstr "Učitavanje %1 je otkazano."
+
+#: part/part.cpp:1216
+#, kde-format
+msgid "Could not open %1. Reason: %2"
+msgstr "Ne mogu da otvorim „%1“. Razlog: %2"
+
+#: part/part.cpp:1310
+#, kde-format
+msgid ""
+"The program \"ps2pdf\" was not found, so Okular can not import PS files "
+"using it."
+msgstr ""
+"Naredba ‘ps2pdf’ nije nađena, pa Okular ne može da uveze PS fajlove pomoću "
+"nje."
+
+#: part/part.cpp:1310
+#, kde-format
+msgid "ps2pdf not found"
+msgstr "‘ps2pdf’ nije nađena"
+
+#: part/part.cpp:1315
+#, kde-format
+msgid "PostScript files (%1)"
+msgstr "PostScript fajlovi (%1)"
+
+#: part/part.cpp:1330
+#, kde-format
+msgid "Importing PS file as PDF (this may take a while)…"
+msgstr "Uvozim PS fajl kao PDF (može da potraje)…"
+
+#: part/part.cpp:1462
+#, kde-format
+msgctxt "%1 is filename of the file to open"
+msgid "Please enter the password to read the document: %1"
+msgstr "Unesite lozinku za čitanje dokumenta: %1"
+
+#: part/part.cpp:1464
+#, kde-format
+msgctxt "%1 is filename of the file to open"
+msgid "Incorrect password. Try again: %1"
+msgstr "Pogrešna lozinka. Pokušajte ponovo: %1"
+
+#: part/part.cpp:1475
+#, kde-format
+msgid "Document Password"
+msgstr "Lozinka dokumenta"
+
+#: part/part.cpp:1598
+#, kde-format
+msgid "This document has XFA forms, which are currently <b>unsupported</b>."
+msgstr "Ovaj dokument ima XFA formulare, koji trenutno <b>nisu</b> podržani."
+
+#: part/part.cpp:1605
+#, kde-format
+msgid ""
+"This document has forms. Click on the button to interact with them, or use "
+"View -> Show Forms."
+msgstr ""
+"Ovaj dokument sadrži formulare. Kliknite na dugme da interagujete sa njima "
+"ili koristite „Prikaz→Prikaži formulare“."
+
+#: part/part.cpp:1622
+#, kde-format
+msgid ""
+"All editing and interactive features for this document are disabled. Please "
+"save a copy and reopen to edit this document."
+msgstr ""
+"Sve mogućnosti uređivanja i interakcije za ovaj dokument su isključene. "
+"Sačuvajte kopiju i ponovo je otvorite da biste uređivali dokument."
+
+#: part/part.cpp:1754
+#, kde-format
+msgid ""
+"This document wants to be shown full screen.\n"
+"Leave normal mode and enter presentation mode?"
+msgstr ""
+"Ovaj dokument želi da bude prikazan preko cijelog ekrana.\n"
+"Napustiti običan režim i ući u režim prezentacije?"
+
+#: part/part.cpp:1756
+#, kde-format
+msgid "Request to Change Viewing Mode"
+msgstr "Zahtjev za promjenu režima prikaza"
+
+#: part/part.cpp:1757
+#, kde-format
+msgid "Enter Presentation Mode"
+msgstr "Uđi u režim prezentacije"
+
+#: part/part.cpp:1758
+#, kde-format
+msgid "Deny Request"
+msgstr "Odbij zahtjev"
+
+#: part/part.cpp:1848
+#, kde-format
+msgid "Could not open %1. %2"
+msgstr "Ne mogu da otvorim „%1“. %2"
+
+#: part/part.cpp:1878
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"The file <filename>%1</filename> has unsaved changes but has been modified "
+"by another program. Reloading it will replace the unsaved changes with the "
+"changes made in the other program.<nl/><nl/>Do you want to continue "
+"reloading the file?"
+msgstr ""
+"Fajl <filename>%1</filename> ima nesačuvanih izmijena, a izmijenio ga je i "
+"drugi program. Ponovno učitavanje zamijeniće nesačuvane izmjene izmjenama iz "
+"drugog programa.<nl/><nl/>Želite li da nastavite sa ponovnim učitavanjem "
+"fajla?"
+
+#: part/part.cpp:1882 part/part.cpp:1892
+#, kde-format
+msgid "File Changed"
+msgstr "Fajl izmijenjen"
+
+#: part/part.cpp:1883
+#, kde-format
+msgid "Continue Reloading"
+msgstr "Nastavi učitavanje"
+
+#: part/part.cpp:1884
+#, kde-format
+msgid "Abort Reloading"
+msgstr "Obustavi učitavanje"
+
+#: part/part.cpp:1888
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"The file <filename>%1</filename> has unsaved changes but has been modified "
+"by another program. Closing it will replace the unsaved changes with the "
+"changes made in the other program.<nl/><nl/>Do you want to continue closing "
+"the file?"
+msgstr ""
+"Fajl <filename>%1</filename> ima nesačuvanih izmijena, a izmijenio ga je i "
+"drugi program. Zatvaranje će zamijeniti nesačuvane izmjene izmjenama iz "
+"drugog programa.<nl/><nl/>Želite li da nastavite sa zatvaranjem fajla?"
+
+#: part/part.cpp:1893
+#, kde-format
+msgid "Continue Closing"
+msgstr "Nastavi zatvaranje"
+
+#: part/part.cpp:1894
+#, kde-format
+msgid "Abort Closing"
+msgstr "Obustavi zatvaranje"
+
+#: part/part.cpp:1901
+#, kde-format
+msgid "Do you want to save your changes to \"%1\" or discard them?"
+msgstr "Želite li da sačuvate izmjene u „%1“ ili da ih odbacite?"
+
+# >> @title:window
+#: part/part.cpp:1901
+#, kde-format
+msgid "Close Document"
+msgstr "Zatvaranje dokumenta"
+
+#: part/part.cpp:2036
+#, kde-format
+msgid ""
+"This link points to a close document action that does not work when using "
+"the embedded viewer."
+msgstr ""
+"Ova veza pokazuje na radnju zatvaranja dokumenta koja ne radi kada se "
+"koristi ugniježđeni prikazivač."
+
+#: part/part.cpp:2042
+#, kde-format
+msgid ""
+"This link points to a quit application action that does not work when using "
+"the embedded viewer."
+msgstr ""
+"Ova veza pokazuje na radnju napuštanja programa koja ne radi kada se koristi "
+"ugniježđeni prikazivač."
+
+#: part/part.cpp:2134 part/part.cpp:2154
+#, kde-format
+msgid "Reloading the document…"
+msgstr "Ponovo učitavam dokument…"
+
+#: part/part.cpp:2323 part/toc.cpp:36
+#, kde-format
+msgid "Contents"
+msgstr "Sadržaj"
+
+#: part/part.cpp:2352 part/signaturepanel.cpp:45
+#, kde-format
+msgid "Signatures"
+msgstr "Potpisi"
+
+#: part/part.cpp:2379
+#, kde-format
+msgid "Go to Page"
+msgstr "Idi na stranicu"
+
+#: part/part.cpp:2402
+#, kde-format
+msgid "&Page:"
+msgstr "S&tranica:"
+
+#: part/part.cpp:2495
+#, kde-format
+msgid "Enter the new name of the bookmark:"
+msgstr "Unesite ime novog obilježivač:"
+
+#: part/part.cpp:2541
+#, kde-format
+msgid "Rename this Bookmark"
+msgstr "Preimenuj ovaj obilježivač"
+
+#: part/part.cpp:2544
+#, kde-format
+msgid "Remove this Bookmark"
+msgstr "Ukloni ovaj obilježivač"
+
+#: part/part.cpp:2630 part/part.cpp:2631 part/part.cpp:3585
+#: part/signaturepartutils.cpp:321
+#, kde-format
+msgctxt "File type name and pattern"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+# >> @title:window
+#: part/part.cpp:2638 part/revisionviewer.cpp:44
+#, kde-format
+msgid "Save As"
+msgstr "Upisivanje kao"
+
+#: part/part.cpp:2655
+#, kde-format
+msgid ""
+"You have chosen to save an Okular Archive without the file name ending with "
+"the '%1' extension. That is not allowed, do you want to choose a new name?"
+msgstr ""
+"Izabrali ste da sačuvate Okularovu arhivu sa imenom fajla koje se ne "
+"završava nastavkom ‘%1’. To nije dozvoljeno, želite li da izaberete novo ime?"
+
+#: part/part.cpp:2656
+#, kde-format
+msgid "Unsupported extension"
+msgstr "Nepodržan nastavak"
+
+#: part/part.cpp:2657
+#, kde-format
+msgctxt "@action:button"
+msgid "Choose New Name"
+msgstr "Izaberi novo ime"
+
+#: part/part.cpp:2700
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"The file <filename>%1</filename> has been modified by another program. If "
+"you save now, any changes made in the other program will be lost. Are you "
+"sure you want to continue?"
+msgstr ""
+"Fajl <filename>%1</filename> izmijenio je drugi program. Ako sada sačuvate, "
+"sve izmjene načinjene u drugom programu biće izgubljene. Želite li zaista da "
+"nastavite?"
+
+#: part/part.cpp:2703 part/part.cpp:2722 part/part.cpp:2774
+#, kde-format
+msgid "Save - Warning"
+msgstr "Upozorenje o upisivanju"
+
+#: part/part.cpp:2705
+#, kde-format
+msgid "Save a Copy Elsewhere"
+msgstr "Sačuvaj kopiju na drugom mjestu"
+
+#: part/part.cpp:2721
+#, kde-format
+msgid ""
+"The current document is protected with a password.<br />In order to save, "
+"the file needs to be reloaded. You will be asked for the password again and "
+"your undo/redo history will be lost.<br />Do you want to continue?"
+msgstr ""
+"<html>Trenutni dokument je zaštićen lozinkom.<br />Da biste ga sačuvali, "
+"fajl mora ponovo da se učita. Ponovo će vam biti zatražena lozinka i "
+"izgubićete istorijate opoziva i ponavljanja.<br />Želite li da nastavite?</"
+"html>"
+
+#: part/part.cpp:2748
+#, kde-format
+msgid "Could not open the temporary file for saving."
+msgstr "Ne mogu da otvorim privremeni fajl za upisivanje."
+
+#: part/part.cpp:2761
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"Could not overwrite <filename>%1</filename> because that file is read-only. "
+"Try saving to another location or changing that file's permissions."
+msgstr ""
+"Ne mogu da prebrišem <filename>%1</filename> jer je taj fajl samo za "
+"čitanje. Pokušajte da sačuvate na drugo mjesto ili da promijenite dozvole "
+"fajla."
+
+#: part/part.cpp:2773
+#, kde-format
+msgid ""
+"After saving, the current document format requires the file to be reloaded. "
+"Your undo/redo history will be lost.<br />Do you want to continue?"
+msgstr ""
+"<html>Pošto ga sačuvate, format trenutnog dokumenta zahtijeva da se fajl "
+"ponovo učita. Izgubićete istorijat opoziva i ponavljanja.<br />Želite li da "
+"nastavite?</html>"
+
+#: part/part.cpp:2788 part/part.cpp:2857 part/part.cpp:2878 part/part.cpp:3633
+#, kde-format
+msgid "File could not be saved in '%1'. Try to save it to another location."
+msgstr ""
+"Fajl nije mogao biti sačuvan u ‘%1’. Pokušajte da ga sačuvate na drugom "
+"mjestu."
+
+# >> @item
+#: part/part.cpp:2801
+#, kde-format
+msgid "Filled form contents"
+msgstr "sadržaj popunjenih formulara"
+
+# >> @item
+#: part/part.cpp:2804
+#, kde-format
+msgid "User annotations"
+msgstr "korisnička tumačenja"
+
+# ! За трапнакрон, МИМЕ-типови: Okular document archive
+#: part/part.cpp:2809
+#, kde-format
+msgid ""
+"You are about to save changes, but the current file format does not support "
+"saving the following elements. Please use the <i>Okular document archive</i> "
+"format to preserve them."
+msgstr ""
+"Pošli ste da sačuvate izmjene, ali format trenutnog fajla ne podržava "
+"upisivanje narednih elemenata. Upotrijebite format <i>Okularova arhiva "
+"dokumenata</i> da ih ne izgubite."
+
+#: part/part.cpp:2813 part/part.cpp:2835
+#, kde-format
+msgid "Warning"
+msgstr "Upozorenje"
+
+# ! За трапнакрон, МИМЕ-типови: Okular document archive
+#: part/part.cpp:2814 part/part.cpp:2836
+#, kde-format
+msgid "Save as Okular document archive…"
+msgstr "Sačuvaj kao Okularovu arhivu dokumenata…"
+
+# ! За трапнакрон, МИМЕ-типови: Okular document archive
+#: part/part.cpp:2826
+#, kde-format
+msgid ""
+"You are about to save changes, but the current file format does not support "
+"saving the following elements. Please use the <i>Okular document archive</i> "
+"format to preserve them. Click <i>Continue</i> to save the document and "
+"discard these elements."
+msgstr ""
+"Pošli ste da sačuvate izmjene, ali format trenutnog fajla ne podržava "
+"upisivanje narednih elemenata. Upotrijebite format <i>Okularova arhiva "
+"dokumenata</i> da ih ne izgubite. Kliknite na <i>Nastavi</i> da sačuvate "
+"dokument i odbacite ove elemente."
+
+# ! За трапнакрон, МИМЕ-типови: Okular document archive
+#: part/part.cpp:2829
+#, kde-format
+msgid ""
+"You are about to save changes, but the current file format does not support "
+"saving the following elements. Please use the <i>Okular document archive</i> "
+"format to preserve them. Click <i>Continue</i> to save, but you will lose "
+"these elements as well as the undo/redo history."
+msgstr ""
+"Pošli ste da sačuvate izmjene, ali format trenutnog fajla ne podržava "
+"upisivanje narednih elemenata. Upotrijebite format <i>Okularova arhiva "
+"dokumenata</i> da ih ne izgubite. Kliknite na <i>Nastavi uz gubljenje "
+"izmijena</i> da sačuvate svejedno, ali ćete izgubiti ove elemente kao i "
+"istorijat opoziva i ponavljanja."
+
+#: part/part.cpp:2831
+#, kde-format
+msgid "Continue"
+msgstr "Nastavi"
+
+#: part/part.cpp:2831
+#, kde-format
+msgid "Continue losing changes"
+msgstr "Nastavi uz gubljenje izmijena"
+
+#: part/part.cpp:2859
+#, kde-format
+msgid "File could not be saved in '%1'. %2"
+msgstr "Fajl ne može da se sačuva u '%1'. %2"
+
+#: part/part.cpp:2898
+#, kde-format
+msgid ""
+"Okular cannot copy %1 to the specified location.\n"
+"\n"
+"The document does not exist anymore."
+msgstr ""
+"Okular ne može da kopira %1 na zadato mjesto.\n"
+"\n"
+"Dokument više ne postoji."
+
+#: part/part.cpp:2934
+#, kde-format
+msgid ""
+"File could not be saved in '%1'. Error: '%2'. Try to save it to another "
+"location."
+msgstr ""
+"Fajl nije mogao biti sačuvan u ‘%1’. Greška: ‘%2’. Pokušajte da ga sačuvate "
+"na drugom mjestu."
+
+#: part/part.cpp:3205
+#, kde-format
+msgid "Expand Whole Section"
+msgstr "Raširi cio odjeljak"
+
+#: part/part.cpp:3206
+#, kde-format
+msgid "Collapse Whole Section"
+msgstr "Sažmi cio odjeljak"
+
+#: part/part.cpp:3222
+#, kde-format
+msgid "Sync Thumbnail with Page"
+msgstr "Uskladi sličicu sa stranicom"
+
+#: part/part.cpp:3254
+#, kde-format
+msgid "Tools"
+msgstr "Alatke"
+
+#: part/part.cpp:3442
+#, kde-format
+msgctxt "@action:inmenu menu that contains actions to control text to speach"
+msgid "Speak"
+msgstr "Izgovori"
+
+#: part/part.cpp:3597
+#, kde-format
+msgid "Invalid options have been received."
+msgstr "Primljene su loše opcije."
+
+#: part/part.cpp:3671
+#, kde-format
+msgctxt "@title:window"
+msgid "Print"
+msgstr "Štampanje"
+
+#: part/part.cpp:3728
+#, kde-format
+msgid "Printing this document is not allowed."
+msgstr "Štampanje ovog dokumenta nije dozvoljeno."
+
+#: part/part.cpp:3741
+#, kde-format
+msgid ""
+"Could not print the document. Unknown error. Please report to bugs.kde.org"
+msgstr ""
+"Ne mogu da odštampam dokument. Nepoznata greška. Prijavite ovo na bugs.kde."
+"org."
+
+#: part/part.cpp:3743
+#, kde-format
+msgid ""
+"Could not print the document. Detailed error is \"%1\". Please report to "
+"bugs.kde.org"
+msgstr ""
+"Ne mogu da odštampam dokument. Greška je „%1“. Prijavite ovo na bugs.kde.org."
+
+# >> @info:whatsthis
+#: part/part.cpp:3833
+#, kde-format
+msgid "Go to the place you were before"
+msgstr "Idite na mjesto na kome ste bili prije."
+
+# >> @info:whatsthis
+#: part/part.cpp:3837
+#, kde-format
+msgid "Go to the place you were after"
+msgstr "Idite na mjesto na kome ste bili poslije."
+
+#: part/part.cpp:3862
+#, kde-format
+msgid ""
+"<qt><strong>File Error!</strong> Could not create temporary file "
+"<nobr><strong>%1</strong></nobr>.</qt>"
+msgstr ""
+"<qt><strong>Greška fajla!</strong> Ne mogu da napravim privremeni fajl "
+"<nobr><strong>%1</strong></nobr>.</qt>"
+
+#: part/part.cpp:3874
+#, kde-format
+msgid ""
+"<qt><strong>File Error!</strong> Could not open the file <nobr><strong>%1</"
+"strong></nobr> for uncompression. The file will not be loaded.</qt>"
+msgstr ""
+"<qt><strong>Greška fajla!</strong> Ne mogu da otvorim fajl <nobr><strong>%1</"
+"strong></nobr> zarad raspakivanja. Fajl neće biti učitan.</qt>"
+
+#: part/part.cpp:3878
+#, kde-format
+msgid ""
+"<qt>This error typically occurs if you do not have enough permissions to "
+"read the file. You can check ownership and permissions if you right-click on "
+"the file in the Dolphin file manager, then choose the 'Properties' option, "
+"and select 'Permissions' tab in the opened window.</qt>"
+msgstr ""
+"<qt>Do ove greške obično dolazi ako nemate dovoljno dozvola za čitanje "
+"fajla. Vlasništvo i dozvole možete da provjerite ako kliknete desnim na fajl "
+"u menadžeru fajlova Dolphinu, izaberete stavku „Svojstva“ i u otvorenom "
+"prozoru izaberete jezičak „Dozvole“.</qt>"
+
+#: part/part.cpp:3900
+#, kde-format
+msgid ""
+"<qt><strong>File Error!</strong> Could not uncompress the file <nobr><strong>"
+"%1</strong></nobr>. The file will not be loaded.</qt>"
+msgstr ""
+"<qt><strong>Greška fajla!</strong> Ne mogu da raspakujem <nobr><strong>%1</"
+"strong></nobr>. Fajl neće biti učitan.</qt>"
+
+#: part/part.cpp:3904
+#, kde-format
+msgid ""
+"<qt>This error typically occurs if the file is corrupt. If you want to be "
+"sure, try to decompress the file manually using command-line tools.</qt>"
+msgstr ""
+"<qt>Ova greška se obično javlja ako je fajl pokvaren. Ako želite da budete "
+"sigurni, pokušajte da ga raspakujete ručno pomoću naredbi iz komandne linije."
+"</qt>"
+
+#: part/part.cpp:3930
+#, kde-format
+msgid "No Bookmarks"
+msgstr "Nema obilježivača"
+
+#: part/part.cpp:4001
+#, kde-format
+msgid "There was a problem sharing the document: %1"
+msgstr "Problem pri dijeljenju dokumenta: %1"
+
+# >> @title:window
+#: part/part.cpp:4001 part/part.cpp:4007
+#, kde-format
+msgid "Share"
+msgstr "Dijeljenje"
+
+#: part/part.cpp:4005
+#, kde-format
+msgid "Document shared successfully"
+msgstr "Dokument uspješno podijeljen."
+
+#: part/part.cpp:4007
+#, kde-format
+msgid "You can find the shared document at: <a href=\"%1\">%1</a>"
+msgstr "Podijeljeni dokument možete naći na: <a href=\"%1\">%1</a>"
+
+#. i18n: ectx: Menu (edit)
+#: part/part.rc:19
+#, kde-format
+msgid "&Edit"
+msgstr "&Uređivanje"
+
+#. i18n: ectx: Menu (view)
+#: part/part.rc:34
+#, kde-format
+msgid "&View"
+msgstr "&Prikaz"
+
+#. i18n: ectx: Menu (go)
+#: part/part.rc:55
+#, kde-format
+msgid "&Go"
+msgstr "&Kretanje"
+
+#. i18n: ectx: Menu (tools)
+#: part/part.rc:75
+#, kde-format
+msgid "&Tools"
+msgstr "&Alatke"
+
+#. i18n: ectx: ToolBar (mainToolBar)
+#: part/part.rc:104 shell/shell.rc:24
+#, kde-format
+msgid "Main Toolbar"
+msgstr "Glavna traka"
+
+#. i18n: ectx: ToolBar (annotationToolBar)
+#: part/part.rc:125
+#, kde-format
+msgid "Annotation Toolbar"
+msgstr "Traka tumačenja"
+
+#. i18n: ectx: ToolBar (quickAnnotationToolBar)
+#: part/part.rc:149
+#, kde-format
+msgid "Quick Annotation Toolbar"
+msgstr "Traka brzih tumačenja"
+
+#: part/preferencesdialog.cpp:41
+#, kde-format
+msgid "General Options"
+msgstr "Opšte opcije"
+
+#: part/preferencesdialog.cpp:42
+#, kde-format
+msgid "Accessibility"
+msgstr "Pristupačnost"
+
+#: part/preferencesdialog.cpp:42
+#, kde-format
+msgid "Accessibility Reading Aids"
+msgstr "Pomoći za čitanje"
+
+#: part/preferencesdialog.cpp:43
+#, kde-format
+msgid "Performance"
+msgstr "Performanse"
+
+#: part/preferencesdialog.cpp:43
+#, kde-format
+msgid "Performance Tuning"
+msgstr "Štelovanje performansi"
+
+# >> @title:window
+#: part/preferencesdialog.cpp:45
+#, kde-format
+msgid "Configure Viewer"
+msgstr "Podešavanje prikazivača"
+
+#: part/preferencesdialog.cpp:49
+#, kde-format
+msgid "Presentation"
+msgstr "Prezentacija"
+
+#: part/preferencesdialog.cpp:49
+#, kde-format
+msgid "Options for Presentation Mode"
+msgstr "Opcije za režim prezentacije"
+
+#: part/preferencesdialog.cpp:50
+#, kde-format
+msgid "Annotation Options"
+msgstr "Opcije tumačenja"
+
+#: part/preferencesdialog.cpp:53 part/preferencesdialog.cpp:59
+#, kde-format
+msgid "Editor"
+msgstr "Uređivač"
+
+#: part/preferencesdialog.cpp:53 part/preferencesdialog.cpp:59
+#, kde-format
+msgid "Editor Options"
+msgstr "Opcije uređivača"
+
+#: part/preferencesdialog.cpp:56
+#, kde-format
+msgctxt ""
+"Give the user a hint, that it enabled the option --editor-cmd together with "
+"the current value of the option."
+msgid ""
+"The editor was set by the command line to \n"
+" %1 \n"
+"If you want to use the setting, start okular without the option --editor-cmd"
+msgstr ""
+"Uređivač je zadat iz komandne linije na\n"
+" %1 \n"
+"Ako želite da koristite ovu postavku, pokrenite Okular bez opcije --editor-"
+"cmd"
+
+#: part/presentationsearchbar.cpp:77
+#, kde-format
+msgid "Find Next"
+msgstr "Naći sljedeće"
+
+#: part/presentationwidget.cpp:174
+#, kde-format
+msgctxt "[document title/filename] – Presentation"
+msgid "%1 – Presentation"
+msgstr "%1 – prezentacija"
+
+#: part/presentationwidget.cpp:228
+#, kde-format
+msgid "Switch Screen"
+msgstr "Promijeni ekran"
+
+#: part/presentationwidget.cpp:233
+#, kde-format
+msgctxt "%1 is the screen number (0, 1, ...)"
+msgid "Screen %1"
+msgstr "Ekran %1"
+
+#: part/presentationwidget.cpp:240
+#, kde-format
+msgid "Exit Presentation Mode"
+msgstr "Izađi iz režima prezentacije"
+
+#: part/presentationwidget.cpp:407
+#, kde-format
+msgid "Title: %1"
+msgstr "Naslov: %1"
+
+#: part/presentationwidget.cpp:412
+#, kde-format
+msgid "Pages: %1"
+msgstr "Stranice: %1"
+
+#: part/presentationwidget.cpp:413
+#, kde-format
+msgid "Click to begin"
+msgstr "Kliknite da počnete"
+
+#: part/presentationwidget.cpp:555
+#, kde-format
+msgctxt "For Presentation"
+msgid "Pause"
+msgstr "Pauziraj"
+
+#: part/presentationwidget.cpp:558
+#, kde-format
+msgctxt "For Presentation"
+msgid "Play"
+msgstr "Pusti"
+
+#: part/presentationwidget.cpp:1675
+#, kde-format
+msgid ""
+"There are two ways of exiting presentation mode, you can press either ESC "
+"key or click with the quit button that appears when placing the mouse in the "
+"top-right corner. Of course you can cycle windows (Alt+TAB by default)"
+msgstr ""
+"Postoje dva načina da se izađe iz režima prezentacije. Možete pritisnuti "
+"taster Esc; ili kliknuti na dugme za napuštanje koje se pojavljuje kad "
+"pokazivač miša dovedete u gornji desni ugao. Naravno, možete i kružiti kroz "
+"prozore (podrazumijevano je Alt+Tab)."
+
+#: part/presentationwidget.cpp:1771
+#, kde-format
+msgctxt ""
+"Reason for inhibiting the screensaver activation, when the presentation mode "
+"is active"
+msgid "Giving a presentation"
+msgstr "Prezentacija u toku"
+
+#: part/propertiesdialog.cpp:49
+#, kde-format
+msgid "Unknown File"
+msgstr "Nepoznat fajl"
+
+#: part/propertiesdialog.cpp:63
+#, kde-format
+msgid "%1 Properties"
+msgstr "Svojstva %1"
+
+#: part/propertiesdialog.cpp:104
+#, kde-format
+msgctxt "mimetype information, example: \"PDF Document (application/pdf)\""
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: part/propertiesdialog.cpp:117
+#, kde-format
+msgid "%1:"
+msgstr "%1:"
+
+#: part/propertiesdialog.cpp:124
+#, kde-format
+msgid "&Fonts"
+msgstr "&Fontovi"
+
+#: part/propertiesdialog.cpp:145
+#, kde-format
+msgid "Reading font information…"
+msgstr "Čitam informacije o fontu…"
+
+#: part/propertiesdialog.cpp:158
+#, kde-format
+msgid "&Page Sizes"
+msgstr "&Veličine stranica"
+
+#: part/propertiesdialog.cpp:225
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Extract Font"
+msgstr "&Izvadi font"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:273
+#, kde-format
+msgid "Type 1"
+msgstr "Type1"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:276
+#, kde-format
+msgid "Type 1C"
+msgstr "Type1C"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:279
+#, kde-format
+msgctxt "OT means OpenType"
+msgid "Type 1C (OT)"
+msgstr "Type1C (OT)"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:282
+#, kde-format
+msgid "Type 3"
+msgstr "Type3"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:285
+#, kde-format
+msgid "TrueType"
+msgstr "Truetype"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:288
+#, kde-format
+msgctxt "OT means OpenType"
+msgid "TrueType (OT)"
+msgstr "Truetype (OT)"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:291
+#, kde-format
+msgid "CID Type 0"
+msgstr "CID Type0"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:294
+#, kde-format
+msgid "CID Type 0C"
+msgstr "CID Type0C"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:297
+#, kde-format
+msgctxt "OT means OpenType"
+msgid "CID Type 0C (OT)"
+msgstr "CID Type0C (OT)"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:300
+#, kde-format
+msgid "CID TrueType"
+msgstr "CID Truetype"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:303
+#, kde-format
+msgctxt "OT means OpenType"
+msgid "CID TrueType (OT)"
+msgstr "CID Truetype (OT)"
+
+# >> @item:intext
+#: part/propertiesdialog.cpp:306
+#, kde-format
+msgid "TeX PK"
+msgstr "TeX‑ov PK"
+
+#: part/propertiesdialog.cpp:309
+#, kde-format
+msgid "TeX virtual"
+msgstr "TeX‑ov virtuelni"
+
+#: part/propertiesdialog.cpp:312
+#, kde-format
+msgid "TeX Font Metric"
+msgstr "TeX‑ova metrika fonta"
+
+#: part/propertiesdialog.cpp:315
+#, kde-format
+msgid "TeX FreeType-handled"
+msgstr "TeX‑ov preko FreeTypea"
+
+# >> @item:intext Unknown font type
+#: part/propertiesdialog.cpp:318
+#, kde-format
+msgctxt "Unknown font type"
+msgid "Unknown"
+msgstr "nepoznat"
+
+# >> @item:intext Font source
+#: part/propertiesdialog.cpp:331
+#, kde-format
+msgid "Embedded (subset)"
+msgstr "ugniježđen (podskup)"
+
+# >> @item:intext Font source
+#: part/propertiesdialog.cpp:334
+#, kde-format
+msgid "Fully embedded"
+msgstr "potpuno ugniježđen"
+
+# >> @item:intext Embedded: No
+#: part/propertiesdialog.cpp:344
+#, kde-format
+msgid "No"
+msgstr "ne"
+
+# >> @item:intext Embedded: Yes (subset)
+#: part/propertiesdialog.cpp:347
+#, kde-format
+msgid "Yes (subset)"
+msgstr "da (podskup)"
+
+# >> @item:intext Embedded: Yes
+#: part/propertiesdialog.cpp:350
+#, kde-format
+msgid "Yes"
+msgstr "da"
+
+#: part/propertiesdialog.cpp:370
+#, kde-format
+msgctxt "Replacing missing font with another one"
+msgid "%1 (substituting with %2)"
+msgstr "%1 (zamjenjuje se sa %2)"
+
+#: part/propertiesdialog.cpp:372
+#, kde-format
+msgctxt "font name not available (empty)"
+msgid "[n/a]"
+msgstr "ne postoji"
+
+# >> @title Font name as tooltip header
+#: part/propertiesdialog.cpp:385
+#, kde-format
+msgid "Unknown font"
+msgstr "Nepoznat font"
+
+# >> @label Font is embedded: yes/no/...
+#: part/propertiesdialog.cpp:391
+#, kde-format
+msgid "Embedded: %1"
+msgstr "Ugniježđen: %1"
+
+# >> @title:column
+#: part/propertiesdialog.cpp:427
+#, kde-format
+msgid "Type"
+msgstr "tip"
+
+# >> @title:column
+#: part/propertiesdialog.cpp:430
+#, kde-format
+msgid "File"
+msgstr "fajl"
+
+#: part/propertiesdialog.cpp:498
+#, kde-format
+msgid "Page"
+msgstr "stranica"
+
+#: part/propertiesdialog.cpp:501
+#, kde-format
+msgid "Size"
+msgstr "veličina"
+
+#: part/revisionviewer.cpp:41
+#, kde-format
+msgid "Revision Preview"
+msgstr "Pregled revizije"
+
+#: part/revisionviewer.cpp:53
+#, kde-format
+msgid "Where do you want to save this revision?"
+msgstr "Gdje želite da sačuvate ovu reviziju?"
+
+#: part/revisionviewer.cpp:56
+#, kde-format
+msgid "Could not save file %1."
+msgstr "Ne mogu da sačuvam fajl %1."
+
+#: part/revisionviewer.cpp:75
+#, kde-format
+msgid "Could not view revision."
+msgstr "Ne mogu da prikažem reviziju."
+
+#: part/searchwidget.cpp:39
+#, kde-format
+msgid "Enter at least 3 letters to filter pages"
+msgstr "Unesite bar tri slova za filtriranje stranica"
+
+#: part/searchwidget.cpp:49
+#, kde-format
+msgid "Case Sensitive"
+msgstr "Razlikuj veličinu slova"
+
+#: part/searchwidget.cpp:51
+#, kde-format
+msgid "Match Phrase"
+msgstr "Poklopi frazu"
+
+#: part/searchwidget.cpp:52
+#, kde-format
+msgid "Match All Words"
+msgstr "Poklopi sve riječi"
+
+#: part/searchwidget.cpp:53
+#, kde-format
+msgid "Match Any Word"
+msgstr "Poklopi neku riječ"
+
+#: part/searchwidget.cpp:72
+#, kde-format
+msgid "Filter Options"
+msgstr "Opcije filtera"
+
+# >> @title:window
+#. i18n: ectx: property (windowTitle), widget (QDialog, SelectCertificateDialog)
+#: part/selectcertificatedialog.ui:14
+#, kde-format
+msgid "Certificates"
+msgstr "Sertifikati"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: part/selectcertificatedialog.ui:20
+#, kde-format
+msgid "Select certificate to sign with:"
+msgstr "Izaberite sertifikat za potpisivanje:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, allCertificateOption)
+#: part/selectcertificatedialog.ui:29
+#, kde-format
+msgid "All"
+msgstr "Svi"
+
+#. i18n: ectx: property (text), widget (QRadioButton, qesCertificates)
+#: part/selectcertificatedialog.ui:39
+#, kde-format
+msgid "Only QES certificates"
+msgstr "Samo QES sertifikati"
+
+#. i18n: ectx: property (text), widget (QRadioButton, pgpOption)
+#: part/selectcertificatedialog.ui:46
+#, kde-format
+msgctxt "@option:radio"
+msgid "Only PGP keys"
+msgstr "Samo PGP ključevi"
+
+#. i18n: ectx: property (text), widget (QLabel, reasonLabel)
+#: part/selectcertificatedialog.ui:70 part/signaturepropertiesdialog.cpp:71
+#, kde-format
+msgid "Reason:"
+msgstr "Razlog:"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, reasonInput)
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, locationInput)
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, backgroundInput)
+#: part/selectcertificatedialog.ui:77 part/selectcertificatedialog.ui:94
+#: part/selectcertificatedialog.ui:113
+#, kde-format
+msgid "optional"
+msgstr "Opciono"
+
+#. i18n: ectx: property (text), widget (QLabel, locationLabel)
+#: part/selectcertificatedialog.ui:87 part/signaturepropertiesdialog.cpp:73
+#, kde-format
+msgid "Location:"
+msgstr "Lokacija:"
+
+#. i18n: ectx: property (text), widget (QLabel, backgroundLabel)
+#: part/selectcertificatedialog.ui:104
+#, kde-format
+msgid "Background:"
+msgstr "Pozadina:"
+
+#. i18n: ectx: property (text), widget (QPushButton, backgroundButton)
+#: part/selectcertificatedialog.ui:123
+#, kde-format
+msgid "Choose..."
+msgstr "Izaberi..."
+
+#. i18n: ectx: property (text), widget (QLabel, recentLabel)
+#: part/selectcertificatedialog.ui:136
+#, kde-format
+msgid "Recent backgrounds:"
+msgstr "Nedavne pozadine:"
+
+#. i18n: ectx: property (text), widget (QLabel, signatureTypeLabel)
+#: part/selectcertificatedialog.ui:152
+#, kde-format
+msgid "Signature Type"
+msgstr "Tip potpisa"
+
+#: part/side_reviews.cpp:64
+#, kde-format
+msgid ""
+"<div align=center><h3>No annotations</h3>To create new annotations press F6 "
+"or select <i>Tools -&gt; Annotations</i> from the menu.</div>"
+msgstr ""
+"<div align='center'><h3>Nema tumačenja</h3>Da biste napravili nova tumačenja "
+"pritisnite F6 ili izaberite <i>Alatke→Tumačenja</i> iz menija.</div>"
+
+#: part/side_reviews.cpp:140
+#, kde-format
+msgid "Group by Page"
+msgstr "Grupiši po stranicama"
+
+#: part/side_reviews.cpp:145
+#, kde-format
+msgid "Group by Author"
+msgstr "Grupiši po autoru"
+
+#: part/side_reviews.cpp:153
+#, kde-format
+msgid "Show annotations for current page only"
+msgstr "Prikaži tumačenja samo za tekuću stranicu"
+
+#: part/side_reviews.cpp:163
+#, kde-format
+msgid "Expand all elements"
+msgstr "Raširi sve elemente"
+
+#: part/side_reviews.cpp:165
+#, kde-format
+msgid "Collapse all elements"
+msgstr "Sažmi sve elemente"
+
+#: part/signaturepanel.cpp:101
+#, kde-format
+msgid "Properties"
+msgstr "Svojstva"
+
+#: part/signaturepartutils.cpp:57
+#, kde-format
+msgctxt ""
+"This string is describing a default entry that generally shouldn't be shown "
+"to the user. To a point where it would be a coding bug somewhere to have it"
+msgid "NONE"
+msgstr "NIŠTA"
+
+#: part/signaturepartutils.cpp:59
+#, kde-format
+msgctxt "Signature type"
+msgid "Adobe PKCS7 signature"
+msgstr "Adobe PKCS7 potpis"
+
+#: part/signaturepartutils.cpp:61
+#, kde-format
+msgctxt "Signature type"
+msgid "Basic eIDAS signature"
+msgstr "osnovni eIDAS potpis"
+
+#: part/signaturepartutils.cpp:63
+#, kde-format
+msgctxt "Signature type"
+msgid "eIDAS signature with timestamp"
+msgstr "eIDAS potpis sa vremenskom oznakom"
+
+#: part/signaturepartutils.cpp:65
+#, kde-format
+msgctxt "Signature type"
+msgid "eIDAS signature with timestamp for long term validation"
+msgstr "eIDAS potpis sa vremenskom oznakom za dugotrajnu ovjeru"
+
+#: part/signaturepartutils.cpp:67
+#, kde-format
+msgctxt "Signature type"
+msgid ""
+"eIDAS signature with timestamp for long term validation and support for re-"
+"validation"
+msgstr ""
+"eIDAS potpis sa vremenskom oznakom za dugotrajnu ovjeru i podrškom za "
+"ponovnu ovjeru"
+
+#: part/signaturepartutils.cpp:222
+#, kde-format
+msgctxt "file types in a file open dialog"
+msgid "Images (%1)"
+msgstr "slike (%1)"
+
+#: part/signaturepartutils.cpp:223
+#, kde-format
+msgid "Select background image"
+msgstr "Izbor pozadinske slike"
+
+#: part/signaturepartutils.cpp:228
+#, kde-format
+msgid "Forget image"
+msgstr "Zaboravi sliku"
+
+#: part/signaturepartutils.cpp:229
+#, kde-format
+msgid "Forget all images"
+msgstr "Zaboravi sve slike"
+
+#: part/signaturepartutils.cpp:272
+#, kde-format
+msgid "Enter password/pin (if any) to unlock certificate: %1"
+msgstr "Unesite lozinku/PIN (ako postoji) za otključavanje sertifikata: %1"
+
+#: part/signaturepartutils.cpp:297
+#, kde-format
+msgid "Enter document password"
+msgstr "Unesite lozinku dokumenta"
+
+#: part/signaturepartutils.cpp:331
+#, kde-format
+msgid "Save Signed File As"
+msgstr "Upisivanje potpisanog fajla kao"
+
+#: part/signaturepartutils.cpp:333
+#, kde-format
+msgctxt "Error message"
+msgid ""
+"The original file cannot be overwritten. Please choose a different filename."
+msgstr "Izvorni fajl ne može da se prebriše. Izaberite drugo ime fajla."
+
+#: part/signaturepartutils.h:63
+#, kde-format
+msgctxt ""
+"Used when suggesting a new name for a digitally signed file. %1 is the old "
+"file name and %2 its extension"
+msgid "%1_signed.%2"
+msgstr "%1_potpisan.%2"
+
+#: part/signaturepropertiesdialog.cpp:56
+#, kde-format
+msgid "Validity Status"
+msgstr "Stanje valjanosti"
+
+#: part/signaturepropertiesdialog.cpp:59
+#, kde-format
+msgid "Signature Validity:"
+msgstr "Valjanost potpisa:"
+
+#: part/signaturepropertiesdialog.cpp:60
+#, kde-format
+msgid "Document Modifications:"
+msgstr "Izmjene dokumenta:"
+
+# >> @item:inlistbox Stamp Symbol
+#: part/signaturepropertiesdialog.cpp:63
+#, kde-format
+msgid "Additional Information"
+msgstr "Dodatni podaci"
+
+#: part/signaturepropertiesdialog.cpp:66
+#, kde-format
+msgid "Signed By:"
+msgstr "Potpisnik:"
+
+#: part/signaturepropertiesdialog.cpp:67
+#, kde-format
+msgid "Signing Time:"
+msgstr "Vrijeme potpisivanja:"
+
+#: part/signaturepropertiesdialog.cpp:83
+#, kde-format
+msgid "Document Version"
+msgstr "Verzija dokumenta"
+
+#: part/signaturepropertiesdialog.cpp:86
+#, kde-format
+msgctxt "Document Revision <current> of <total>"
+msgid "Document Revision %1 of %2"
+msgstr "Revizija dokumenta %1 od %2"
+
+#: part/signaturepropertiesdialog.cpp:88
+#, kde-format
+msgid "View Signed Version…"
+msgstr "Prikaži potpisanu verziju…"
+
+#: part/signaturepropertiesdialog.cpp:95
+#, kde-format
+msgid "View Certificate…"
+msgstr "Prikaži sertifikat…"
+
+# >> @title:window
+#: part/signaturepropertiesdialog.cpp:97
+#, kde-format
+msgid "View in Certificate Manager"
+msgstr "Prikaži u menadžeru sertifikata"
+
+#: part/signaturepropertiesdialog.cpp:101
+#, kde-format
+msgid "KDE Certificate Manager (kleopatra) not found"
+msgstr "Menadžer sertifikata KDE‑a (Kleopatra) nije nađen"
+
+#: part/signingcertificatelistmodel.cpp:102
+#, kde-format
+msgctxt "Qualified electronic signature, see wikipedia"
+msgid "Qualified"
+msgstr "kvalifikovan"
+
+#: part/signingcertificatelistmodel.cpp:105
+#, kde-format
+msgid "PGP"
+msgstr "PGP"
+
+#: part/thumbnaillist.cpp:1013
+#, kde-format
+msgid "Show bookmarked pages only"
+msgstr "Prikaži samo obilježene stranice"
+
+#: part/videowidget.cpp:187
+#, kde-format
+msgctxt "start the movie playback"
+msgid "Play"
+msgstr "Pusti"
+
+#: part/videowidget.cpp:190
+#, kde-format
+msgctxt "pause the movie playback"
+msgid "Pause"
+msgstr "Pauziraj"
+
+#: part/videowidget.cpp:324
+#, kde-format
+msgctxt "stop the movie playback"
+msgid "Stop"
+msgstr "Zaustavi"
+
+#: part/videowidget.cpp:587
+#, kde-format
+msgid "Videos not supported in this okular"
+msgstr "Video snimci nisu podržani u ovom izdanju Okulara"
+
+#: part/videowidget.cpp:591
+#, kde-format
+msgid "Videos not supported in this Okular"
+msgstr "Video snimci nisu podržani u ovom izdanju Okulara"
+
+#: part/widgetconfigurationtoolsbase.cpp:28
+#, kde-format
+msgid "&Add…"
+msgstr "&Dodaj…"
+
+#: part/widgetconfigurationtoolsbase.cpp:31
+#, kde-format
+msgid "&Edit…"
+msgstr "&Uredi…"
+
+#: part/widgetconfigurationtoolsbase.cpp:35
+#, kde-format
+msgid "&Remove"
+msgstr "U&kloni"
+
+#: part/widgetconfigurationtoolsbase.cpp:39
+#, kde-format
+msgid "Move &Up"
+msgstr "Pomjeri na&gore"
+
+#: part/widgetconfigurationtoolsbase.cpp:43
+#, kde-format
+msgid "Move &Down"
+msgstr "Pomjeri na&dolje"
+
+#: part/widgetdrawingtools.cpp:105
+#, kde-format
+msgid "Default Drawing Tool #%1"
+msgstr "Podrazumijevana alatka crtanja #%1"
+
+#: part/widgetdrawingtools.cpp:139 part/widgetdrawingtools.cpp:183
+#, kde-format
+msgid "There's already a tool with that name. Using a default one"
+msgstr "Već postoji alatka sa takvim imenom, uzimam podrazumijevano."
+
+#: part/widgetdrawingtools.cpp:139 part/widgetdrawingtools.cpp:183
+#, kde-format
+msgid "Duplicated Name"
+msgstr "Duplikat imena"
+
+#: shell/main.cpp:114
+#, kde-format
+msgid "Page of the document to be shown"
+msgstr "Stranica dokumenta za prikazivanje"
+
+#: shell/main.cpp:115
+#, kde-format
+msgid "Start the document in presentation mode"
+msgstr "Otvori dokument u režimu prezentacije"
+
+#: shell/main.cpp:116
+#, kde-format
+msgid "Start with print dialog"
+msgstr "Pokreni na dijalogu za štampanje"
+
+#: shell/main.cpp:117
+#, kde-format
+msgid "Start with print dialog and exit after printing"
+msgstr "Pokreni na dijalogu za štampanje i izađi poslije štampanja"
+
+#: shell/main.cpp:118
+#, kde-format
+msgid "\"Unique instance\" control"
+msgstr "Kontrola „jedinstvenog primjerka“"
+
+#: shell/main.cpp:119
+#, kde-format
+msgid "Not raise window"
+msgstr "Ne podiži prozor"
+
+#: shell/main.cpp:120
+#, kde-format
+msgid "Find a string on the text"
+msgstr "Nađi niz u tekstu"
+
+#: shell/main.cpp:121
+#, kde-format
+msgid "Sets the external editor command"
+msgstr "Zadaje naredbu spoljašnjeg uređivača"
+
+#: shell/main.cpp:122
+#, kde-format
+msgid "Documents to open. Specify '-' to read from stdin."
+msgstr "Dokumenti za otvaranje. Zadajte ‘-’ za čitanje sa stdul."
+
+#: shell/okular_main.cpp:66 shell/okular_main.cpp:171
+#, kde-format
+msgid ""
+"You cannot set the editor command in an already running okular instance. "
+"Please disable the tabs and try again. Please note, that unique is also not "
+"supported when setting the editor command at the commandline.\n"
+msgstr ""
+"Ne možete zadati naredbu uređivača u već pokrenutom primjerku Okulara. "
+"Isključite jezičke i pokušajte ponovo. Imajte u vidu da ni opcija --unique "
+"nije podržana kada se naredba uređivača postavlja iz komandne linije.\n"
+
+#: shell/okular_main.cpp:192
+#, kde-format
+msgid "Error: Can't open more than one document with the --unique switch"
+msgstr "Greška: uz opciju --unique može da se otvori samo jedan dokument"
+
+#: shell/okular_main.cpp:198
+#, kde-format
+msgid "Error: Can't open more than one document with the --presentation switch"
+msgstr "Greška: uz opciju --presentation može da se otvori samo jedan dokument"
+
+#: shell/okular_main.cpp:204
+#, kde-format
+msgid "Error: Can't open more than one document with the --print switch"
+msgstr "Greška: uz opciju --print može da se otvori samo jedan dokument"
+
+#: shell/okular_main.cpp:210
+#, kde-format
+msgid "Error: Can't open more than one document with the --page switch"
+msgstr "Greška: uz opciju --page može da se otvori samo jedan dokument"
+
+#: shell/okular_main.cpp:216
+#, kde-format
+msgid "Error: Can't open more than one document with the --find switch"
+msgstr "Greška: uz opciju --find može da se otvori samo jedan dokument"
+
+#: shell/shell.cpp:204
+#, kde-format
+msgid "Unable to find the Okular component: %1"
+msgstr "Ne mogu da pronađem komponentu Okulara: %1"
+
+#: shell/shell.cpp:247
+#, kde-format
+msgid "Sidebar"
+msgstr "Bočna traka"
+
+#: shell/shell.cpp:283
+#, kde-format
+msgid ""
+"There is already a unique Okular instance running. This instance won't be "
+"the unique one."
+msgstr ""
+"Jedinstveni primjerak Okulara već je u pogonu. Ovaj primjerak neće biti "
+"jedinstveni."
+
+#: shell/shell.cpp:312
+#, kde-format
+msgid "Unable to find the Okular component."
+msgstr "Ne mogu da pronađem dio Okulara."
+
+#: shell/shell.cpp:569
+#, kde-format
+msgid ""
+"Click to open a file\n"
+"Click and hold to open a recent file"
+msgstr ""
+"Kliknite da otvorite fajl\n"
+"Kliknite i držite da otvorite nedavni fajl"
+
+#: shell/shell.cpp:570
+#, kde-format
+msgid ""
+"<b>Click</b> to open a file or <b>Click and hold</b> to select a recent file"
+msgstr ""
+"<b>Kliknite</b> da otvorite fajl ili <b>kliknite i držite</b> da izaberete "
+"nedavni fajl"
+
+#: shell/shell.cpp:585
+#, kde-format
+msgid "Next Tab"
+msgstr "Sljedeći jezičak"
+
+#: shell/shell.cpp:591
+#, kde-format
+msgid "Previous Tab"
+msgstr "Prethodni jezičak"
+
+#: shell/shell.cpp:599
+#, kde-format
+msgid "Switch to Tab %1"
+msgstr "Prebaci na jezičak %1"
+
+#: shell/shell.cpp:615
+#, kde-format
+msgid "Undo close tab"
+msgstr "Opozovi zatvaranje jezička"
+
+#: shell/shell.cpp:624
+#, kde-format
+msgid "Lock Sidebar"
+msgstr "Zaključaj bočnu traku"
+
+# >> @item
+#: shell/shell.cpp:724
+#, kde-format
+msgid "All files (*)"
+msgstr "svi fajlovi (*)"
+
+# >> @item
+#: shell/shell.cpp:725
+#, kde-format
+msgid "All supported files (%1)"
+msgstr "svi podržani fajlovi (%1)"
+
+# >> @title:window
+#: shell/shell.cpp:729
+#, kde-format
+msgid "Open Document"
+msgstr "Otvaranje dokumenta"
+
+# >> @title:window
+#: shell/shell.cpp:843
+#, kde-format
+msgid "Confirm Close"
+msgstr "Potvrda zatvaranja"
+
+#: shell/shell.cpp:847
+#, kde-format
+msgid "Close Tabs"
+msgstr "Zatvori jezičke"
+
+# >! Plurals.
+#: shell/shell.cpp:854
+#, kde-format
+msgid "You are about to close %1 tabs. Are you sure you want to continue?"
+msgstr ""
+"Ovim ćete zatvoriti %1 jezičaka. Želite li zaista da nastavite?|/|Ovim ćete "
+"zatvoriti %1 $[množ ^1 jezičak jezička jezičaka]. Želite li zaista da "
+"nastavite?"
+
+#: shell/shell.cpp:856
+#, kde-format
+msgid "Warn me when I attempt to close multiple tabs"
+msgstr "Upozori me na pokušaj zatvaranja više jezičaka"
+
+#: shell/welcomescreen.cpp:64
+#, kde-format
+msgid "&Copy Path"
+msgstr "&Kopiraj putanju"
+
+#: shell/welcomescreen.cpp:77
+#, kde-format
+msgid "&Open Containing Folder"
+msgstr "&Otvori obuhvatajuću fasciklu"
+
+#: shell/welcomescreen.cpp:89
+#, kde-format
+msgctxt "recent items context menu"
+msgid "&Forget This Item"
+msgstr "&Zaboravi ovu stavku"
+
+#: shell/welcomescreen.cpp:137
+#, kde-format
+msgctxt "on welcome screen"
+msgid "No recent documents"
+msgstr "Nema nedavnih dokumenata"
+
+#. i18n: ectx: property (text), widget (QLabel, label)
+#: shell/welcomescreen.ui:153
+#, kde-format
+msgid "Welcome to Okular"
+msgstr "Dobro došli u Okular"
+
+# >> @title:window
+#. i18n: ectx: property (text), widget (QPushButton, openButton)
+#: shell/welcomescreen.ui:232
+#, kde-format
+msgctxt "on welcome screen"
+msgid "Open Document..."
+msgstr "Otvori dokument..."
+
+# >> @title:window
+#. i18n: ectx: property (text), widget (QLabel, label_2)
+#: shell/welcomescreen.ui:382
+#, kde-format
+msgctxt "on welcome screen"
+msgid "Recent documents"
+msgstr "Nedavni dokumenti"
+
+#. i18n: ectx: property (text), widget (QToolButton, forgetAllButton)
+#: shell/welcomescreen.ui:392
+#, kde-format
+msgctxt "on welcome screen (recent document list)"
+msgid "Forget All"
+msgstr "Zaboravi sve"
+
+#. i18n: ectx: property (toolTip), widget (QPushButton, closeButton)
+#: shell/welcomescreen.ui:460
+#, kde-format
+msgid "Hide welcome screen"
+msgstr "Sakrij ekran dobrodošlice"

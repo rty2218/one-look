@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+@page { size: A4; margin: 18mm 18mm 20mm; }
+* { box-sizing: border-box; }
+html { color-scheme: light; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body { margin: 0; color: #222f3c; font: 11.5pt/1.78 "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 174mm; margin: auto; overflow-wrap: anywhere; }
+p, ul, ol, dl, blockquote, table, figure, pre { margin: 0 0 1em; orphans: 2; widows: 2; }
+h1,h2,h3,h4,h5,h6,summary,dt { break-after: avoid; break-inside: avoid; color: #132842; font-weight: 650; line-height: 1.35; margin: 1.35em 0 .6em; }
+h1 { font-size: 2.05em; letter-spacing: -.02em; padding-bottom: .38em; border-bottom: 2px solid #244d73; }
+main > :first-child { margin-top: 0; }
+h2 { font-size: 1.48em; padding-bottom: .28em; border-bottom: 1px solid #d5e0ea; }
+h3 { font-size: 1.23em; } h4 { font-size: 1.06em; } h5,h6 { font-size: 1em; }
+hr { border: 0; border-top: 1px solid #d5dfe8; margin: 1.6em 0; }
+a { color: #145ca0; text-decoration-thickness: .06em; text-underline-offset: .18em; }
+strong, b { color: #142c46; } mark { color: inherit; background: #ffe88c; padding: 0 .09em; }
+ul,ol { padding-left: 1.65em; } li > ul,li > ol,li > p:last-child,blockquote > :last-child { margin-bottom: 0; }
+li { margin: .18em 0; } li::marker { color: #396489; }
+.task-list-item { list-style: none; } .task-list-item input { margin: 0 .5em 0 -1.4em; accent-color: #157968; }
+nav { border-left: 2px solid #90acbf; margin: 1.2em 0; }
+nav a { display: block; text-decoration: none; }
+blockquote { padding: .65em 1.1em; background: #f1f6fa; border-left: 3px solid #5285ad; color: #3c5266; }
+blockquote[data-alert=warning],blockquote[data-alert=caution] { background: #fff6e2; border-color: #cb8523; }
+blockquote[data-alert=tip] { background: #ebf7f2; border-color: #25886f; }
+table { border-collapse: collapse; width: 100%; font-size: .95em; }
+thead { display: table-header-group; }
+tr, figure, .compact, .tex.display, img { break-inside: avoid; }
+td,th { border: 1px solid #ccd8e4; padding: .4em .7em; text-align: left; }
+th { background: #e8eff7; color: #203f61; } tr:nth-child(even) td { background: #f6f9fc; }
+code,kbd,pre,.unrendered { font-family: Consolas, "Cascadia Mono", "Microsoft YaHei", monospace; }
+:not(pre) > code,kbd { font-size: .92em; background: #eef2f6; padding: .12em .32em; border-radius: 3px; }
+kbd { border: 1px solid #cdd6df; }
+pre,.unrendered { font-size: 10pt; line-height: 1.58; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+pre { border: 1px solid #dbe3ec; border-radius: 6px; background: #f5f8fc; padding: .85em 1.08em; box-decoration-break: clone; }
+.language { display: block; color: #52687f; font: 600 8pt "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .65em; }
+.hljs-keyword,.hljs-selector-tag,.hljs-literal,.hljs-tag { color: #8a328f; font-weight: bold; }
+.hljs-title,.hljs-name,.hljs-section,.hljs-function { color: #134ea5; }
+.hljs-attr,.hljs-variable,.hljs-property,.hljs-built_in,.hljs-type { color: #8e490e; }
+.hljs-string,.hljs-addition,.hljs-regexp { color: #006950; }
+.hljs-number,.hljs-symbol,.hljs-meta,.hljs-deletion { color: #ac3145; }
+.hljs-comment,.hljs-quote { color: #61768a; font-style: italic; }
+img { max-width: 100%; max-height: 240mm; object-fit: contain; }
+figure { text-align: center; } figure svg { display: block; margin: auto; }
+figure.diagram svg .edgePaths path, figure.diagram svg .node > rect,
+figure.diagram svg .actor-line, figure.diagram svg .messageLine0, figure.diagram svg .messageLine1 {
+    stroke-width: 1.65px !important;
+}
+.tex { color: #15283e; } .tex.inline { font-size: 1.04em; }
+.tex mjx-assistive-mml { display: none !important; }
+.tex mjx-container[jax="SVG"] { direction: ltr; display: inline-block; max-width: 100%; }
+.tex svg { overflow: visible; }
+.tex.display { text-align: center; margin: 1.35em 0; }
+.tex mjx-container[jax="SVG"][display="true"] { margin: 0; }
+.unrendered,.missing { color: #8f421d; background: #fff3e2; text-align: left; }
+.footnotes { font-size: .87em; color: #455a6d; }
+sup,sub { line-height: 0; }
