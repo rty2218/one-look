@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: macos-images-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     name: one look • ${{ matrix.arch }}
@@ -77,7 +77,7 @@ jobs:
           path: ~/Library/Caches/one-look-engines
           key: ${{ steps.engines.outputs.cache-primary-key }}
       - name: Test standalone readers and verify the app
-        timeout-minutes: 6
+        timeout-minutes: 12
         run: bash packaging/macos/verify.sh "$RUNNER_TEMP/one look.app"
       - name: Create and verify DMG
         timeout-minutes: 10

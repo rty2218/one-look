@@ -17,12 +17,17 @@ for check in officetest richmarkdowntest; do
   grep -q '0 failed, 0 skipped' "$work/$check.log"
   rm "$bin/$check"
 done
+# A launch can recreate Finder metadata. Strip only these two attributes
+# from our disposable staging copy, not from the user's installed software.
+for attribute in com.apple.FinderInfo com.apple.ResourceFork; do
+  xattr -dr "$attribute" "$app" 2>/dev/null || true
+done
 # Keep signatures of nested third-party applications intact.
 for helper in "$app/Contents/Helpers/"*.app; do
   codesign --verify "$helper" || codesign --force --deep --sign - --timestamp=none "$helper"
 done
 codesign --force --sign - --timestamp=none "$app"
-codesign --verify --strict --verbose=2 "$app"
+codesign --verify --strict --verbose=1 "$app"
 unset QT_QPA_PLATFORM
 open -n "$app"
 sleep 5

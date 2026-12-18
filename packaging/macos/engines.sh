@@ -35,7 +35,9 @@ extract_app() (
   mountpoint=$(mktemp -d)
   hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mountpoint" "$dest"
   trap 'hdiutil detach "$mountpoint" || hdiutil detach -force "$mountpoint"' EXIT
-  ditto --noqtn "$mountpoint/$appname.app" "$helpers/$appname.app"
+  # Disk images may carry a custom Finder icon/resource fork, which
+  # invalidates strict verification when nested in another application.
+  ditto --noqtn --norsrc --noextattr --noacl "$mountpoint/$appname.app" "$helpers/$appname.app"
 )
 
 relative="26.8.3/mac/$(if [[ $arch == arm64 ]]; then echo aarch64; else echo x86_64; fi)/LibreOffice_26.8.3_MacOS_$office.dmg"
