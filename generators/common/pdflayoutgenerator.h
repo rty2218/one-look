@@ -31,13 +31,25 @@ public:
 protected:
     bool loadLayout(QByteArray layout, QList<Okular::Page *> &pages);
 
-    bool loadLayoutFile(const QString &path, QList<Okular::Page *> &pages, const std::atomic_bool &stop);
+    // A complete layout can be prepared on a worker without mutating the
+    // currently visible document. Transfer ownership only after validation.
+    struct PreparedLayout {
+        ~PreparedLayout();
+        bool load(const QString &file, const QSizeF &dpi, const std::atomic_bool &stop);
+        bool parsePages(const QSizeF &dpi, const std::atomic_bool &stop);
+        QString path;
+        std::unique_ptr<Poppler::Document> pdf;
+        Okular::DocumentSynopsis outline;
+        QList<Okular::Page *> pages;
+
+    private:
+        Okular::DocumentViewport viewport(const Poppler::LinkDestination &destination) const;
+        Okular::DocumentSynopsis::Element heading(const Poppler::OutlineItem &item) const;
+    };
+    void adoptLayout(PreparedLayout &layout, QList<Okular::Page *> &pages);
 
 private:
-    bool parsePages(QList<Okular::Page *> &pages, const std::atomic_bool &stop);
     QString m_layoutPath;
-    Okular::DocumentViewport viewport(const Poppler::LinkDestination &destination) const;
-    Okular::DocumentSynopsis::Element heading(const Poppler::OutlineItem &item) const;
     QByteArray m_layout;
     std::unique_ptr<Poppler::Document> m_pdf;
     Okular::DocumentSynopsis m_outline;

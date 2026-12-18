@@ -25,9 +25,13 @@
 
 ### 字体补全
 
-Windows 下使用随应用部署、目录可写的 LibreOffice 时，阅读器会查找系统字体、Office 已缓存的云字体和应用自带的字体。缺少的开源字体会在后台按需下载，包括 [Google Fonts](https://github.com/google/fonts) 索引中的常规字形及可用的粗体、斜体，以及 Adobe [思源黑体](https://github.com/adobe-fonts/source-han-sans)和[思源宋体](https://github.com/adobe-fonts/source-han-serif)简体中文版常规字形。下载期间先显示可用字体，下载成功后按 **F5** 重新加载或再次打开文档。字体仅供应用临时加载，不安装到 Windows。
+在 Windows 上使用随应用部署且目录可写的 LibreOffice 时，阅读器优先使用系统字体、Office 已缓存的云字体和应用自带字体。检测到缺字时，先显示可用的替代字体，再在后台下载并校验所需的字形和许可文件。**下载完成后标签页会自动更新，保留阅读位置和缩放，无需按 F5。** 正在使用对话框或文档有未保存的修改时，更新会暂缓。重新排版失败时保留已有预览。已单独打开的 LibreOffice 交互窗口不参与自动更新。
 
-字体请求只访问索引指定的 GitHub 文件地址，服务方可看到请求的字体资源。应用不会上传文档，也不会访问文档里指定的字体下载链接。字体与许可文件按固定的 Git 对象 ID 校验后保存在 `%LOCALAPPDATA%\one-look\office-fonts`。设置环境变量 `ONE_LOOK_OFFLINE=1` 可关闭字体下载。商业字体、旧版二进制格式中的特殊字体记录、超大文档扫描范围外的字体以及下载失败的字体可能使用替代字形。应用会尝试用仿宋和楷体替代对应的 GB2312 版本。
+当前索引含 2,107 个字体家族，来源包括 [Google Fonts](https://github.com/google/fonts)、Adobe [思源黑体](https://github.com/adobe-fonts/source-han-sans)和[思源宋体](https://github.com/adobe-fonts/source-han-serif)、[Noto CJK](https://github.com/notofonts/noto-cjk) 和[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)。阅读器按文档需求选择常规、粗体、斜体或相应的变体。字体仅供应用临时加载，不安装到 Windows。
+
+无法获取原字体时，会参考文档声明的备用字体、字形分类（PANOSE）、字宽、衬线、等宽属性和字体名称选择本机字体。例如仿宋_GB2312 缺失时优先使用仿宋。特殊符号、数学和图标字体交由渲染引擎处理。商业字体、字库以外的字体、旧版二进制文件的特殊记录及超大文档中未扫描到的字形仍可能出现替换、换行和分页差异。
+
+下载只使用内置索引指定的 GitHub 文件地址及 jsDelivr 备用地址，服务方可看到请求的字体资源。阅读器不会上传文档，也不会使用文档提供的网址下载字体。字体和许可文件按长度与 Git 对象 ID 校验后保存在 `%LOCALAPPDATA%\one-look\office-fonts`。设置 `ONE_LOOK_OFFLINE=1` 可关闭网络下载。为限制异常文档带来的流量，每份文档最多识别 128 个字体名称，每次打开最多安排 192 MiB 的下载，同时最多传输三个文件。
 
 ### 大文件与缓存
 

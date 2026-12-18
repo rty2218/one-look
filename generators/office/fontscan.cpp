@@ -75,7 +75,7 @@ void legacyFonts(const QString &path, QSet<QString> &fonts, const std::atomic_bo
 }
 }
 
-QSet<QString> OfficeFonts::requested(const QString &path, const std::atomic_bool &stop)
+QSet<QString> OfficeFonts::requested(const QString &path, const std::atomic_bool &stop, QMap<QString, FontHints> *hints)
 {
     QSet<QString> fonts;
     if (!path.endsWith(QLatin1Char('x'), Qt::CaseInsensitive)) {
@@ -87,7 +87,7 @@ QSet<QString> OfficeFonts::requested(const QString &path, const std::atomic_bool
     if (!zip) {
         return fonts;
     }
-    int budget = 12 * 1024 * 1024;
+    int budget = 24 * 1024 * 1024;
     const auto entries = qMin<zip_int64_t>(zip_get_num_entries(zip.get(), 0), 50000);
     for (int i = 0; i < entries && budget > 0 && !stop && fonts.size() < 128; ++i) {
         const QByteArray name(zip_get_name(zip.get(), i, 0));
@@ -101,6 +101,10 @@ QSet<QString> OfficeFonts::requested(const QString &path, const std::atomic_bool
             continue;
         }
         QXmlStreamReader xml;
+        QString currentFont;
+        QSet<QString> runFonts;
+        bool bold = false;
+        bool italic = false;
         while (budget && !stop && fonts.size() < 128) {
             char buffer[32768];
             const auto n = zip_fread(input.get(), buffer, qMin<int>(budget, sizeof(buffer)));
@@ -114,16 +118,62 @@ QSet<QString> OfficeFonts::requested(const QString &path, const std::atomic_bool
                 if (xml.isDTD()) {
                     break;
                 }
+                if (xml.isEndElement() && xml.name() == u"font") {
+                    currentFont.clear();
+                }
+                if (hints && xml.isEndElement() && (xml.name() == u"rPr" || xml.name() == u"defRPr" || xml.name() == u"font")) {
+                    for (const auto &face : std::as_const(runFonts)) {
+                        (*hints)[face].bold |= bold;
+                        (*hints)[face].italic |= italic;
+                    }
+                    runFonts.clear();
+                    bold = italic = false;
+                }
                 if (!xml.isStartElement()) {
                     continue;
                 }
                 const auto tag = xml.name();
                 const auto attributes = xml.attributes();
+                if (tag == u"rPr" || tag == u"defRPr" || tag == u"font") {
+                    runFonts.clear();
+                    bold = attributes.value(u"b") == u"1" || attributes.value(u"b") == u"true";
+                    italic = attributes.value(u"i") == u"1" || attributes.value(u"i") == u"true";
+                }
+                if (tag == u"b" || tag == u"i") {
+                    const auto value = attributes.hasAttribute(u"w:val") ? attributes.value(u"w:val") : attributes.value(u"val");
+                    (tag == u"b" ? bold : italic) = value != u"0" && value != u"false";
+                }
+                if (hints && name == "word/fontTable.xml") {
+                    const auto value = attributes.value(u"w:val").toString();
+                    if (tag == u"font") {
+                        currentFont = attributes.value(u"w:name").toString();
+                    } else if (!currentFont.isEmpty() && fonts.contains(currentFont)) {
+                        auto &hint = (*hints)[currentFont];
+                        if (tag == u"family") {
+                            hint.family = value;
+                        } else if (tag == u"altName" && value.size() <= 96) {
+                            hint.alternate = value;
+                        } else if (tag == u"pitch") {
+                            hint.fixed = value == QLatin1String("fixed");
+                        } else if (tag == u"panose1" && value.size() == 20) {
+                            hint.panose = QByteArray::fromHex(value.toLatin1());
+                        } else if (tag == u"embedRegular") {
+                            hint.embedded = true;
+                        }
+                    }
+                }
                 for (const auto &attr : attributes) {
                     const auto key = attr.name();
                     if ((tag == u"rFonts" && (key == u"ascii" || key == u"hAnsi" || key == u"eastAsia" || key == u"cs")) || (tag == u"font" && key == u"name") ||
                         (name.startsWith("xl/") && (tag == u"name" || tag == u"rFont") && key == u"val") || (key == u"typeface" && (!name.contains("/theme/") || tag == u"latin" || tag == u"ea" || attributes.value(u"script") == u"Hans"))) {
-                        add(fonts, attr.value().toString());
+                        const auto family = attr.value().toString();
+                        add(fonts, family);
+                        if (hints && fonts.contains(family)) {
+                            runFonts.insert(family);
+                        }
+                        if (hints && key == u"typeface" && fonts.contains(family) && attributes.value(u"panose").size() == 20) {
+                            (*hints)[family].panose = QByteArray::fromHex(attributes.value(u"panose").toLatin1());
+                        }
                     }
                 }
             }

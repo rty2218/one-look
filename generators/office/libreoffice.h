@@ -16,6 +16,10 @@ public:
     static QString executable();
     bool prepare(const QString &fileName, const std::atomic_bool &stop = false);
     bool render(const QString &filter, const QString &directory, const std::atomic_bool &stop);
+    QByteArray sourceHash() const
+    {
+        return m_hash;
+    }
     QByteArray cacheKey(const QString &filter) const;
     OfficeFonts fonts;
     bool view(int slide);

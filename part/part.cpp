@@ -1684,6 +1684,15 @@ bool Part::openFile()
         m_interactiveView->setVisible(action != nullptr);
     }
     if (ok) {
+        if (auto *ready = m_document->metaData(QStringLiteral("LayoutReadyAction")).value<QAction *>()) {
+            connect(ready, &QAction::triggered, this, [this, ready]() {
+                // A generator can publish a better layout asynchronously. Only
+                // update its own clean tab and retain the current viewport.
+                if (!isModified() && !m_isReloading && ready == m_document->metaData(QStringLiteral("LayoutReadyAction")).value<QAction *>()) {
+                    slotAttemptReload(true);
+                }
+            });
+        }
         if (m_exportAs) {
             m_exportFormats = m_document->exportFormats();
             QList<Okular::ExportFormat>::ConstIterator it = m_exportFormats.constBegin();

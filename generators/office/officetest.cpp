@@ -44,6 +44,29 @@ private Q_SLOTS:
         QVERIFY(exe.isEmpty());
     }
 
+    void substituteFonts()
+    {
+        const QMap<QString, QString> installed = {{QStringLiteral("arial"), QStringLiteral("Arial")},
+                                                  {QStringLiteral("consolas"), QStringLiteral("Consolas")},
+                                                  {QStringLiteral("timesnewroman"), QStringLiteral("Times New Roman")},
+                                                  {QStringLiteral("fangsong"), QStringLiteral("FangSong")},
+                                                  {QStringLiteral("kaiti"), QStringLiteral("KaiTi")},
+                                                  {QStringLiteral("microsoftyahei"), QStringLiteral("Microsoft YaHei")},
+                                                  {QStringLiteral("simsun"), QStringLiteral("SimSun")}};
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("仿宋_GB2312"), {}, installed), QStringLiteral("FangSong"));
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("未知手写楷体"), {}, installed), QStringLiteral("KaiTi"));
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("未收录圆黑"), {}, installed), QStringLiteral("Microsoft YaHei"));
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("未收录宋体"), {}, installed), QStringLiteral("SimSun"));
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("Missing Mono"), {}, installed), QStringLiteral("Consolas"));
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("Missing Serif"), {}, installed), QStringLiteral("Times New Roman"));
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("Missing Sans Serif"), {}, installed), QStringLiteral("Arial"));
+        FontHints hints;
+        hints.panose = QByteArray::fromHex("020b0509020202020204");
+        QCOMPARE(OfficeFonts::substitute(QStringLiteral("Unknown"), hints, installed), QStringLiteral("Consolas"));
+        QVERIFY(OfficeFonts::substitute(QStringLiteral("Missing Math"), {}, installed).isEmpty());
+        QVERIFY(OfficeFonts::substitute(QStringLiteral("Missing"), {}, {}).isEmpty());
+    }
+
     void fontIntegrity()
     {
         QTemporaryDir dir;
@@ -69,10 +92,17 @@ private Q_SLOTS:
         KZip source(path);
         QVERIFY(source.open(QIODevice::WriteOnly));
         QVERIFY(source.writeFile(QStringLiteral("word/styles.xml"), R"(<w:style xmlns:w="urn:w"><w:name w:val="Strong"/><w:rFonts w:ascii="Inter" w:eastAsia="思源宋体"/></w:style>)"));
-        QVERIFY(source.writeFile(QStringLiteral("word/document.xml"), R"(<w:rFonts xmlns:w="urn:w" w:ascii="Aptos"/>)"));
+        QVERIFY(source.writeFile(QStringLiteral("word/document.xml"), R"(<w:rPr xmlns:w="urn:w"><w:rFonts w:ascii="Aptos"/><w:b/><w:i/></w:rPr>)"));
+        QVERIFY(source.writeFile(QStringLiteral("word/fontTable.xml"), R"(<w:font xmlns:w="urn:w" w:name="Inter"><w:family w:val="modern"/><w:pitch w:val="fixed"/><w:panose1 w:val="020b0509020202020204"/><w:embedRegular/></w:font>)"));
         QVERIFY(source.close());
         const QSet<QString> expected {QStringLiteral("Inter"), QStringLiteral("思源宋体"), QStringLiteral("Aptos")};
-        QCOMPARE(OfficeFonts::requested(path, false), expected);
+        QMap<QString, FontHints> hints;
+        QCOMPARE(OfficeFonts::requested(path, false, &hints), expected);
+        const auto inter = hints.value(QStringLiteral("Inter"));
+        QCOMPARE(inter.panose, QByteArray::fromHex("020b0509020202020204"));
+        QVERIFY(inter.fixed && inter.embedded);
+        const auto aptos = hints.value(QStringLiteral("Aptos"));
+        QVERIFY(aptos.bold && aptos.italic);
         QVERIFY(OfficeFonts::requested(path, true).isEmpty());
     }
 #endif

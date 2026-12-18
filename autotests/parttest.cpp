@@ -12,6 +12,7 @@
 #include <QSignalSpy>
 #include <QTest>
 #include <config-okular.h>
+#include <poppler-qt6.h>
 
 #include "../core/annotations.h"
 #include "../core/document_p.h"
@@ -71,6 +72,7 @@ private Q_SLOTS:
 
     void testZoomWithCrop();
     void testReload();
+    void testOfficeFontRefresh();
     void testExportMenuReload();
     void testCanceledReload();
     void testTOCReload();
@@ -195,6 +197,60 @@ void PartTest::testReload()
     QVERIFY(openDocument(&part, QStringLiteral(KDESRCDIR "data/file1.pdf")));
     part.reload();
     qApp->processEvents();
+}
+
+// Opt in with a two-page fixture referencing a downloadable font absent
+// from both the system and the local font cache. Normal CI stays offline.
+void PartTest::testOfficeFontRefresh()
+{
+    const auto path = qEnvironmentVariable("ONE_LOOK_FONT_TEST_FILE");
+    if (path.isEmpty()) {
+        QSKIP("Set ONE_LOOK_FONT_TEST_FILE for the live font download test");
+    }
+    Okular::Part part(nullptr, QVariantList());
+    part.widget()->resize(900, 600);
+    part.widget()->show();
+    QVERIFY(openDocument(&part, path));
+    QVERIFY(part.m_document->pages() >= 2);
+    auto *request = part.m_document->metaData(QStringLiteral("LayoutReadyAction")).value<QAction *>();
+    QVERIFY(request);
+    QSignalSpy refresh(request, &QAction::triggered);
+    const auto pdf = Okular::ExportFormat::standardFormat(Okular::ExportFormat::PDF);
+    QTemporaryDir temp;
+    QVERIFY(temp.isValid());
+    const auto exportFonts = [&]() {
+        QSet<QString> names;
+        const auto output = temp.filePath(QStringLiteral("preview.pdf"));
+        if (part.m_document->exportTo(output, pdf)) {
+            if (auto layout = Poppler::Document::load(output)) {
+                const auto fonts = layout->fonts();
+                for (const auto &font : fonts) {
+                    names.insert(font.name().section(QLatin1Char('+'), -1));
+                }
+            }
+        }
+        return names;
+    };
+    const auto before = exportFonts();
+    QVERIFY(!before.isEmpty());
+    auto *zoom = part.m_pageView->findChild<KSelectAction *>(QStringLiteral("zoom_to"));
+    QVERIFY(zoom);
+    QVERIFY(QMetaObject::invokeMethod(part.m_pageView, "slotZoomIn"));
+    part.m_document->setViewportPage(1);
+    QTRY_COMPARE(part.m_document->currentPage(), 1u);
+    const auto level = zoom->currentText();
+    QTRY_COMPARE_WITH_TIMEOUT(refresh.count(), 1, 120000);
+    QVERIFY(part.m_document->isOpened());
+    QTRY_COMPARE(part.m_document->currentPage(), 1u);
+    QTRY_COMPARE(zoom->currentText(), level);
+    auto after = exportFonts();
+    after.subtract(before);
+    qInfo() << "Automatically applied fonts:" << after;
+    QVERIFY(!after.isEmpty());
+    for (const auto &family : qEnvironmentVariable("ONE_LOOK_EXPECT_FONTS").split(QLatin1Char(','), Qt::SkipEmptyParts)) {
+        QVERIFY2(std::any_of(after.cbegin(), after.cend(), [&](const QString &face) { return face.startsWith(family, Qt::CaseInsensitive); }), qPrintable(family));
+    }
+    QVERIFY(!part.m_document->metaData(QStringLiteral("LayoutReadyAction")).value<QAction *>());
 }
 
 void PartTest::testExportMenuReload()

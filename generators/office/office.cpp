@@ -8,10 +8,12 @@
 #include <KPluginFactory>
 #include <QAction>
 #include <QApplication>
+#include <QDateTime>
 #include <QFileInfo>
 #include <QFutureWatcher>
 #include <QProgressDialog>
 #include <QStandardPaths>
+#include <QTimer>
 #include <QtConcurrent/QtConcurrentRun>
 
 // Generator::loadDocument is synchronous. Keep the GUI event loop alive
@@ -55,15 +57,64 @@ public:
     QVariant metaData(const QString &key, const QVariant &option) const override;
 
 private:
+    struct Preview {
+        QTemporaryDir directory;
+        std::unique_ptr<PreparedLayout> layout;
+        QStringList missing;
+        QList<FontAsset> downloads;
+        QByteArray key;
+        QByteArray hash;
+        QDateTime modified;
+        bool cacheHit = false;
+        bool prepare(const QString &fileName, const QString &filter, const QSizeF &dpi, const std::atomic_bool &stop, const QByteArray &expectedHash = {}, const QByteArray &previousKey = {});
+    };
+
     void openInteractive();
+    void updateFonts(const QString &filter, const QByteArray &sourceHash, const QByteArray &oldKey);
+    void publishPreview(QAction *request, const QString &fileName, const std::shared_ptr<Preview> &preview);
     QString m_source;
     QAction *const m_view = new QAction(this);
     bool m_slides = false;
     bool m_cacheHit = false;
-    std::unique_ptr<QTemporaryDir> m_preview;
+    std::shared_ptr<Preview> m_preview;
+    std::shared_ptr<Preview> m_replacement;
+    std::shared_ptr<std::atomic_bool> m_cancel;
+    QAction *m_refresh = nullptr;
 };
 
 K_PLUGIN_CLASS_WITH_JSON(OfficeGenerator, "office.json")
+
+bool OfficeGenerator::Preview::prepare(const QString &fileName, const QString &filter, const QSizeF &dpi, const std::atomic_bool &stop, const QByteArray &expectedHash, const QByteArray &previousKey)
+{
+    LibreOffice office;
+    modified = QFileInfo(fileName).lastModified();
+    if (!directory.isValid() || !office.prepare(fileName, stop)) {
+        return false;
+    }
+    missing = office.fonts.missing;
+    downloads = office.fonts.downloads;
+    hash = office.sourceHash();
+    key = office.cacheKey(filter);
+    if (key == previousKey || (!expectedHash.isEmpty() && hash != expectedHash) || stop) {
+        return false;
+    }
+    const auto pdf = directory.filePath(QStringLiteral("document.pdf"));
+    PreviewCache cache(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/office"));
+    if (cache.restore(key, pdf, stop)) {
+        layout = std::make_unique<PreparedLayout>();
+        if (layout->load(pdf, dpi, stop)) {
+            cacheHit = true;
+            return true;
+        }
+    }
+    layout = std::make_unique<PreparedLayout>();
+    QFile::remove(pdf);
+    if (!office.render(filter, directory.path(), stop) || !layout->load(pdf, dpi, stop)) {
+        return false;
+    }
+    cache.store(key, pdf, stop);
+    return !stop;
+}
 
 bool OfficeGenerator::loadDocument(const QString &fileName, QList<Okular::Page *> &pages)
 {
@@ -95,46 +146,75 @@ bool OfficeGenerator::loadDocument(const QString &fileName, QList<Okular::Page *
         Q_EMIT error(i18n("Install LibreOffice or set ONE_LOOK_SOFFICE to the full path of soffice."), -1);
         return false;
     }
-    m_cacheHit = false;
-    m_preview = std::make_unique<QTemporaryDir>();
-    QList<Okular::Page *> prepared;
-    QStringList missing;
-    bool downloading = false;
-    const bool ok = m_preview->isValid() && runWithProgress([&](const std::atomic_bool &stop) {
-                        LibreOffice office;
-                        if (!office.prepare(fileName, stop)) {
-                            return false;
-                        }
-                        missing = office.fonts.missing;
-                        downloading = office.fonts.downloading;
-                        const auto key = office.cacheKey(filter);
-                        const auto pdf = m_preview->filePath(QStringLiteral("document.pdf"));
-                        PreviewCache cache(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/office"));
-                        if (cache.restore(key, pdf, stop) && loadLayoutFile(pdf, prepared, stop)) {
-                            m_cacheHit = true;
-                            return true;
-                        }
-                        QFile::remove(pdf);
-                        if (!office.render(filter, m_preview->path(), stop) || !loadLayoutFile(pdf, prepared, stop)) {
-                            return false;
-                        }
-                        cache.store(key, pdf, stop);
-                        return true;
-                    });
-    if (!ok) {
-        qDeleteAll(prepared);
-        doCloseDocument();
-        Q_EMIT error(i18n("LibreOffice could not preview this file. It may be damaged or password-protected, or conversion was interrupted."), -1);
-        return false;
+    const bool replacing = m_replacement && m_source == fileName;
+    if (replacing) {
+        m_preview = std::move(m_replacement);
+    } else {
+        m_preview = std::make_shared<Preview>();
+        if (!runWithProgress([&](const std::atomic_bool &stop) { return m_preview->prepare(fileName, filter, dpi(), stop); })) {
+            doCloseDocument();
+            Q_EMIT error(i18n("LibreOffice could not preview this file. It may be damaged or password-protected, or conversion was interrupted."), -1);
+            return false;
+        }
     }
-    pages = std::move(prepared);
+    adoptLayout(*m_preview->layout, pages);
+    m_preview->layout.reset();
+    m_cacheHit = m_preview->cacheHit;
     m_source = fileName;
-    if (downloading) {
-        Q_EMIT notice(i18n("Downloading missing fonts in the background. Reload to apply them."), 6000);
-    } else if (!missing.isEmpty()) {
-        Q_EMIT notice(i18n("Using substitute fonts for %1.", missing.mid(0, 5).join(QStringLiteral(", "))), 6000);
+    if (!replacing && !m_preview->downloads.isEmpty()) {
+        m_refresh = new QAction(this);
+        downloadFonts(m_preview->downloads, m_refresh, [this, request = m_refresh, filter](bool changed) {
+            if (m_refresh != request) {
+                return;
+            }
+            if (changed) {
+                updateFonts(filter, m_preview->hash, m_preview->key);
+            } else {
+                Q_EMIT notice(i18n("Fonts unavailable. Keeping the current preview."), 5000);
+            }
+        });
+        Q_EMIT notice(i18n("Downloading fonts. The preview will update automatically."), 5000);
+    } else if (!m_preview->missing.isEmpty()) {
+        Q_EMIT notice(i18n("Using substitute fonts for %1.", m_preview->missing.mid(0, 5).join(QStringLiteral(", "))), 6000);
     }
     return true;
+}
+
+void OfficeGenerator::updateFonts(const QString &filter, const QByteArray &sourceHash, const QByteArray &oldKey)
+{
+    // The visible layout stays usable throughout the second conversion. This
+    // worker owns its inputs and never calls the generator after a tab closes.
+    const QString path = m_source;
+    const auto preview = std::make_shared<Preview>();
+    const auto cancel = std::make_shared<std::atomic_bool>(false);
+    m_cancel = cancel;
+    auto *watcher = new QFutureWatcher<bool>(m_refresh);
+    connect(watcher, &QFutureWatcher<bool>::finished, m_refresh, [this, watcher, preview, path, request = m_refresh]() {
+        watcher->deleteLater();
+        if (request != m_refresh) {
+            return;
+        }
+        if (watcher->result()) {
+            publishPreview(request, path, preview);
+        } else {
+            Q_EMIT notice(i18n("Fonts unavailable. Keeping the current preview."), 5000);
+        }
+    });
+    watcher->setFuture(QtConcurrent::run([path, filter, sourceHash, oldKey, preview, cancel, resolution = dpi()]() { return preview->prepare(path, filter, resolution, *cancel, sourceHash, oldKey); }));
+}
+
+void OfficeGenerator::publishPreview(QAction *request, const QString &path, const std::shared_ptr<Preview> &preview)
+{
+    if (m_refresh != request || m_source != path || !preview->modified.isValid() || QFileInfo(path).lastModified() != preview->modified) {
+        return;
+    }
+    if (QApplication::activeModalWidget() || !document()->isHistoryClean()) {
+        QTimer::singleShot(750, request, [this, request, path, preview]() { publishPreview(request, path, preview); });
+        return;
+    }
+    m_replacement = preview;
+    request->trigger();
+    m_replacement.reset();
 }
 
 void OfficeGenerator::openInteractive()
@@ -171,6 +251,9 @@ void OfficeGenerator::openInteractive()
 
 QVariant OfficeGenerator::metaData(const QString &key, const QVariant &option) const
 {
+    if (key == QLatin1String("LayoutReadyAction")) {
+        return QVariant::fromValue(m_refresh);
+    }
     if (key == QLatin1String("InteractiveViewAction")) {
         return QVariant::fromValue(m_view);
     }
@@ -182,7 +265,17 @@ QVariant OfficeGenerator::metaData(const QString &key, const QVariant &option) c
 
 bool OfficeGenerator::doCloseDocument()
 {
-    m_source.clear();
+    if (m_cancel) {
+        *m_cancel = true;
+        m_cancel.reset();
+    }
+    if (m_refresh) {
+        m_refresh->deleteLater();
+        m_refresh = nullptr;
+    }
+    if (!m_replacement) {
+        m_source.clear();
+    }
     PdfLayoutGenerator::doCloseDocument();
     m_preview.reset();
     return true;

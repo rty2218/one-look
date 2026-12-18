@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include <QList>
 #include <QString>
+#include <functional>
+
+class QObject;
 
 struct FontAsset {
     QString url;
@@ -10,5 +14,7 @@ struct FontAsset {
     int size;
 
     bool verified() const;
-    void enqueue() const;
 };
+
+// Called on the GUI thread. Completion is delivered once per document batch.
+void downloadFonts(const QList<FontAsset> &assets, QObject *context, std::function<void(bool)> completed);

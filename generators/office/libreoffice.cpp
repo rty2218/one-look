@@ -299,7 +299,7 @@ bool LibreOffice::launch(QStringList options)
 QByteArray LibreOffice::cacheKey(const QString &filter) const
 {
     QCryptographicHash key(QCryptographicHash::Sha256);
-    key.addData("office-preview-v2");
+    key.addData("office-preview-v3");
     key.addData(m_hash);
     key.addData(fonts.fingerprint);
     key.addData(filter.toUtf8());

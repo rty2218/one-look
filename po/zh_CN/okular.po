@@ -6204,8 +6204,12 @@ msgid "Opening Office document…"
 msgstr "正在打开 Office 文档…"
 
 #, kde-format
-msgid "Downloading missing fonts in the background. Reload to apply them."
-msgstr "正在后台下载缺少的字体。下载完成后重新加载文档即可使用。"
+msgid "Downloading fonts. The preview will update automatically."
+msgstr "正在下载字体，完成后将自动更新预览。"
+
+#, kde-format
+msgid "Fonts unavailable. Keeping the current preview."
+msgstr "未能应用新字体，已保留当前预览。"
 
 #, kde-format
 msgid "Using substitute fonts for %1."

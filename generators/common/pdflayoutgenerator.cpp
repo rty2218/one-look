@@ -12,9 +12,9 @@
 #include <QPrinter>
 #include <QSaveFile>
 
-Okular::DocumentViewport PdfLayoutGenerator::viewport(const Poppler::LinkDestination &destination) const
+Okular::DocumentViewport PdfLayoutGenerator::PreparedLayout::viewport(const Poppler::LinkDestination &destination) const
 {
-    auto named = destination.destinationName().isEmpty() ? nullptr : m_pdf->linkDestination(destination.destinationName());
+    auto named = destination.destinationName().isEmpty() ? nullptr : pdf->linkDestination(destination.destinationName());
     const auto &dest = named ? *named : destination;
     Okular::DocumentViewport vp(dest.pageNumber() - 1);
     vp.rePos.enabled = dest.isChangeTop();
@@ -24,7 +24,7 @@ Okular::DocumentViewport PdfLayoutGenerator::viewport(const Poppler::LinkDestina
     return vp;
 }
 
-Okular::DocumentSynopsis::Element PdfLayoutGenerator::heading(const Poppler::OutlineItem &item) const
+Okular::DocumentSynopsis::Element PdfLayoutGenerator::PreparedLayout::heading(const Poppler::OutlineItem &item) const
 {
     Okular::DocumentSynopsis::ElementBuilder node(item.name());
     if (const auto dest = item.destination()) {
@@ -37,45 +37,60 @@ Okular::DocumentSynopsis::Element PdfLayoutGenerator::heading(const Poppler::Out
     return Okular::DocumentSynopsis::Element(node);
 }
 
+PdfLayoutGenerator::PreparedLayout::~PreparedLayout()
+{
+    qDeleteAll(pages);
+}
+
+bool PdfLayoutGenerator::PreparedLayout::load(const QString &file, const QSizeF &dpi, const std::atomic_bool &stop)
+{
+    path = file;
+    pdf = Poppler::Document::load(file);
+    return parsePages(dpi, stop);
+}
+
+void PdfLayoutGenerator::adoptLayout(PreparedLayout &layout, QList<Okular::Page *> &pages)
+{
+    m_layoutPath = std::move(layout.path);
+    m_pdf = std::move(layout.pdf);
+    m_outline = std::move(layout.outline);
+    pages.swap(layout.pages);
+}
+
 bool PdfLayoutGenerator::loadLayout(QByteArray layout, QList<Okular::Page *> &pages)
 {
-    m_layout = std::move(layout);
-    if (m_layout.startsWith("%PDF-")) {
-        m_pdf = Poppler::Document::loadFromData(m_layout);
-    }
-    return parsePages(pages, false);
-}
-
-bool PdfLayoutGenerator::loadLayoutFile(const QString &path, QList<Okular::Page *> &pages, const std::atomic_bool &stop)
-{
-    m_layoutPath = path;
-    m_pdf = Poppler::Document::load(path);
-    return parsePages(pages, stop);
-}
-
-bool PdfLayoutGenerator::parsePages(QList<Okular::Page *> &pages, const std::atomic_bool &stop)
-{
-    if (stop || !m_pdf || m_pdf->numPages() < 1 || (!m_layoutPath.isEmpty() && m_pdf->numPages() > 50000)) {
-        PdfLayoutGenerator::doCloseDocument();
+    PreparedLayout prepared;
+    if (!layout.startsWith("%PDF-")) {
         return false;
     }
-    m_pdf->setRenderHint(Poppler::Document::Antialiasing);
-    m_pdf->setRenderHint(Poppler::Document::TextAntialiasing);
-    m_pdf->setRenderHint(Poppler::Document::ThinLineSolid);
-    const auto outline = m_pdf->outline();
-    for (const auto &item : outline) {
-        m_outline.addChild(heading(item));
+    prepared.pdf = Poppler::Document::loadFromData(layout);
+    if (!prepared.parsePages(dpi(), false)) {
+        return false;
     }
-    for (int i = 0; i < m_pdf->numPages(); ++i) {
-        const auto source = m_pdf->page(i);
+    m_layout = std::move(layout);
+    adoptLayout(prepared, pages);
+    return true;
+}
+
+bool PdfLayoutGenerator::PreparedLayout::parsePages(const QSizeF &dpi, const std::atomic_bool &stop)
+{
+    if (stop || !pdf || pdf->numPages() < 1 || (!path.isEmpty() && pdf->numPages() > 50000)) {
+        return false;
+    }
+    pdf->setRenderHint(Poppler::Document::Antialiasing);
+    pdf->setRenderHint(Poppler::Document::TextAntialiasing);
+    pdf->setRenderHint(Poppler::Document::ThinLineSolid);
+    const auto bookmarks = pdf->outline();
+    for (const auto &item : bookmarks) {
+        outline.addChild(heading(item));
+    }
+    for (int i = 0; i < pdf->numPages(); ++i) {
+        const auto source = pdf->page(i);
         if (stop || !source) {
-            qDeleteAll(pages);
-            pages.clear();
-            PdfLayoutGenerator::doCloseDocument();
             return false;
         }
         const auto size = source->pageSizeF();
-        auto *page = new Okular::Page(i, size.width() * dpi().width() / 72, size.height() * dpi().height() / 72, Okular::Rotation0);
+        auto *page = new Okular::Page(i, size.width() * dpi.width() / 72, size.height() * dpi.height() / 72, Okular::Rotation0);
         QList<Okular::ObjectRect *> links;
         for (const auto &link : source->links()) {
             Okular::Action *action = nullptr;
