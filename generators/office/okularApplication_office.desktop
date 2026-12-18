@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=one look
+Exec=okular %U
+Icon=okular
+Terminal=false
+NoDisplay=true
+MimeType=application/msword;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.ms-powerpoint;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-excel;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;
+X-KDE-AliasFor=org.kde.okular.desktop

@@ -431,6 +431,7 @@ private:
     QAction *m_share;
 #endif
     QAction *m_showPresentation;
+    QAction *m_interactiveView = nullptr;
     QAction *m_openContainingFolder;
     KHamburgerMenu *m_hamburgerMenuAction;
     KToggleAction *m_showMenuBarAction;

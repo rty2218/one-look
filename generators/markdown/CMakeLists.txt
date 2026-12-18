@@ -20,7 +20,7 @@ if(OKULAR_RICH_MARKDOWN AND BUILD_DESKTOP)
         message(FATAL_ERROR "OKULAR_RICH_MARKDOWN requires Poppler Qt6")
     endif()
     okular_add_generator(okularGenerator_richmarkdown richmarkdown.cpp)
-    target_link_libraries(okularGenerator_richmarkdown PRIVATE okularcore Poppler::Qt6 Qt6::PrintSupport KF6::I18n)
+    target_link_libraries(okularGenerator_richmarkdown PRIVATE okular_pdf_layout KF6::I18n)
     target_compile_definitions(okularGenerator_richmarkdown PRIVATE MARKDOWN_NODE="${MARKDOWN_NODE}" MARKDOWN_BINDIR="${KDE_INSTALL_FULL_BINDIR}")
     install(FILES renderer/package.json renderer/package-lock.json renderer/render.mjs renderer/layout.mjs renderer/style.css
             DESTINATION "${KDE_INSTALL_BINDIR}/okular-markdown")

@@ -918,6 +918,16 @@ void Part::setupActions()
     m_share->setMenu(m_shareMenu);
 #endif
 
+    m_interactiveView = ac->addAction(QStringLiteral("interactive_view"));
+    m_interactiveView->setText(i18n("Interactive View"));
+    m_interactiveView->setVisible(false);
+    ac->setDefaultShortcut(m_interactiveView, QKeySequence(Qt::SHIFT | Qt::Key_F5));
+    connect(m_interactiveView, &QAction::triggered, this, [this]() {
+        if (auto *action = m_document->metaData(QStringLiteral("InteractiveViewAction")).value<QAction *>()) {
+            action->trigger();
+        }
+    });
+
     m_showPresentation = ac->addAction(QStringLiteral("presentation"));
     m_showPresentation->setText(i18n("P&resentation"));
     m_showPresentation->setIcon(QIcon::fromTheme(QStringLiteral("view-presentation")));
@@ -1665,6 +1675,13 @@ bool Part::openFile()
 
     if (m_showPresentation) {
         m_showPresentation->setEnabled(ok);
+        auto *action = ok ? m_document->metaData(QStringLiteral("InteractiveViewAction")).value<QAction *>() : nullptr;
+        if (action) {
+            m_interactiveView->setText(action->text());
+            m_interactiveView->setToolTip(action->toolTip());
+            m_interactiveView->setIcon(action->icon());
+        }
+        m_interactiveView->setVisible(action != nullptr);
     }
     if (ok) {
         if (m_exportAs) {
@@ -1976,6 +1993,7 @@ bool Part::closeUrl(bool promptToSave)
 #endif
     if (m_showPresentation) {
         m_showPresentation->setEnabled(false);
+        m_interactiveView->setVisible(false);
     }
     Q_EMIT setWindowCaption(QLatin1String(""));
     Q_EMIT enablePrintAction(false);
@@ -3428,6 +3446,7 @@ void Part::slotUpdateHamburgerMenu()
     }
     curatedViewMenu->addAction(m_showFullScreenAction);
     curatedViewMenu->addAction(m_showPresentation);
+    curatedViewMenu->addAction(m_interactiveView);
     curatedViewMenu->addSeparator();
     curatedViewMenu->addAction(findActionInKPartHierarchy(QStringLiteral("view_render_mode")));
     if (auto *viewOrientationMenu = qobject_cast<QMenu *>(factory()->container(QStringLiteral("view_orientation"), this))) {

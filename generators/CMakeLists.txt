@@ -13,6 +13,11 @@ endfunction()
 
 if(Poppler_Qt6_FOUND)
   add_subdirectory(poppler)
+  if(BUILD_DESKTOP)
+    add_library(okular_pdf_layout STATIC common/pdflayoutgenerator.cpp)
+    target_link_libraries(okular_pdf_layout PUBLIC okularcore Poppler::Qt6 Qt6::PrintSupport)
+    add_subdirectory(office)
+  endif()
 endif(Poppler_Qt6_FOUND)
 
 if(LIBSPECTRE_FOUND)

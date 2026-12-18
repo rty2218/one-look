@@ -6158,3 +6158,47 @@ msgstr "清空最近记录"
 #, kde-format
 msgid "Hide welcome screen"
 msgstr "隐藏欢迎屏幕"
+
+#, kde-format
+msgid "Interactive View"
+msgstr "交互查看"
+
+#, kde-format
+msgid "Play from Current Slide"
+msgstr "从当前页放映"
+
+#, kde-format
+msgid "Play animations and transitions in LibreOffice Impress"
+msgstr "使用 LibreOffice Impress 播放动画和切换效果"
+
+#, kde-format
+msgid "View Cells and Formulas"
+msgstr "查看单元格和公式"
+
+#, kde-format
+msgid "Browse the full workbook in LibreOffice Calc (read-only)"
+msgstr "使用 LibreOffice Calc 只读查看完整工作簿"
+
+#, kde-format
+msgid "View in Writer"
+msgstr "在 Writer 中查看"
+
+#, kde-format
+msgid "Open a read-only copy in LibreOffice Writer"
+msgstr "使用 LibreOffice Writer 查看只读副本"
+
+#, kde-format
+msgid "Install LibreOffice or set ONE_LOOK_SOFFICE to the full path of soffice."
+msgstr "请安装 LibreOffice，或将环境变量 ONE_LOOK_SOFFICE 设为 soffice 的完整路径。"
+
+#, kde-format
+msgid "LibreOffice could not preview this file. It may be damaged or password-protected, or conversion was interrupted."
+msgstr "LibreOffice 无法预览此文件。文件可能已损坏、受密码保护，或转换已中断。"
+
+#, kde-format
+msgid "LibreOffice could not open the interactive view."
+msgstr "无法打开 LibreOffice 交互视图。"
+
+#, kde-format
+msgid "Opening Office document…"
+msgstr "正在打开 Office 文档…"

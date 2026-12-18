@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Name": "Office (LibreOffice)",
+        "Description": "Word documents, PowerPoint presentations and Excel workbooks",
+        "Description[zh_CN]": "Word 文档、PowerPoint 演示文稿和 Excel 工作簿",
+        "MimeTypes": [
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.ms-powerpoint",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ],
+        "Version": "1.0"
+    },
+    "X-KDE-Priority": 10,
+    "X-KDE-okularAPIVersion": 1
+}
