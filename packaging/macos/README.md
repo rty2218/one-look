@@ -8,7 +8,7 @@ These builds use ad hoc signatures for local testing. They are not Developer ID 
 
 ## Build
 
-Use a native Mac with Xcode command-line tools, Git, CMake, Ninja, pkg-config, Python 3.10+, Node.js 24 with npm and 7-Zip (`7z` or `7zz`). The GitHub workflow runs on the macOS 15 arm64 and Intel images. A local build uses the current CPU architecture. Run `./script/build_and_run.sh --verify` from the repository root to build, test, package and launch. Output goes under `build-macos-<arch>`.
+Use a native Mac with Xcode command-line tools, Git, CMake, Ninja, pkg-config, Python 3.10+, Node.js 24 with npm and 7-Zip (`7z` or `7zz`). The GitHub workflow runs on the macOS 26 arm64 and macOS 15 Intel images, targeting macOS 15 or later. A local build uses the current CPU architecture. Run `./script/build_and_run.sh --verify` from the repository root to build, test, package and launch. Output goes under `build-macos-<arch>`.
 
 The SDK lock files list the package paths and SHA-256 checksums from the KDE Craft Qt 6 26.12 binary repository for each architecture. The SDK download cache lives under `~/Library/Caches/one-look`. The external engine images have a separate cache. On version changes, refresh both platform locks together and check the library paths and corresponding license files.
 
