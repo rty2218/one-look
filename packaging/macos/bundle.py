@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 sdk, prefix, app = (Path(arg).resolve() for arg in sys.argv[1:])
-arch = platform.machine()
+arch = "arm64"
 source = prefix / "bin/okular.app"
 subprocess.run(["ditto", source, app], check=True)
 contents = app / "Contents"

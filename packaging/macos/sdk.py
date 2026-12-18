@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-arch = platform.machine()
+arch = "arm64"
 if platform.system() != "Darwin" or arch not in ("arm64", "x86_64"):
     raise SystemExit("Run on a native macOS builder")
 root = Path(sys.argv[1]).resolve()

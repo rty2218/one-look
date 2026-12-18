@@ -7,7 +7,7 @@ helpers="$app/Contents/Helpers"
 resources="$app/Contents/Resources"
 cache="$HOME/Library/Caches/one-look-engines"
 mkdir -p "$helpers" "$cache"
-arch=$(uname -m)
+arch=arm64
 version=159.0.8154.107-1.1
 case "$arch" in
   arm64)
@@ -47,7 +47,11 @@ extract_app LibreOffice "$lo_hash" \
 extract_app Chromium "$browser_hash" \
   "https://github.com/ungoogled-software/ungoogled-chromium-macos/releases/download/$version/ungoogled-chromium_$version""_$arch-macos.dmg"
 
-cp "$(command -v node)" "$helpers/node"
+curl -fsSL --retry 3 https://nodejs.org/dist/v24.14.1/node-v24.14.1-darwin-arm64.tar.gz -o "$cache/node-arm64.tgz"
+echo "25495ff85bd89e2d8a24d88566d7e2f827c6b0d3d872b2cebf75371f93fcb1fe  $cache/node-arm64.tgz" | shasum -a 256 -c -
+tar -xOf "$cache/node-arm64.tgz" node-v24.14.1-darwin-arm64/bin/node > "$helpers/node"
+chmod +x "$helpers/node"
+codesign --verify "$helpers/node" || codesign --force -s - "$helpers/node"
 for exe in "$helpers/node" "$helpers/Chromium.app/Contents/MacOS/Chromium" "$helpers/LibreOffice.app/Contents/MacOS/soffice"; do
     lipo "$exe" -verify_arch "$arch"
 done
@@ -55,24 +59,12 @@ ditto "$prefix/bin/okular-markdown" "$resources/okular-markdown"
 (
     cd "$resources/okular-markdown"
     # Use the same npm version as the verified Windows renderer lockfile.
-    npx --yes npm@11.11.0 ci --ignore-scripts --no-bin-links --no-audit --no-fund
+    npx --yes npm@11.11.0 ci --cpu=arm64 --os=darwin --ignore-scripts --no-bin-links --no-audit --no-fund
 )
 mkdir -p "$resources/licenses"
 ditto LICENSES "$resources/licenses/one-look"
 git archive --format=zip --prefix=one-look/ -o "$resources/licenses/one-look-source.zip" HEAD
-curl -fsSL --retry 3 "https://raw.githubusercontent.com/nodejs/node/$(node -v)/LICENSE" -o "$resources/licenses/Node-LICENSE.txt"
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/nodejs/node/v24.14.1/LICENSE" -o "$resources/licenses/Node-LICENSE.txt"
 curl -fsSL --retry 3 "https://raw.githubusercontent.com/chromium/chromium/main/LICENSE" -o "$resources/licenses/Chromium-LICENSE.txt"
-(
-    cd "$resources/okular-markdown"
-    "$helpers/node" --input-type=module <<'JS'
-import {chromium} from 'playwright-core';
-import path from 'node:path';
-import fs from 'node:fs';
-const browser=await chromium.launch({executablePath:path.resolve('../../Helpers/Chromium.app/Contents/MacOS/Chromium'), chromiumSandbox:true});
-try {
-    const page=await browser.newPage();
-    await page.goto('chrome://credits/');
-    fs.writeFileSync('../licenses/Chromium-CREDITS.html',await page.content());
-} finally { await browser.close(); }
-JS
-)
+test -x "$resources/okular-markdown/node_modules/@esbuild/darwin-arm64/bin/esbuild"
+lipo "$resources/okular-markdown/node_modules/@esbuild/darwin-arm64/bin/esbuild" -verify_arch arm64

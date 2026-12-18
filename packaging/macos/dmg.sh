@@ -5,7 +5,7 @@ app=$1
 out=$2
 mkdir -p "$out"
 work=$(mktemp -d)
-arch=$(uname -m)
+arch=arm64
 image="$work/volume"
 mkdir "$image"
 mv "$app" "$image/"

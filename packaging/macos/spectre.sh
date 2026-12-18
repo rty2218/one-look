@@ -12,7 +12,8 @@ export DYLD_FALLBACK_LIBRARY_PATH="$sdk/lib:/usr/lib"
 export PKG_CONFIG_PATH="$sdk/lib/pkgconfig:$sdk/share/pkgconfig"
 export CPPFLAGS="-I$sdk/include -I$sdk/include/ghostscript"
 export LDFLAGS="-L$sdk/lib -Wl,-headerpad_max_install_names"
+export CC=clang CFLAGS="-arch arm64 -mmacosx-version-min=15.0"
 ls "$sdk/lib/"*libgs* "$sdk/include/ghostscript"
-./configure --prefix="$sdk" --disable-static --disable-dependency-tracking || { tail -120 config.log; exit 1; }
+./configure --host=aarch64-apple-darwin --build=x86_64-apple-darwin --prefix="$sdk" --disable-static --disable-dependency-tracking || { tail -120 config.log; exit 1; }
 make -j3
 make install

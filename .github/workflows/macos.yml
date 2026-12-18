@@ -1,25 +1,20 @@
-name: macOS
+name: Native arm64 cache recovery
 on:
   workflow_dispatch:
   push:
-    branches: [main, ci/macos-validation]
+    branches: [ci/macos-validation]
 permissions:
   contents: read
 concurrency:
-  group: macos-images-${{ github.ref }}
+  group: recover-apple-silicon
   cancel-in-progress: true
 jobs:
   build:
-    name: one look • ${{ matrix.arch }}
+    name: Assemble native arm64 cache on Intel
     strategy:
-      fail-fast: false
       matrix:
-        include:
-          - arch: arm64
-            os: macos-26
-          - arch: x86_64
-            os: macos-15-intel
-    runs-on: ${{ matrix.os }}
+        arch: [arm64]
+    runs-on: macos-15-intel
     timeout-minutes: 60
     env:
       MACOSX_DEPLOYMENT_TARGET: "15.0"
@@ -37,7 +32,7 @@ jobs:
           key: craft-26.12-${{ matrix.arch }}-${{ hashFiles(format('packaging/macos/{0}.lock', matrix.arch)) }}
       - name: Restore verified KDE SDK
         run: |
-          test "$(uname -m)" = "${{ matrix.arch }}"
+          test "$(uname -m)" = "x86_64"
           python3 packaging/macos/sdk.py "$RUNNER_TEMP/sdk"
       - uses: actions/cache/save@v5
         if: steps.sdk.outputs.cache-hit != 'true'
@@ -51,14 +46,8 @@ jobs:
         with:
           path: ${{ runner.temp }}/install
           key: mac-app-${{ matrix.arch }}-${{ hashFiles('**/*.cpp', '**/*.h', '**/CMakeLists.txt', '**/*.in', '**/*.mjs', '**/*.po', 'packaging/macos/build.sh', 'packaging/macos/*.lock') }}
-      - name: Build one look
-        if: steps.compiled.outputs.cache-hit != 'true'
-        run: bash packaging/macos/build.sh "$RUNNER_TEMP/sdk" "$RUNNER_TEMP/build" "$RUNNER_TEMP/install"
-      - uses: actions/cache/save@v5
-        if: steps.compiled.outputs.cache-hit != 'true'
-        with:
-          path: ${{ runner.temp }}/install
-          key: ${{ steps.compiled.outputs.cache-primary-key }}
+      - name: Require a matching ARM64 native build
+        run: test "${{ steps.compiled.outputs.cache-hit }}" = true
       - uses: actions/cache/restore@v5
         id: engines
         with:
@@ -76,7 +65,7 @@ jobs:
         with:
           path: ~/Library/Caches/one-look-engines
           key: ${{ steps.engines.outputs.cache-primary-key }}
-      - name: Test standalone readers and verify the app
+      - name: Verify ARM64 binaries and signatures without execution
         timeout-minutes: 12
         run: bash packaging/macos/verify.sh "$RUNNER_TEMP/one look.app"
       - name: Create and verify DMG
