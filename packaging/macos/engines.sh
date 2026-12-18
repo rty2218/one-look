@@ -50,7 +50,11 @@ for exe in "$helpers/node" "$helpers/Chromium.app/Contents/MacOS/Chromium" "$hel
     lipo "$exe" -verify_arch "$arch"
 done
 ditto "$prefix/bin/okular-markdown" "$resources/okular-markdown"
-npm ci --prefix "$resources/okular-markdown" --ignore-scripts --no-bin-links --no-audit --no-fund
+(
+    cd "$resources/okular-markdown"
+    # Use the same npm version as the verified Windows renderer lockfile.
+    npx --yes npm@11.11.0 ci --ignore-scripts --no-bin-links --no-audit --no-fund
+)
 mkdir -p "$resources/licenses"
 ditto LICENSES "$resources/licenses/one-look"
 git archive --format=zip --prefix=one-look/ -o "$resources/licenses/one-look-source.zip" HEAD

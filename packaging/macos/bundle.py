@@ -127,8 +127,11 @@ while pending:
     if options:
         path.chmod(0o755)
         subprocess.run(["install_name_tool", *options, path], check=True)
-    sign(path)
+    # Signing CFBundleExecutable signs the entire bundle, including the test tools.
+    if path != main:
+        sign(path)
 
 for fw in frameworks.glob("*.framework"):
     sign(fw)
+sign(app)
 print(f"Relocated and signed {len(done)} native binaries ({arch})", flush=True)

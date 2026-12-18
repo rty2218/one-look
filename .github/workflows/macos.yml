@@ -61,6 +61,7 @@ jobs:
         id: engines
         with:
           path: ~/Library/Caches/one-look-engines
+          restore-keys: mac-engines-${{ matrix.arch }}-
           key: mac-engines-${{ matrix.arch }}-${{ hashFiles('packaging/macos/engines.sh') }}
       - name: Bundle, test and create disk image
         run: bash packaging/macos/package.sh "$RUNNER_TEMP/sdk" "$RUNNER_TEMP/install" "$RUNNER_TEMP/images"
