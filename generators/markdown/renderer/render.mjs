@@ -91,6 +91,8 @@ export function parse(source) {
 }
 
 function browserPath() {
+    const bundled = path.join(root, 'chromium', 'chrome.exe');
+    if (existsSync(bundled)) return bundled;
     const dirs = [process.env['ProgramFiles(x86)'], process.env.ProgramFiles, process.env.LOCALAPPDATA].filter(Boolean);
     const browsers = dirs.flatMap(dir => ['Microsoft/Edge/Application/msedge.exe', 'Google/Chrome/Application/chrome.exe'].map(p => path.join(dir, p)));
     return [...browsers, '/usr/bin/chromium', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => existsSync(p));

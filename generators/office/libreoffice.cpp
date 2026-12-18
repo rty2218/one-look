@@ -29,7 +29,11 @@ QString LibreOffice::executable()
         return file.isAbsolute() && file.isFile() && file.isExecutable() ? file.absoluteFilePath() : QString();
     }
     QStringList locations;
-    for (const auto &dir : {QCoreApplication::applicationDirPath(), QStringLiteral(OFFICE_BINDIR)}) {
+    QStringList bins{QCoreApplication::applicationDirPath()};
+#ifdef OFFICE_BINDIR
+    bins << QStringLiteral(OFFICE_BINDIR);
+#endif
+    for (const auto &dir : bins) {
         locations << QDir(dir).absoluteFilePath(QStringLiteral("../LibreOffice/program"));
     }
 #ifdef Q_OS_WIN

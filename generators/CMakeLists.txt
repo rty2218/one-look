@@ -1,4 +1,6 @@
 
+option(ONE_LOOK_STANDALONE "Use only app-relative paths for packaged renderers" OFF)
+
 function(okular_add_generator _target)
   kcoreaddons_add_plugin(${_target}
     INSTALL_NAMESPACE "okular_generators"

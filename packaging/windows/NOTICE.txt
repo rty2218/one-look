@@ -1,0 +1,42 @@
+one look for Windows x64
+
+one look is a fork of KDE Okular. Copyright belongs to the original authors
+and contributors. The corresponding one look source tree, including build
+and packaging scripts, is supplied in one-look-source.zip. See the SPDX
+headers and the one-look directory for license texts.
+Project: https://github.com/rty2218/one-look
+Upstream: https://invent.kde.org/graphics/okular
+
+The application uses separate components under their respective terms.
+The installation includes their notices and the SDK package manifest.
+The manifest lists build inputs, including some tools not shipped.
+
+KDE Frameworks, Qt, Poppler, Ghostscript and other MSYS2 runtime components
+  Notices: msys2/ and one-look/
+  Package versions and digests: sdk-packages.json
+  Source packages and build recipes:
+  https://repo.msys2.org/mingw/sources/
+  https://github.com/msys2/MINGW-packages
+  https://download.kde.org/
+  https://download.qt.io/archive/qt/
+  https://poppler.freedesktop.org/
+  https://github.com/ArtifexSoftware/ghostpdl-downloads/releases
+
+LibreOffice 26.8.3, The Document Foundation
+  See LibreOffice/LICENSE.html, LibreOffice/license.txt and LibreOffice/NOTICE.
+  https://download.documentfoundation.org/libreoffice/src/26.8.3/
+
+Node.js v24.14.1
+  Node-LICENSE.txt and https://nodejs.org/dist/v24.14.1/
+Markdown dependencies
+  bin/okular-markdown/package-lock.json and individual package licenses
+  in bin/okular-markdown/node_modules/
+
+Chromium, ungoogled-chromium for Windows 159.0.8154.58-1.1
+  Chromium-LICENSE.txt and Chromium-CREDITS.html
+  https://github.com/ungoogled-software/ungoogled-chromium-windows/releases/tag/159.0.8154.58-1.1
+  https://chromium.googlesource.com/chromium/src/
+
+Optional font downloads use a pinned index of public font repositories.
+Licenses are stored alongside downloaded fonts in the user profile.
+Microsoft Office cloud font files from the build computer are not included.

@@ -27,6 +27,12 @@ ecm_add_app_icon(okular_SRCS ICONS ${ICONS_SRCS})
 add_executable(okular ${okular_SRCS})
 if(WIN32)
     set_target_properties(okular PROPERTIES OUTPUT_NAME "one-look")
+    # Poppler's Windows data directory lookup crosses the ANSI/UTF-8 boundary.
+    # Use UTF-8 for the whole process, including when installed under a CJK user name.
+    if(MINGW)
+        configure_file(one-look.rc.in one-look.rc @ONLY)
+        target_sources(okular PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/one-look.rc")
+    endif()
 endif()
 
 if(WIN32 AND NOT USE_DBUS)

@@ -263,7 +263,11 @@ void OfficeFonts::resolve(const QString &fileName, const QString &program, const
 {
     const QString base = QFileInfo(program).absoluteDir().absoluteFilePath(QStringLiteral(".."));
     // Only add transient fonts to our own runtime, never a system installation.
-    for (const auto &dir : {QCoreApplication::applicationDirPath(), QStringLiteral(OFFICE_BINDIR)}) {
+    QStringList bins{QCoreApplication::applicationDirPath()};
+#ifdef OFFICE_BINDIR
+    bins << QStringLiteral(OFFICE_BINDIR);
+#endif
+    for (const auto &dir : bins) {
         if (QFileInfo(base) == QFileInfo(dir + QStringLiteral("/../LibreOffice")) && QDir(base).mkpath(QStringLiteral("share/fonts/truetype"))) {
             fontDir = QDir::cleanPath(base) + QStringLiteral("/share/fonts/truetype/");
         }

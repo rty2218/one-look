@@ -26,10 +26,16 @@ K_PLUGIN_CLASS_WITH_JSON(RichMarkdown, "richmarkdown.json")
 static QByteArray renderMarkdown(const QString &fileName)
 {
     QString renderer = QCoreApplication::applicationDirPath() + QStringLiteral("/okular-markdown/render.mjs");
+    QString node = QCoreApplication::applicationDirPath() + QStringLiteral("/okular-markdown/node.exe");
+#ifdef MARKDOWN_BINDIR
     if (!QFileInfo::exists(renderer)) {
         renderer = QStringLiteral(MARKDOWN_BINDIR "/okular-markdown/render.mjs");
     }
-    if (!QFileInfo::exists(renderer)) {
+    if (!QFileInfo::exists(node)) {
+        node = QStringLiteral(MARKDOWN_NODE);
+    }
+#endif
+    if (!QFileInfo::exists(renderer) || !QFileInfo::exists(node)) {
         return {};
     }
     QProcess child;
@@ -38,7 +44,7 @@ static QByteArray renderMarkdown(const QString &fileName)
     env.remove(QStringLiteral("NODE_OPTIONS"));
     env.remove(QStringLiteral("NODE_PATH"));
     child.setProcessEnvironment(env);
-    child.start(QStringLiteral(MARKDOWN_NODE), {renderer, QFileInfo(fileName).absoluteFilePath()}, QIODevice::ReadOnly);
+    child.start(node, {renderer, QFileInfo(fileName).absoluteFilePath()}, QIODevice::ReadOnly);
     if (!child.waitForStarted(5000)) {
         return {};
     }
