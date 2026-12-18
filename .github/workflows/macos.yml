@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: macos-${{ github.ref }}
+  group: macos-package-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -28,7 +28,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
+        id: sdk
         with:
           path: ~/Library/Caches/one-look
           key: craft-26.12-${{ matrix.arch }}-${{ hashFiles(format('packaging/macos/{0}.lock', matrix.arch)) }}
@@ -36,5 +37,42 @@ jobs:
         run: |
           test "$(uname -m)" = "${{ matrix.arch }}"
           python3 packaging/macos/sdk.py "$RUNNER_TEMP/sdk"
+      - uses: actions/cache/save@v5
+        if: steps.sdk.outputs.cache-hit != 'true'
+        with:
+          path: ~/Library/Caches/one-look
+          key: ${{ steps.sdk.outputs.cache-primary-key }}
+      - name: Build PostScript support
+        run: bash packaging/macos/spectre.sh "$RUNNER_TEMP/sdk"
+      - uses: actions/cache/restore@v5
+        id: compiled
+        with:
+          path: ${{ runner.temp }}/install
+          key: mac-app-${{ matrix.arch }}-${{ hashFiles('**/*.cpp', '**/*.h', '**/CMakeLists.txt', '**/*.in', '**/*.mjs', '**/*.po', 'packaging/macos/build.sh', 'packaging/macos/*.lock') }}
       - name: Build one look
+        if: steps.compiled.outputs.cache-hit != 'true'
         run: bash packaging/macos/build.sh "$RUNNER_TEMP/sdk" "$RUNNER_TEMP/build" "$RUNNER_TEMP/install"
+      - uses: actions/cache/save@v5
+        if: steps.compiled.outputs.cache-hit != 'true'
+        with:
+          path: ${{ runner.temp }}/install
+          key: ${{ steps.compiled.outputs.cache-primary-key }}
+      - uses: actions/cache/restore@v5
+        id: engines
+        with:
+          path: ~/Library/Caches/one-look-engines
+          key: mac-engines-${{ matrix.arch }}-${{ hashFiles('packaging/macos/engines.sh') }}
+      - name: Bundle, test and create disk image
+        run: bash packaging/macos/package.sh "$RUNNER_TEMP/sdk" "$RUNNER_TEMP/install" "$RUNNER_TEMP/images"
+      - uses: actions/cache/save@v5
+        if: always() && steps.engines.outcome == 'success' && steps.engines.outputs.cache-hit != 'true'
+        with:
+          path: ~/Library/Caches/one-look-engines
+          key: ${{ steps.engines.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: one-look-macOS-${{ matrix.arch }}
+          path: ${{ runner.temp }}/images/*
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30

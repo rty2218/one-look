@@ -175,11 +175,11 @@ QString OfficeFonts::substitute(const QString &name, const FontHints &hints, con
     // A localized name and its English equivalent may both resolve to the
     // same face. Use the name actually reported by the system.
     if (contains({"仿宋", "fangsong", "fzfs"})) {
-        choices = QStringLiteral("FangSong|仿宋|STFangsong|华文仿宋|SimSun|宋体").split(QLatin1Char('|'));
+        choices = QStringLiteral("FangSong|仿宋|STFangsong|华文仿宋|Fangsong SC|Songti SC|SimSun|宋体").split(QLatin1Char('|'));
     } else if (contains({"楷", "手写", "书法", "行书", "行書", "kaiti", "wenkai", "fzkt"})) {
-        choices = QStringLiteral("KaiTi|楷体|STKaiti|华文楷体|FangSong|仿宋|SimSun|宋体").split(QLatin1Char('|'));
+        choices = QStringLiteral("KaiTi|楷体|STKaiti|华文楷体|Kaiti SC|FangSong|仿宋|SimSun|宋体").split(QLatin1Char('|'));
     } else if (contains({"小标宋", "小標宋", "中宋", "fzxbs"})) {
-        choices = QStringLiteral("STZhongsong|华文中宋|SimSun|宋体|STSong|华文宋体").split(QLatin1Char('|'));
+        choices = QStringLiteral("STZhongsong|华文中宋|Songti SC|SimSun|宋体|STSong|华文宋体").split(QLatin1Char('|'));
     } else if (contains({"明朝", "mincho", "serifcjkjp", "serifjp"})) {
         choices = QStringLiteral("Yu Mincho|MS Mincho|游明朝|SimSun|宋体").split(QLatin1Char('|'));
     } else if (contains({"cjkjp", "gothicjp", "sansjp", "メイリオ", "ゴシック"})) {
@@ -187,10 +187,10 @@ QString OfficeFonts::substitute(const QString &name, const FontHints &hints, con
     } else if (contains({"cjkkr", "malgun", "gulim", "batang"})) {
         choices = QStringLiteral("Malgun Gothic|Gulim|Batang").split(QLatin1Char('|'));
     } else if (contains({"宋", "明體", "明体", "simsun", "songti", "sourcehanserif", "notoserifsc", "notoseriftc", "notoserifhk", "serifcjk", "mingliu", "fzss"})) {
-        choices = QStringLiteral("SimSun|宋体|STSong|华文宋体|NSimSun|新宋体|Noto Serif SC").split(QLatin1Char('|'));
+        choices = QStringLiteral("SimSun|宋体|STSong|华文宋体|NSimSun|新宋体|Songti SC|Noto Serif SC").split(QLatin1Char('|'));
     } else if (contains({"黑", "圆体", "圓體", "苹方", "蘋方", "等线", "pingfang", "heiti", "yahei", "dengxian", "harmonyos", "sourcehansans", "notosanssc", "notosanstc", "notosanshk", "sanscjk", "fzht", "方正", "汉仪"}) ||
                std::any_of(name.cbegin(), name.cend(), [](QChar ch) { return ch.script() == QChar::Script_Han; })) {
-        choices = QStringLiteral("Microsoft YaHei|微软雅黑|DengXian|等线|SimHei|黑体|Noto Sans SC|SimSun|宋体").split(QLatin1Char('|'));
+        choices = QStringLiteral("Microsoft YaHei|微软雅黑|DengXian|等线|SimHei|黑体|PingFang SC|Heiti SC|Noto Sans SC|SimSun|宋体").split(QLatin1Char('|'));
     }
     if (!choices.isEmpty()) {
         for (const auto &family : choices) {
@@ -203,7 +203,7 @@ QString OfficeFonts::substitute(const QString &name, const FontHints &hints, con
     const auto &panose = hints.panose;
     const bool latin = panose.size() == 10 && panose[0] == 2;
     if (hints.fixed || (latin && panose[3] == 9) || contains({"mono", "courier", "console", "code", "typewriter", "fixed"})) {
-        choices = QStringLiteral("Consolas|Courier New|Cascadia Mono|Liberation Mono|DejaVu Sans Mono").split(QLatin1Char('|'));
+        choices = QStringLiteral("Consolas|Courier New|Cascadia Mono|Menlo|Monaco|Liberation Mono|DejaVu Sans Mono").split(QLatin1Char('|'));
     } else if (contains({"condensed", "narrow", "compressed"}) || (latin && (panose[3] == 6 || panose[3] == 8))) {
         choices = QStringLiteral("Arial Narrow|Liberation Sans Narrow|Arial|Calibri").split(QLatin1Char('|'));
     } else if (hints.family == QLatin1String("script") || contains({"script", "handwriting", "cursive"})) {
@@ -212,7 +212,7 @@ QString OfficeFonts::substitute(const QString &name, const FontHints &hints, con
                (!key.contains(QLatin1String("sans")) && contains({"serif", "times", "roman", "garamond", "baskerville", "bookman", "palatino", "bodoni", "georgia", "minion"}))) {
         choices = QStringLiteral("Times New Roman|Cambria|Georgia|Liberation Serif|Book Antiqua|DejaVu Serif").split(QLatin1Char('|'));
     } else {
-        choices = QStringLiteral("Arial|Calibri|Segoe UI|Liberation Sans|Verdana|DejaVu Sans").split(QLatin1Char('|'));
+        choices = QStringLiteral("Arial|Calibri|Segoe UI|Helvetica Neue|Liberation Sans|Verdana|DejaVu Sans").split(QLatin1Char('|'));
     }
     // A missing roman/sans face can often be matched more closely by a
     // locally installed face outside the standard fallback list.
@@ -259,9 +259,47 @@ QString OfficeFonts::substitute(const QString &name, const FontHints &hints, con
     return best;
 }
 
+#ifdef Q_OS_MACOS
+// Mirror only the directory chain leading to the private font lookup folder.
+// All other Office resources are read through symlinks. Never change a signed
+// bundle or install document fonts into the user's system-wide font library.
+static bool makeFontOverlay(const QString &contents, const QString &overlay)
+{
+    const QStringList chain{QStringLiteral("Resources"), QStringLiteral("fonts"), QStringLiteral("truetype")};
+    QString source = contents;
+    QString target = overlay;
+    for (int depth = 0; depth <= chain.size(); ++depth) {
+        if (!QDir().mkpath(target)) {
+            return false;
+        }
+        const auto entries = QDir(source).entryInfoList(QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot);
+        for (const auto &entry : entries) {
+            if (depth < chain.size() && entry.fileName() == chain[depth]) {
+                continue;
+            }
+            if (!QFile::link(entry.absoluteFilePath(), QDir(target).filePath(entry.fileName()))) {
+                return false;
+            }
+        }
+        if (depth < chain.size()) {
+            source = QDir(source).filePath(chain[depth]);
+            target = QDir(target).filePath(chain[depth]);
+        }
+    }
+    return true;
+}
+#endif
+
 void OfficeFonts::resolve(const QString &fileName, const QString &program, const std::atomic_bool &stop)
 {
     const QString base = QFileInfo(program).absoluteDir().absoluteFilePath(QStringLiteral(".."));
+#ifdef Q_OS_MACOS
+    const auto overlay = QFileInfo(fileName).absoluteDir().filePath(QStringLiteral("brand"));
+    if (QFileInfo(QDir::cleanPath(base)).fileName() == QLatin1String("Contents") && makeFontOverlay(QDir::cleanPath(base), overlay)) {
+        privateBrand = overlay;
+        fontDir = QDir(overlay).filePath(QStringLiteral("Resources/fonts/truetype/"));
+    }
+#else
     // Only add transient fonts to our own runtime, never a system installation.
     QStringList bins{QCoreApplication::applicationDirPath()};
 #ifdef OFFICE_BINDIR
@@ -272,6 +310,7 @@ void OfficeFonts::resolve(const QString &fileName, const QString &program, const
             fontDir = QDir::cleanPath(base) + QStringLiteral("/share/fonts/truetype/");
         }
     }
+#endif
     static const auto assets = catalog();
     static const QHash<QString, QString> aliases = {{QStringLiteral("思源黑体"), QStringLiteral("Source Han Sans SC")},
                                                     {QStringLiteral("思源宋体"), QStringLiteral("Source Han Serif SC")},
@@ -397,5 +436,10 @@ void OfficeFonts::resolve(const QString &fileName, const QString &program, const
     substitutions += pairs;
     substitutions += "</item>";
     env.addData(substitutions);
+#ifdef Q_OS_MACOS
+    if (staged.isEmpty()) {
+        privateBrand.clear();
+    }
+#endif
     fingerprint = env.result();
 }

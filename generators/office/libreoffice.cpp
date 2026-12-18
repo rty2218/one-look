@@ -44,7 +44,8 @@ QString LibreOffice::executable()
         }
     }
 #elif defined(Q_OS_MACOS)
-    locations << QStringLiteral("/Applications/LibreOffice.app/Contents/MacOS");
+    locations << QDir(QCoreApplication::applicationDirPath()).absoluteFilePath(QStringLiteral("../Helpers/LibreOffice.app/Contents/MacOS"))
+              << QStringLiteral("/Applications/LibreOffice.app/Contents/MacOS");
 #endif
 #ifdef Q_OS_WIN
     const auto name = QStringLiteral("soffice.exe");
@@ -267,6 +268,9 @@ bool LibreOffice::prepare(const QString &fileName, const std::atomic_bool &stop)
 bool LibreOffice::launch(QStringList options)
 {
     const auto profile = QUrl::fromLocalFile(m_dir.filePath(QStringLiteral("profile"))).toString(QUrl::FullyEncoded);
+    if (!fonts.privateBrand.isEmpty()) {
+        options.prepend(QStringLiteral("-env:BRAND_BASE_DIR=") + QUrl::fromLocalFile(fonts.privateBrand).toString(QUrl::FullyEncoded));
+    }
     options.prepend(QStringLiteral("--norestore"));
     options.prepend(QStringLiteral("--nologo"));
     options.prepend(QStringLiteral("-env:UserInstallation=") + profile);

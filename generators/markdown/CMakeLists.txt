@@ -40,3 +40,10 @@ if (BUILD_MOBILE)
 endif()
 install( FILES org.kde.okular-md.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR} )
 
+
+if(APPLE AND ONE_LOOK_STANDALONE AND OKULAR_RICH_MARKDOWN)
+    add_executable(markdown_bundle_check richmarkdowntest.cpp)
+    set_target_properties(markdown_bundle_check PROPERTIES MACOSX_BUNDLE OFF OUTPUT_NAME richmarkdowntest)
+    target_link_libraries(markdown_bundle_check PRIVATE Qt6::Test Qt6::PrintSupport okularcore)
+    install(TARGETS markdown_bundle_check RUNTIME DESTINATION bin BUNDLE DESTINATION bin)
+endif()
