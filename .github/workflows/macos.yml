@@ -1,0 +1,40 @@
+name: macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ci/macos-validation]
+permissions:
+  contents: read
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: one look • ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            os: macos-15
+          - arch: x86_64
+            os: macos-15-intel
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/cache@v5
+        with:
+          path: ~/Library/Caches/one-look
+          key: craft-26.12-${{ matrix.arch }}-${{ hashFiles(format('packaging/macos/{0}.lock', matrix.arch)) }}
+      - name: Restore verified KDE SDK
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          python3 packaging/macos/sdk.py "$RUNNER_TEMP/sdk"
+      - name: Build one look
+        run: bash packaging/macos/build.sh "$RUNNER_TEMP/sdk" "$RUNNER_TEMP/build" "$RUNNER_TEMP/install"
