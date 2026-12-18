@@ -40,8 +40,23 @@ Okular::DocumentSynopsis::Element PdfLayoutGenerator::heading(const Poppler::Out
 bool PdfLayoutGenerator::loadLayout(QByteArray layout, QList<Okular::Page *> &pages)
 {
     m_layout = std::move(layout);
-    if (!m_layout.startsWith("%PDF-") || !(m_pdf = Poppler::Document::loadFromData(m_layout)) || m_pdf->numPages() < 1) {
-        doCloseDocument();
+    if (m_layout.startsWith("%PDF-")) {
+        m_pdf = Poppler::Document::loadFromData(m_layout);
+    }
+    return parsePages(pages, false);
+}
+
+bool PdfLayoutGenerator::loadLayoutFile(const QString &path, QList<Okular::Page *> &pages, const std::atomic_bool &stop)
+{
+    m_layoutPath = path;
+    m_pdf = Poppler::Document::load(path);
+    return parsePages(pages, stop);
+}
+
+bool PdfLayoutGenerator::parsePages(QList<Okular::Page *> &pages, const std::atomic_bool &stop)
+{
+    if (stop || !m_pdf || m_pdf->numPages() < 1 || (!m_layoutPath.isEmpty() && m_pdf->numPages() > 50000)) {
+        PdfLayoutGenerator::doCloseDocument();
         return false;
     }
     m_pdf->setRenderHint(Poppler::Document::Antialiasing);
@@ -53,10 +68,10 @@ bool PdfLayoutGenerator::loadLayout(QByteArray layout, QList<Okular::Page *> &pa
     }
     for (int i = 0; i < m_pdf->numPages(); ++i) {
         const auto source = m_pdf->page(i);
-        if (!source) {
+        if (stop || !source) {
             qDeleteAll(pages);
             pages.clear();
-            doCloseDocument();
+            PdfLayoutGenerator::doCloseDocument();
             return false;
         }
         const auto size = source->pageSizeF();
@@ -90,6 +105,7 @@ bool PdfLayoutGenerator::doCloseDocument()
 {
     m_pdf.reset();
     m_layout.clear();
+    m_layoutPath.clear();
     m_outline = Okular::DocumentSynopsis();
     return true;
 }
@@ -156,7 +172,20 @@ bool PdfLayoutGenerator::exportTo(const QString &fileName, const Okular::ExportF
         return false;
     }
     if (format.mimeType().name() == QLatin1String("application/pdf")) {
-        return target.write(m_layout) == m_layout.size() && target.commit();
+        if (m_layoutPath.isEmpty()) {
+            return target.write(m_layout) == m_layout.size() && target.commit();
+        }
+        QFile pdf(m_layoutPath);
+        if (!pdf.open(QIODevice::ReadOnly)) {
+            return false;
+        }
+        while (!pdf.atEnd()) {
+            const auto data = pdf.read(1024 * 1024);
+            if (data.isEmpty() || target.write(data) != data.size()) {
+                return false;
+            }
+        }
+        return target.commit();
     }
     if (format.mimeType().name() != QLatin1String("text/plain")) {
         return false;

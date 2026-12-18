@@ -6202,3 +6202,11 @@ msgstr "无法打开 LibreOffice 交互视图。"
 #, kde-format
 msgid "Opening Office document…"
 msgstr "正在打开 Office 文档…"
+
+#, kde-format
+msgid "Downloading missing fonts in the background. Reload to apply them."
+msgstr "正在后台下载缺少的字体。下载完成后重新加载文档即可使用。"
+
+#, kde-format
+msgid "Using substitute fonts for %1."
+msgstr "以下字体已使用替代字体显示：%1。"

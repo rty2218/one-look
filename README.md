@@ -21,9 +21,21 @@
 
 标签页和导出的 PDF 均为静态页面。分享 PDF 前请检查隐藏幻灯片。表格预览遵循打印范围，隐藏的工作表默认不导出。字体缺失、特殊公式、嵌入对象、媒体编码和 PowerPoint 专有动画可能造成显示差异。受密码保护的文件暂不支持直接预览。
 
-桌面版构建需启用 Poppler Qt6。运行时使用本机的 [LibreOffice](https://www.libreoffice.org/download/)（含 Writer、Impress、Calc 和 Math），无需上传文档。Windows 可使用标准安装，也可以将完整运行目录放在安装前缀下，使 `LibreOffice/program/soffice.exe` 与 `bin/one-look.exe` 位于同一前缀。自定义路径可通过环境变量 `ONE_LOOK_SOFFICE` 指定可执行文件的绝对路径。构建时如能找到 libzip，还会对 DOCX 中嵌在公式内的图片做兼容处理，将其放到公式旁边。
+桌面版构建使用 Poppler Qt6、Qt Concurrent、Qt Network 和 SQLite 3.25 以上版本。建议安装 libzip 开发包，启用新版 Office 文件的字体检测和兼容处理。运行时使用本机的 [LibreOffice](https://www.libreoffice.org/download/)（含 Writer、Impress、Calc 和 Math）。Windows 可使用标准安装，也可以将完整运行目录放在安装前缀下，使 `LibreOffice/program/soffice.exe` 与 `bin/one-look.exe` 位于同一前缀。自定义路径可通过环境变量 `ONE_LOOK_SOFFICE` 指定可执行文件的绝对路径。
 
-预览使用临时副本和独立的 LibreOffice 配置，禁用宏执行和 OLE 自动化。渲染过程可以取消，最长等待两分钟。安装后在 SDK 环境中运行 `ctest --test-dir build -R "^officetest$" --output-on-failure` 可验证六种格式。未找到 LibreOffice 时会跳过需要实际渲染的用例。
+### 字体补全
+
+Windows 下使用随应用部署、目录可写的 LibreOffice 时，阅读器会查找系统字体、Office 已缓存的云字体和应用自带的字体。缺少的开源字体会在后台按需下载，包括 [Google Fonts](https://github.com/google/fonts) 索引中的常规字形及可用的粗体、斜体，以及 Adobe [思源黑体](https://github.com/adobe-fonts/source-han-sans)和[思源宋体](https://github.com/adobe-fonts/source-han-serif)简体中文版常规字形。下载期间先显示可用字体，下载成功后按 **F5** 重新加载或再次打开文档。字体仅供应用临时加载，不安装到 Windows。
+
+字体请求只访问索引指定的 GitHub 文件地址，服务方可看到请求的字体资源。应用不会上传文档，也不会访问文档里指定的字体下载链接。字体与许可文件按固定的 Git 对象 ID 校验后保存在 `%LOCALAPPDATA%\one-look\office-fonts`。设置环境变量 `ONE_LOOK_OFFLINE=1` 可关闭字体下载。商业字体、旧版二进制格式中的特殊字体记录、超大文档扫描范围外的字体以及下载失败的字体可能使用替代字形。应用会尝试用仿宋和楷体替代对应的 GB2312 版本。
+
+### 大文件与缓存
+
+预览使用临时副本和独立的 LibreOffice 配置，禁用宏执行和 OLE 自动化。文件复制、字体检测、转换和分页在后台执行，可通过进度窗口取消。Windows 下会根据可用内存限制转换进程的内存占用。单次转换上限为 5 分钟、输出 1 GiB、50,000 页。超出限制时停止预览，原文件保持不变。
+
+阅读器在当前用户的应用缓存目录下使用 `office/previews.sqlite` 保存未加密的 PDF 预览。再次打开时按文件内容、渲染器和字体环境校验，命中后跳过转换。缓存不可用时会直接转换。单份预览超过 256 MiB 时不缓存。写入时淘汰超过 14 天未使用的预览，并将有效预览总量控制在 512 MiB 以内。SQLite 文件可能保留已释放的空间。处理敏感文档前可设置 `ONE_LOOK_NO_CACHE=1` 禁用预览缓存。关闭应用后可以删除该数据库以清空缓存。
+
+安装后在 SDK 环境中运行 `ctest --test-dir build -R "^officetest$" --output-on-failure` 可验证六种格式、字体识别、取消和缓存。未找到 LibreOffice 时会跳过需要实际渲染的用例。
 
 ## Windows 构建
 

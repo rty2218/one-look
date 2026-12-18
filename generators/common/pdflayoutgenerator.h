@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include <atomic>
 #include <core/generator.h>
 #include <poppler-qt6.h>
 
-// The PDF is an in-memory layout, never a substitute for the source file.
+// The PDF is a temporary layout, never a substitute for the source file.
 // This generator intentionally does not implement SaveInterface.
 class PdfLayoutGenerator : public Okular::Generator
 {
@@ -30,7 +31,11 @@ public:
 protected:
     bool loadLayout(QByteArray layout, QList<Okular::Page *> &pages);
 
+    bool loadLayoutFile(const QString &path, QList<Okular::Page *> &pages, const std::atomic_bool &stop);
+
 private:
+    bool parsePages(QList<Okular::Page *> &pages, const std::atomic_bool &stop);
+    QString m_layoutPath;
     Okular::DocumentViewport viewport(const Poppler::LinkDestination &destination) const;
     Okular::DocumentSynopsis::Element heading(const Poppler::OutlineItem &item) const;
     QByteArray m_layout;

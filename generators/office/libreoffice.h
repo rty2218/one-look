@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#include "officefonts.h"
 #include <QProcess>
 #include <QTemporaryDir>
 
@@ -13,14 +14,17 @@ public:
     ~LibreOffice() override;
 
     static QString executable();
-    bool prepare(const QString &fileName);
-    QByteArray render(const QString &filter);
+    bool prepare(const QString &fileName, const std::atomic_bool &stop = false);
+    bool render(const QString &filter, const QString &directory, const std::atomic_bool &stop);
+    QByteArray cacheKey(const QString &filter) const;
+    OfficeFonts fonts;
     bool view(int slide);
 
 private:
     bool launch(QStringList options);
     QTemporaryDir m_dir;
     QString m_input;
+    QByteArray m_hash;
 #ifdef Q_OS_WIN
     void *m_job = nullptr;
 #endif

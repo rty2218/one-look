@@ -1,5 +1,11 @@
-add_library(okular_office_runtime STATIC libreoffice.cpp)
-target_link_libraries(okular_office_runtime PRIVATE KF6::I18n Qt6::Widgets Qt6::Xml)
+find_package(Qt6 REQUIRED COMPONENTS Concurrent Network)
+find_package(SQLite3 3.25 REQUIRED)
+if(NOT TARGET SQLite3::SQLite3)
+    add_library(SQLite3::SQLite3 ALIAS SQLite::SQLite3)
+endif()
+add_library(okular_office_runtime STATIC libreoffice.cpp fontscan.cpp officefonts.cpp fontdownload.cpp previewcache.cpp)
+qt_add_resources(okular_office_runtime "office_assets" PREFIX "/office" FILES font-catalog.tsv)
+target_link_libraries(okular_office_runtime PRIVATE KF6::I18n Qt6::Widgets Qt6::Xml Qt6::Network SQLite3::SQLite3)
 target_compile_definitions(okular_office_runtime PRIVATE OFFICE_BINDIR="${KDE_INSTALL_FULL_BINDIR}")
 
 find_package(libzip CONFIG QUIET)
@@ -9,7 +15,7 @@ if(TARGET libzip::zip)
 endif()
 
 okular_add_generator(okularGenerator_office office.cpp)
-target_link_libraries(okularGenerator_office PRIVATE okular_office_runtime okular_pdf_layout KF6::I18n)
+target_link_libraries(okularGenerator_office PRIVATE okular_office_runtime okular_pdf_layout KF6::I18n Qt6::Concurrent)
 
 install(PROGRAMS okularApplication_office.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 

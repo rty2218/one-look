@@ -1,8 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#include "fontdownload.h"
 #include "libreoffice.h"
+#include "previewcache.h"
 #include <KArchiveDirectory>
 #include <KArchiveFile>
 #include <KZip>
+#include <QApplication>
+#include <QElapsedTimer>
+#include <QProgressDialog>
+#include <QPushButton>
+#include <QTimer>
 #include <core/document.h>
 #include <core/generator.h>
 #include <settings_core.h>
@@ -20,6 +27,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
+        qputenv("ONE_LOOK_OFFLINE", "1");
         Okular::SettingsCore::instance(QStringLiteral("officetest"));
     }
 
@@ -34,6 +42,108 @@ private Q_SLOTS:
             qputenv("ONE_LOOK_SOFFICE", saved);
         }
         QVERIFY(exe.isEmpty());
+    }
+
+    void fontIntegrity()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QFile file(dir.filePath(QStringLiteral("asset")));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        QCOMPARE(file.write("hello\n"), 6);
+        file.close();
+        const FontAsset asset {QString(), file.fileName(), "ce013625030ba8dba906f756967f9e9ca394464a", 6};
+        QVERIFY(asset.verified());
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        QCOMPARE(file.write("other!"), 6);
+        file.close();
+        QVERIFY(!asset.verified());
+    }
+
+#ifdef HAVE_OFFICE_LIBZIP
+    void fontNames()
+    {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const auto path = dir.filePath(QStringLiteral("fonts.docx"));
+        KZip source(path);
+        QVERIFY(source.open(QIODevice::WriteOnly));
+        QVERIFY(source.writeFile(QStringLiteral("word/styles.xml"), R"(<w:style xmlns:w="urn:w"><w:name w:val="Strong"/><w:rFonts w:ascii="Inter" w:eastAsia="思源宋体"/></w:style>)"));
+        QVERIFY(source.writeFile(QStringLiteral("word/document.xml"), R"(<w:rFonts xmlns:w="urn:w" w:ascii="Aptos"/>)"));
+        QVERIFY(source.close());
+        const QSet<QString> expected {QStringLiteral("Inter"), QStringLiteral("思源宋体"), QStringLiteral("Aptos")};
+        QCOMPARE(OfficeFonts::requested(path, false), expected);
+        QVERIFY(OfficeFonts::requested(path, true).isEmpty());
+    }
+#endif
+
+    void cache()
+    {
+        if (qEnvironmentVariableIntValue("ONE_LOOK_NO_CACHE")) {
+            QSKIP("Preview cache disabled");
+        }
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const auto path = dir.filePath(QStringLiteral("preview.pdf"));
+        const auto target = dir.filePath(QStringLiteral("copy.pdf"));
+        QFile pdf(path);
+        const QByteArray layout = QByteArray("%PDF-") + QByteArray(1600000, 'x');
+        QVERIFY(pdf.open(QIODevice::WriteOnly));
+        QCOMPARE(pdf.write(layout), layout.size());
+        pdf.close();
+        {
+            PreviewCache cache(dir.path());
+            QVERIFY(!cache.restore("key", target, false));
+            QVERIFY(cache.store("key", path, false));
+            QVERIFY(!cache.restore("changed", target, false));
+            QVERIFY(!cache.restore("key", target, true));
+            QVERIFY(!QFile::exists(target));
+            QVERIFY(cache.restore("key", target, false));
+            QFile copy(target);
+            QVERIFY(copy.open(QIODevice::ReadOnly));
+            QCOMPARE(copy.readAll(), layout);
+        }
+        QFile corrupt(dir.filePath(QStringLiteral("previews.sqlite")));
+        QVERIFY(corrupt.open(QIODevice::WriteOnly));
+        corrupt.write("corrupt");
+        corrupt.close();
+        PreviewCache fallback(dir.path());
+        QVERIFY(!fallback.restore("key", target, false));
+    }
+
+    void cancel()
+    {
+        if (LibreOffice::executable().isEmpty()) {
+            QSKIP("Install LibreOffice for cancellation test");
+        }
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QFile source(dir.filePath(QStringLiteral("cancel.docx")));
+        QVERIFY(source.open(QIODevice::WriteOnly));
+        QVERIFY(source.resize(100 * 1024 * 1024));
+        source.close();
+        bool clicked = false;
+        QTimer cancel;
+        connect(&cancel, &QTimer::timeout, &cancel, [&]() {
+            for (auto *widget : QApplication::topLevelWidgets()) {
+                auto *dialog = qobject_cast<QProgressDialog *>(widget);
+                if (dialog && dialog->isVisible()) {
+                    dialog->findChild<QPushButton *>()->click();
+                    clicked = true;
+                    cancel.stop();
+                    break;
+                }
+            }
+        });
+        cancel.start(50);
+        QElapsedTimer timer;
+        timer.start();
+        Okular::Document doc(nullptr);
+        const auto path = source.fileName();
+        QVERIFY(doc.openDocument(path, QUrl::fromLocalFile(path), QMimeDatabase().mimeTypeForFile(path)) != Okular::Document::OpenSuccess);
+        QVERIFY(clicked);
+        qInfo() << "Cancel elapsed (ms)" << timer.elapsed();
+        QVERIFY(timer.elapsed() < 5000);
     }
 
     void preview_data();
@@ -149,6 +259,11 @@ void OfficeTest::preview()
     const auto contents = text.readAll();
     QVERIFY2(contents.contains(kind == "text" ? "WORD_MARKER" : kind == "presentation" ? "SLIDE_MARKER" : "777"), contents.constData());
     doc.closeDocument();
+    if (!qEnvironmentVariableIntValue("ONE_LOOK_NO_CACHE")) {
+        QCOMPARE(doc.openDocument(path, QUrl::fromLocalFile(path), mime), Okular::Document::OpenSuccess);
+        QVERIFY(doc.metaData(QStringLiteral("OfficeCacheHit")).toBool());
+        doc.closeDocument();
+    }
     QVERIFY(source.open(QIODevice::ReadOnly));
     QCOMPARE(source.readAll(), original);
 }
