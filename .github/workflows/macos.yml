@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: macos-package-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     name: one look • ${{ matrix.arch }}

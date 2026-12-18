@@ -2,7 +2,6 @@
 """Collect one look and the transitive Mach-O dependencies of its plugins."""
 from collections import deque
 from pathlib import Path
-import os
 import platform
 import plistlib
 import re
@@ -41,6 +40,11 @@ for part in ("locale", "icons", "color-schemes", "kf6", "poppler", "mime", "djvu
 merge(sdk / "translations", resources / "Translations")
 for d in ("platforms", "iconengines", "imageformats", "styles", "multimedia", "networkinformation", "tls", "texttospeech", "printsupport", "platformthemes", "sqldrivers", "kf6/kio", "kf6/urifilters", "kf6/kiconthemes"):
     merge(sdk / "plugins" / d, plugins / d)
+# The application has no local KDE help book. The help:// and ghelp://
+# workers require DocTools, an optional documentation SDK outside our bundle.
+for module in (plugins / "kf6/kio").glob("*help.*"):
+    if module.is_file():
+        module.unlink()
 for d in ("plugins", "lib/plugins"):
     merge(prefix / d, plugins)
 for helper in ("kioworker", "kbuildsycoca6", "kconf_update", "gs"):

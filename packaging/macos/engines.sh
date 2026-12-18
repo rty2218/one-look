@@ -47,7 +47,7 @@ extract_app Chromium "$browser_hash" \
 
 cp "$(command -v node)" "$helpers/node"
 for exe in "$helpers/node" "$helpers/Chromium.app/Contents/MacOS/Chromium" "$helpers/LibreOffice.app/Contents/MacOS/soffice"; do
-    lipo -verify_arch "$arch" "$exe"
+    lipo "$exe" -verify_arch "$arch"
 done
 ditto "$prefix/bin/okular-markdown" "$resources/okular-markdown"
 npm ci --prefix "$resources/okular-markdown" --ignore-scripts --no-bin-links --no-audit --no-fund

@@ -16,7 +16,7 @@ unset DYLD_LIBRARY_PATH DYLD_FRAMEWORK_PATH DYLD_FALLBACK_LIBRARY_PATH DYLD_FALL
 export ONE_LOOK_OFFLINE=1
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 export QT_QPA_PLATFORM=offscreen
-lipo -verify_arch "$arch" "$bin/okular"
+lipo "$bin/okular" -verify_arch "$arch"
 "$bin/okular" --version
 for check in officetest richmarkdowntest; do
   QT_PLUGIN_PATH="$app/Contents/PlugIns" "$bin/$check" -o -,txt | tee "$work/$check.log"
