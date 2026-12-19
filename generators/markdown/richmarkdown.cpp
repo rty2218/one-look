@@ -25,8 +25,13 @@ K_PLUGIN_CLASS_WITH_JSON(RichMarkdown, "richmarkdown.json")
 
 static QByteArray renderMarkdown(const QString &fileName)
 {
+#ifdef Q_OS_MACOS
+    QString renderer = QCoreApplication::applicationDirPath() + QStringLiteral("/../Resources/okular-markdown/render.mjs");
+    QString node = QCoreApplication::applicationDirPath() + QStringLiteral("/../Helpers/node");
+#else
     QString renderer = QCoreApplication::applicationDirPath() + QStringLiteral("/okular-markdown/render.mjs");
     QString node = QCoreApplication::applicationDirPath() + QStringLiteral("/okular-markdown/node.exe");
+#endif
 #ifdef MARKDOWN_BINDIR
     if (!QFileInfo::exists(renderer)) {
         renderer = QStringLiteral(MARKDOWN_BINDIR "/okular-markdown/render.mjs");

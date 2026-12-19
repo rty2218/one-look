@@ -27,6 +27,7 @@ public:
     static QSet<QString> requested(const QString &fileName, const std::atomic_bool &stop, QMap<QString, FontHints> *hints = nullptr);
     static QString substitute(const QString &name, const FontHints &hints, const QMap<QString, QString> &installed);
     void resolve(const QString &fileName, const QString &program, const std::atomic_bool &stop);
+    QString privateBrand;
     QByteArray substitutions;
     QMap<QString, QString> replacements;
     QByteArray fingerprint;

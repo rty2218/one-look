@@ -31,6 +31,23 @@
         <dict>
             <key>CFBundleTypeExtensions</key>
             <array>
+                <string>doc</string><string>docx</string>
+                <string>xls</string><string>xlsx</string>
+                <string>ppt</string><string>pptx</string>
+            </array>
+            <key>CFBundleTypeName</key><string>Microsoft Office Document</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>com.microsoft.word.doc</string><string>org.openxmlformats.wordprocessingml.document</string>
+                <string>com.microsoft.excel.xls</string><string>org.openxmlformats.spreadsheetml.sheet</string>
+                <string>com.microsoft.powerpoint.ppt</string><string>org.openxmlformats.presentationml.presentation</string>
+            </array>
+        </dict>
+        <dict>
+            <key>CFBundleTypeExtensions</key>
+            <array>
                 <string>pdf</string>
             </array>
             <key>CFBundleTypeIconFile</key>
